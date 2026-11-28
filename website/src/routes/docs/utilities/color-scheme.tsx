@@ -256,7 +256,7 @@ export default function ColorSchemePage() {
           to the look the system is not showing, so the first click always does
           something visible.
         </p>
-        <TableScroll>
+        <TableScroll label="Cycling order">
           <table>
             <thead>
               <tr>
@@ -283,18 +283,18 @@ export default function ColorSchemePage() {
         </p>
       </Section>
       <Section id="api" title="API reference">
-        <ApiTable head="Function" rows={functions} />
+        <ApiTable label="Functions" head="Function" rows={functions} />
         <h3>Options</h3>
         <p>
           Taken by <code>createColorScheme</code> and{" "}
           <code>colorSchemeScript</code>. Pass both the same options.
         </p>
-        <ApiTable head="Option" rows={options} />
+        <ApiTable label="Options" head="Option" rows={options} />
         <h3>State</h3>
         <p>
           What <code>createColorScheme</code> returns.
         </p>
-        <ApiTable head="Field" rows={state} />
+        <ApiTable label="State" head="Field" rows={state} />
       </Section>
     </main>
   );

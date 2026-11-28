@@ -126,7 +126,7 @@ export default function ComponentPage(props: ComponentPageProps) {
             <>
               <h3>{part.part}</h3>
               <p>{part.description}</p>
-              <TableScroll>
+              <TableScroll label={`${part.part} props`}>
                 <table>
                   <thead>
                     <tr>
@@ -162,7 +162,7 @@ export default function ComponentPage(props: ComponentPageProps) {
         </For>
       </Section>
       <Section id="keyboard" title="Keyboard">
-        <TableScroll>
+        <TableScroll label="Keyboard">
           <table>
             <thead>
               <tr>

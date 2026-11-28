@@ -117,7 +117,11 @@ export default function ComponentExample(props: ComponentExampleProps) {
                       <figcaption class="mb-1 font-mono text-xs text-stone-500 dark:text-stone-400">
                         {file.name}
                       </figcaption>
-                      <CodeBlock code={file.code} class="m-0" />
+                      <CodeBlock
+                        code={file.code}
+                        label={file.name}
+                        class="m-0"
+                      />
                     </figure>
                   )}
                 </For>

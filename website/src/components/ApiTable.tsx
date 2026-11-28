@@ -5,10 +5,17 @@ import TableScroll from "./TableScroll";
 /** One row of a utility's API reference: a function, option or field. */
 export type ApiRow = { name: string; type: string; description: string };
 
-/** A utility page's table of functions, options or state fields. */
-export default function ApiTable(props: { head: string; rows: ApiRow[] }) {
+/**
+ * A utility page's table of functions, options or state fields. `label`
+ * names its scroller after what it lists, such as "Options".
+ */
+export default function ApiTable(props: {
+  label: string;
+  head: string;
+  rows: ApiRow[];
+}) {
   return (
-    <TableScroll>
+    <TableScroll label={props.label}>
       <table>
         <thead>
           <tr>

@@ -309,19 +309,19 @@ export default function ThemePage() {
         </p>
       </Section>
       <Section id="api" title="API reference">
-        <ApiTable head="Function" rows={functions} />
+        <ApiTable label="Functions" head="Function" rows={functions} />
         <h3>Options</h3>
         <p>
           Taken by <code>createTheme</code>, <code>themeScript</code> and{" "}
           <code>themeFromCookie</code>. Pass them all the same options.
         </p>
-        <ApiTable head="Option" rows={options} />
+        <ApiTable label="Options" head="Option" rows={options} />
         <h3>State</h3>
         <p>
           What <code>createTheme</code> returns. <code>Theme</code> is the union
           of the names in <code>themes</code>.
         </p>
-        <ApiTable head="Field" rows={state} />
+        <ApiTable label="State" head="Field" rows={state} />
       </Section>
     </main>
   );

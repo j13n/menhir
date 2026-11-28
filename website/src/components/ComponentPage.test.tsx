@@ -243,8 +243,12 @@ describe("<ComponentPage />", () => {
     const { getAllByRole } = render(() => <ComponentPage {...switchPage} />);
     const tables = getAllByRole("table");
     expect(tables).toHaveLength(2);
-    for (const table of tables) {
-      expect(table.parentElement).toHaveClass("overflow-x-auto");
+    const scrollers = tables.map((table) => table.closest('[role="group"]'));
+    expect(
+      scrollers.map((scroller) => scroller?.getAttribute("aria-label")),
+    ).toEqual(["Root props", "Keyboard"]);
+    for (const scroller of scrollers) {
+      expect(scroller).toHaveClass("overflow-x-auto");
     }
   });
 

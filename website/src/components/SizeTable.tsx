@@ -8,7 +8,8 @@ import TableScroll from "./TableScroll";
 /**
  * Each entry point's size, from the size-limit report. The caption names the
  * table, unless `labelledBy` points at a heading that does, and the page says
- * how the sizes were measured.
+ * how the sizes were measured. Its scroller is named Sizes, or by that
+ * heading.
  */
 export default function SizeTable(props: {
   sizes: readonly EntryPointSize[];
@@ -16,7 +17,11 @@ export default function SizeTable(props: {
 }) {
   return (
     <Show when={props.sizes.length > 0} fallback={<p>Not measured yet</p>}>
-      <TableScroll>
+      <TableScroll
+        {...(props.labelledBy
+          ? { labelledBy: props.labelledBy }
+          : { label: "Sizes" })}
+      >
         <table aria-labelledby={props.labelledBy}>
           <Show when={!props.labelledBy}>
             <caption class="mb-2 caption-top text-left text-sm text-stone-500 dark:text-stone-400">

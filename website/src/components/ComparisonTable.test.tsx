@@ -356,4 +356,17 @@ describe("<ComparisonTable />", () => {
       }),
     ).not.toBeInTheDocument();
   });
+
+  test("scrolls sideways in a scroller named Sizes compared", () => {
+    const { getByRole } = render(() => (
+      <ComparisonTable
+        sizes={sizes}
+        libraries={libraries}
+        components={components}
+      />
+    ));
+    expect(getByRole("group", { name: "Sizes compared" })).toContainElement(
+      getByRole("table"),
+    );
+  });
 });
