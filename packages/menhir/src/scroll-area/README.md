@@ -105,8 +105,11 @@ and the component imports only `core`.
   only once the component's can replace it, after hydration. The other way,
   hiding it in the server HTML, would leave a page whose script is slow or
   fails with a scroller that shows nothing of its length. On a system with
-  classic scrollbars the content gets wider by the scrollbar's width at
-  hydration; overlay scrollbars take no width.
+  classic scrollbars, the system's scrollbar takes room until then, so at
+  hydration the content gets wider by its width where the area scrolls up
+  and down, and, where it scrolls sideways, a box whose height follows its
+  content gets shorter by its height, moving up what follows it. Overlay
+  scrollbars take no room.
 - **The thumb's size and place** are CSS variables on its Scrollbar,
   inherited by the Thumb: `--thumb-size`, the viewport's share of the
   content along the axis as a percentage of the track (`25%`), and
@@ -151,7 +154,12 @@ var(--thumb-position))`, with `max()` for a smallest thumb and
   `aria-labelledby`, and `tabindex="0"` while either axis overflows, so the
   arrow keys, Page Up, Page Down, Home, End and Space scroll it in every
   browser, WebKit included; one that does not overflow is not a tab stop.
-  A consumer's `role` or `tabindex` wins.
+  A consumer's `role` or `tabindex` wins. A named region is a landmark,
+  which suits one or two scrollers on a page, such as a sidebar or a long
+  list. For a scroller that repeats on a page, such as code blocks, pass
+  `role="group"` with the name, so that each is not a landmark: a group
+  can be named but is not one. The docs site does this for its code blocks
+  and tables.
 - **When scrollbars show is styling.** A Scrollbar is rendered only while
   its axis overflows and the system's scrollbar is hidden, so it need not
   be hidden by CSS when there is nothing to scroll. Attributes on every
