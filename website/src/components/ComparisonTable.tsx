@@ -47,7 +47,7 @@ export default function ComparisonTable(props: {
       when={rows().length > 0 && props.libraries.length > 0}
       fallback={<p>Not measured yet</p>}
     >
-      <TableScroll>
+      <TableScroll label="Sizes compared">
         <table class="min-w-xl tabular-nums">
           {/* The size columns share the width evenly, so a size and its
               difference sit at the same place in every column. */}

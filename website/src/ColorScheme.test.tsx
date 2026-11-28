@@ -82,4 +82,14 @@ describe("Color Scheme page", () => {
       expect(api.getByRole("rowheader", { name })).toBeInTheDocument();
     }
   });
+
+  test("names each API table's scroller after what it lists", () => {
+    const { getByRole } = render(() => <ColorSchemePage />);
+    const api = within(getByRole("region", { name: "API reference" }));
+    for (const name of ["Functions", "Options", "State"]) {
+      expect(
+        within(api.getByRole("group", { name })).getByRole("table"),
+      ).toBeInTheDocument();
+    }
+  });
 });

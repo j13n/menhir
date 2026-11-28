@@ -89,4 +89,23 @@ describe("<SizeTable />", () => {
       getByRole("link", { name: "menhir/color-scheme/local-storage" }),
     ).toHaveAttribute("href", "/docs/utilities/color-scheme");
   });
+
+  test("scrolls sideways in a scroller named Sizes, or by the heading that names the table", () => {
+    const sizes = [{ entryPoint: "menhir/switch", size: 1914 }];
+    const { getByRole } = render(() => (
+      <>
+        <SizeTable sizes={sizes} />
+        <section>
+          <h2 id="inputs">Inputs</h2>
+          <SizeTable sizes={sizes} labelledBy="inputs" />
+        </section>
+      </>
+    ));
+    expect(getByRole("group", { name: "Sizes" })).toContainElement(
+      getByRole("table", { name: "Minified and gzipped, Solid left out" }),
+    );
+    expect(getByRole("group", { name: "Inputs" })).toContainElement(
+      getByRole("table", { name: "Inputs" }),
+    );
+  });
 });
