@@ -1,10 +1,8 @@
 import CodeBlock from "../../components/CodeBlock";
+import InstallCommand from "../../components/InstallCommand";
 import PageHead from "../../components/PageHead";
 import Section from "../../components/Section";
 import { css, shell, tsx } from "../../highlight";
-
-const install = shell`pnpm add menhir`;
-const installSolid = shell`pnpm add solid-js @solidjs/web`;
 
 const usage = tsx`import { Switch } from "menhir/switch";
 
@@ -52,9 +50,9 @@ export default function GettingStarted() {
         </p>
       </Section>
       <Section id="install" title="Install">
-        <CodeBlock code={install} />
+        <InstallCommand packages={["menhir"]} fullWidth />
         <p>Menhir needs Solid 2.0. If your app does not have it yet:</p>
-        <CodeBlock code={installSolid} />
+        <InstallCommand packages={["solid-js", "@solidjs/web"]} fullWidth />
       </Section>
       <Section id="first-component" title="Your first component">
         <p>

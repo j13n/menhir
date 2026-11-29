@@ -7,7 +7,7 @@ const CONFIRM_MS = 2000;
 /** The props CopyButton gives its button. */
 type CopyButtonElementProps = Pick<
   JSX.HTMLAttributes<HTMLElement>,
-  "aria-label" | "class" | "onClick" | "children"
+  "aria-label" | "aria-describedby" | "class" | "onClick" | "children"
 >;
 
 export type CopyButtonProps = {
@@ -17,6 +17,8 @@ export type CopyButtonProps = {
   label: string;
   /** The accessible name, when the label alone does not say what is copied. */
   "aria-label"?: string;
+  /** The id of an element that says more, such as the text copied. */
+  "aria-describedby"?: string;
   class?: string;
   /**
    * Renders the button from its props, such as a `Tooltip.Trigger` that
@@ -51,6 +53,7 @@ export default function CopyButton(props: CopyButtonProps) {
     <>
       <Button
         aria-label={props["aria-label"]}
+        aria-describedby={props["aria-describedby"]}
         class={props.class}
         onClick={copy}
       >
