@@ -99,6 +99,8 @@ export default function Styling() {
           and the Bootstrap look, in plain CSS with a CSS module for each
           component. Both have worked examples of{" "}
           <a href="/docs/components/switch">Switch</a>,{" "}
+          <a href="/docs/components/field">Field</a>,{" "}
+          <a href="/docs/components/slider">Slider</a>,{" "}
           <a href="/docs/components/dialog">Dialog</a>,{" "}
           <a href="/docs/components/tabs">Tabs</a>,{" "}
           <a href="/docs/components/popover">Popover</a>,{" "}
