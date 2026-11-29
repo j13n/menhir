@@ -1,5 +1,12 @@
 # menhir
 
+## 0.1.32
+
+### Patch Changes
+
+- e36091c: The styling skill's shadcn and Bootstrap looks style Tooltip, Preview Card, Progress, Meter, Avatar and Separator, and name every other component in a recipe; the Bootstrap look says how its declarations become Tailwind classes.
+- 490cb88: The styling skill's shadcn and Bootstrap looks style a Field's label, description and error, the invalid state, Radio, Slider, Number Field and OTP Field, with worked examples of Field and Slider.
+
 ## 0.1.31
 
 ### Patch Changes
