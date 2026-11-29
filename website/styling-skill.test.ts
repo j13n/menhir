@@ -165,6 +165,29 @@ describe("packages/menhir/skills/menhir-styling", () => {
     }
   });
 
+  test("covers every component in each look, with a worked example or a recipe that names it", () => {
+    expect(lookNames).not.toEqual([]);
+    for (const look of lookNames) {
+      // A recipe names the components it is for in brackets after its
+      // title: "- **Pressed** (toggle, toggle group):".
+      const named = [
+        ...generated
+          .get(`${look}/LOOK.md`)!
+          .matchAll(/^\s*- \*\*[^*]+\*\* \(([^)]+)\)/gm),
+      ].flatMap((match) =>
+        match[1]!.split(", ").map((name) => name.toLowerCase()),
+      );
+      const examples = workedExamples(look);
+      const uncovered = componentDocs
+        .map((doc) => doc.name)
+        .filter(
+          (name) =>
+            !examples.includes(name) && !named.includes(name.toLowerCase()),
+        );
+      expect(uncovered, look).toEqual([]);
+    }
+  });
+
   test("has every look in the website's list of looks, with its tokens imported in App.css", () => {
     expect(looks.map((look) => look.name).sort()).toEqual(lookNames);
     const appCss = readFileSync(
