@@ -1,11 +1,15 @@
-import { fireEvent, render } from "@solidjs/testing-library";
+import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { flush } from "solid-js";
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 
 import type { ComponentExampleProps } from "../components/ComponentExample";
 import { looks } from "../looks";
 
 type Rendered = ReturnType<typeof render>;
+
+// Each look's example of a component renders the same ids, such as the
+// Slider's, which a <label for> would find in an earlier test's DOM.
+afterEach(cleanup);
 
 // Every component's example, from the folders themselves, so that a worked
 // example in a look cannot be added without a test here.
@@ -24,6 +28,20 @@ const renders: Record<string, (rendered: Rendered) => void | Promise<void>> = {
     expect(getByRole("button", { name: "Edit profile" })).toBeInTheDocument();
     // Closed, so it is out of the accessibility tree.
     expect(container.querySelector("dialog")).toHaveAttribute("data-closed");
+  },
+  field: async ({ getByRole, getByText }) => {
+    const control = getByRole("textbox", { name: "Email" });
+    expect(control).toHaveAccessibleDescription("We send the receipt here.");
+    expect(control).not.toHaveAttribute("data-invalid");
+    // A submission attempt touches the field, which then shows its error.
+    fireEvent.click(getByRole("button", { name: "Pay" }));
+    await Promise.resolve();
+    flush();
+    expect(control).toHaveAttribute("data-invalid");
+    expect(control).toHaveAccessibleDescription(
+      "We send the receipt here. Enter your email address.",
+    );
+    expect(getByText("Email")).toHaveAttribute("data-invalid");
   },
   menu: ({ getByRole }) => {
     const trigger = getByRole("button", { name: "Edit" });
@@ -75,6 +93,16 @@ const renders: Record<string, (rendered: Rendered) => void | Promise<void>> = {
     expect(
       getByRole("option", { name: "Cherry", hidden: true }),
     ).toHaveAttribute("data-disabled");
+  },
+  slider: async ({ getByRole, container }) => {
+    const slider = getByRole("slider", { name: "Year" });
+    expect(slider).toHaveValue("1969");
+    expect(container).toHaveTextContent("Year1969");
+    fireEvent.keyDown(slider, { key: "ArrowRight" });
+    await Promise.resolve();
+    flush();
+    expect(slider).toHaveValue("1970");
+    expect(container).toHaveTextContent("Year1970");
   },
   switch: async ({ getByRole }) => {
     const control = getByRole("switch", { name: "Wi-Fi" });

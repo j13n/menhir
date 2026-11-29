@@ -1,0 +1,78 @@
+/* Bootstrap's .form-range: a rail half a rem high with a round thumb in
+   the primary colour. Bootstrap draws them on the range input's
+   pseudo-elements; here they are the Track's children, placed with
+   --slider, which the Root sets. The filled part, which .form-range does
+   not have, is a .progress-bar. */
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--spacer-2);
+  width: 16rem;
+  user-select: none;
+}
+
+.value {
+  color: var(--bs-secondary-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 1.5rem;
+}
+
+.track[data-disabled] {
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 0.25rem);
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: var(--bs-secondary-bg);
+}
+
+.indicator {
+  width: var(--slider);
+  height: 100%;
+  background-color: var(--bs-primary);
+}
+
+.thumb {
+  position: absolute;
+  top: calc(50% - 0.5rem);
+  inset-inline-start: calc(var(--slider) - 0.5rem);
+  width: 1rem;
+  height: 1rem;
+  border-radius: 1rem;
+  background-color: var(--bs-primary);
+  transition:
+    background-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+}
+
+.thumb:active {
+  background-color: color-mix(in srgb, var(--bs-white) 70%, var(--bs-primary));
+}
+
+.thumb:has(:focus-visible) {
+  box-shadow:
+    0 0 0 1px var(--bs-body-bg),
+    0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}
+
+.thumb[data-disabled],
+.track[data-disabled] .indicator {
+  background-color: var(--bs-secondary-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+}
