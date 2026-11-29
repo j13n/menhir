@@ -1,9 +1,8 @@
 import CodeBlock from "../../components/CodeBlock";
+import InstallCommand from "../../components/InstallCommand";
 import PageHead from "../../components/PageHead";
 import Section from "../../components/Section";
-import { shell, tsx } from "../../highlight";
-
-const install = shell`pnpm add menhir solid-js @solidjs/web`;
+import { tsx } from "../../highlight";
 
 const props = tsx`import { createSignal } from "solid-js";
 import { Switch } from "menhir/switch";
@@ -85,7 +84,10 @@ export default function Solid2() {
           Menhir's peer dependencies are <code>solid-js</code> and{" "}
           <code>@solidjs/web</code> 2.0. Solid 1.x is not supported.
         </p>
-        <CodeBlock code={install} />
+        <InstallCommand
+          packages={["menhir", "solid-js", "@solidjs/web"]}
+          fullWidth
+        />
         <p>
           The package ships its JSX source under the <code>solid</code> export
           condition, which <code>@solidjs/vite-plugin</code> compiles with your

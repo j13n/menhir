@@ -5,7 +5,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { componentCategories } from "./componentDocs/categories";
 import { componentDocs } from "./componentDocs/index";
-import { packageManagerKey } from "./components/InstallCommand";
+import {
+  packageManagerKey,
+  PackageManagerProvider,
+} from "./components/PackageManager";
 import { FRAME_MS } from "./components/MenhirScene";
 // Kept outside src/routes so the file-system router never sees it as a page.
 import Home from "./routes/index";
@@ -63,7 +66,12 @@ function stubPopover() {
 }
 
 function setup() {
-  const result = render(() => <Home />);
+  // In the provider App.tsx puts around every page.
+  const result = render(() => (
+    <PackageManagerProvider>
+      <Home />
+    </PackageManagerProvider>
+  ));
   flush();
   const stone = result.getByRole("img", { name: /menhir/i });
   return { ...result, stone };

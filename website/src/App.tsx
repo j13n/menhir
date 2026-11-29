@@ -3,6 +3,7 @@ import { announceRoutes } from "@solidjs/prerender";
 import { useLocation } from "@solidjs/router";
 import { Loading } from "solid-js";
 import NavBar from "./components/NavBar";
+import { PackageManagerProvider } from "./components/PackageManager";
 import { Router } from "./router";
 import { siteDescription, siteUrl } from "./site";
 import "./App.css";
@@ -31,9 +32,13 @@ export default function App() {
           <Meta name="twitter:card" content="summary_large_image" />
           <PageUrl />
           <NavBar />
-          <div class="mx-auto max-w-6xl px-6 py-12">
-            <Loading fallback={<p>Loading…</p>}>{props.children}</Loading>
-          </div>
+          {/* Around every page, so a package manager chosen on one page shows
+              on the next. */}
+          <PackageManagerProvider>
+            <div class="mx-auto max-w-6xl px-6 py-12">
+              <Loading fallback={<p>Loading…</p>}>{props.children}</Loading>
+            </div>
+          </PackageManagerProvider>
         </>
       )}
     </Router>

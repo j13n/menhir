@@ -1,62 +1,63 @@
 import { Select } from "menhir/select";
 import { Separator } from "menhir/separator";
-import { createMemo, createSignal, For, onSettled } from "solid-js";
+import {
+  createMemo,
+  createUniqueId,
+  For,
+  onSettled,
+  useContext,
+} from "solid-js";
 
 import CopyButton from "./CopyButton";
-
-/** Each package manager's command to add a package, in the order listed. */
-const packageManagers = [
-  { name: "npm", add: (pkg: string) => `npm install ${pkg}` },
-  { name: "pnpm", add: (pkg: string) => `pnpm add ${pkg}` },
-  { name: "yarn", add: (pkg: string) => `yarn add ${pkg}` },
-  { name: "bun", add: (pkg: string) => `bun add ${pkg}` },
-  { name: "deno", add: (pkg: string) => `deno add npm:${pkg}` },
-];
-
-/** The localStorage key the chosen package manager is saved under. */
-export const packageManagerKey = "package-manager";
-
-const isPackageManager = (name: string | null) =>
-  packageManagers.some((pm) => pm.name === name);
+import {
+  installCommand,
+  isPackageManager,
+  PackageManagerContext,
+  packageManagers,
+} from "./PackageManager";
 
 const item =
   "flex cursor-default items-center justify-between gap-4 rounded px-2 py-1.5 select-none data-active:bg-stone-200/70 dark:data-active:bg-stone-800";
 
 /**
- * The command that installs a package, with a Select for the package
- * manager and a button that copies the command.
+ * The command that installs packages, with a Select for the package
+ * manager and a button that copies the command. Every picker inside one
+ * PackageManagerProvider shows the same package manager.
  */
-export default function InstallCommand(props: { package: string }) {
-  // Never null: selecting the selected item only closes the list.
-  const [manager, setManager] = createSignal<string | null>("pnpm");
-
+export default function InstallCommand(props: {
+  packages: readonly string[];
+  /** Fills the width, as a code block does, instead of fitting its command. */
+  fullWidth?: boolean;
+}) {
+  const choice = useContext(PackageManagerContext);
   // The server and hydration render pnpm; a saved choice replaces it after.
-  onSettled(() => {
-    try {
-      const saved = localStorage.getItem(packageManagerKey);
-      if (isPackageManager(saved)) setManager(saved);
-    } catch {
-      // Storage can be unavailable, such as with cookies blocked.
-    }
-  });
+  onSettled(() => choice.restore());
 
+  // Never null: selecting the selected item only closes the list.
   const choose = (name: string | null) => {
-    setManager(name);
-    try {
-      if (name) localStorage.setItem(packageManagerKey, name);
-    } catch {
-      // See above: the choice then lasts until the page is left.
-    }
+    if (isPackageManager(name)) choice.choose(name);
   };
   const command = createMemo(() =>
-    packageManagers.find((pm) => pm.name === manager())!.add(props.package),
+    installCommand(choice.manager(), props.packages),
   );
+  // Tells apart the pickers and buttons of several commands on one page.
+  const commandId = createUniqueId();
 
   return (
-    <div class="inline-flex items-center rounded-lg bg-stone-200/70 py-1.5 pr-2 pl-1.5 font-mono text-sm dark:bg-stone-800/70">
-      <Select.Root value={manager()} onValueChange={choose}>
+    <div
+      class={[
+        "items-center py-1.5 pr-2 pl-1.5 font-mono text-sm",
+        props.fullWidth
+          ? // The colours and corners of the docs pages' code blocks, `pre`
+            // in App.css.
+            "my-3 flex rounded bg-stone-200/60 dark:bg-stone-900"
+          : "inline-flex rounded-lg bg-stone-200/70 dark:bg-stone-800/70",
+      ]}
+    >
+      <Select.Root value={choice.manager()} onValueChange={choose}>
         <Select.Trigger
           aria-label="Package manager"
+          aria-describedby={commandId}
           class="flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 text-stone-600 after:text-xs after:content-['▾'] hover:bg-stone-300/70 focus-visible:outline-2 focus-visible:outline-stone-500 dark:text-stone-300 dark:hover:bg-stone-700"
         >
           <Select.Value />
@@ -81,11 +82,17 @@ export default function InstallCommand(props: { package: string }) {
         orientation="vertical"
         class="mr-3 ml-1 h-5 w-px bg-stone-300 dark:bg-stone-700"
       />
-      <code class="mr-3">{command()}</code>
+      <code
+        id={commandId}
+        class={props.fullWidth ? "mr-3 min-w-0 flex-1" : "mr-3"}
+      >
+        {command()}
+      </code>
       <CopyButton
         getText={command}
         label="Copy"
         aria-label="Copy install command"
+        aria-describedby={commandId}
         class="rounded px-2 py-1 font-sans text-xs text-stone-600 hover:bg-stone-300/70 dark:text-stone-300 dark:hover:bg-stone-700"
       />
     </div>

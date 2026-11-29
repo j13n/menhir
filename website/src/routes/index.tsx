@@ -50,7 +50,7 @@ export default function Home() {
         </p>
 
         <div class="mt-8 flex justify-center">
-          <InstallCommand package="menhir" />
+          <InstallCommand packages={["menhir"]} />
         </div>
 
         <ol
