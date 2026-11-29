@@ -228,10 +228,12 @@ export default function ThemePage() {
           is no longer in <code>themes</code> reads as the default.
         </p>
         <p>
-          Offer the themes in a <code>&lt;select&gt;</code>, a radio group or a
-          menu, as the example does. With <code>attribute: "class"</code>, every
-          theme name is a class Menhir owns on <code>&lt;html&gt;</code>:
-          changing the theme removes all of them before adding one.
+          Offer the themes in a <a href="/docs/components/select">Select</a>, as
+          the example does, or in a radio group or a menu: give it{" "}
+          <code>theme()</code> as its value and call <code>setTheme</code> when
+          it changes. With <code>attribute: "class"</code>, every theme name is
+          a class Menhir owns on <code>&lt;html&gt;</code>: changing the theme
+          removes all of them before adding one.
         </p>
       </Section>
       <Section id="server-rendering" title="Server rendering">

@@ -1,5 +1,7 @@
 /* Each theme sets two custom properties under its attribute; the preview
-   draws with them. Colours are Tailwind's amber, slate and emerald. */
+   draws with them. Colours are Tailwind's amber, slate and emerald. The
+   Select is styled as in the Select example, in Tailwind's stone palette;
+   light-dark() picks the second colour in dark mode (color-scheme: dark). */
 :root[data-theme="paper"] {
   --example-background: oklch(98.7% 0.022 95.277) /* amber-50 */;
   --example-text: oklch(27.9% 0.077 45.635) /* amber-950 */;
@@ -16,7 +18,103 @@
   display: grid;
   gap: 0.75rem;
   justify-items: start;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
 }
+
+.theme-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.theme-trigger {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 10rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid
+    light-dark(
+      oklch(86.9% 0.005 56.366) /* stone-300 */,
+      oklch(44.4% 0.011 73.639) /* stone-600 */
+    );
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-trigger::after {
+  content: "▾";
+}
+
+.theme-popup {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  max-height: var(--available-height);
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  border: 1px solid
+    light-dark(
+      oklch(92.3% 0.003 48.717) /* stone-200 */,
+      oklch(37.4% 0.01 67.558) /* stone-700 */
+    );
+  border-radius: 0.5rem;
+  background: light-dark(white, oklch(21.6% 0.006 56.043) /* stone-900 */);
+  color: inherit;
+  font:
+    0.875rem/1.25rem system-ui,
+    sans-serif;
+  box-shadow: 0 4px 12px oklch(0% 0 0 / 10%);
+  transform-origin: var(--transform-origin);
+}
+
+.theme-popup[data-open] {
+  animation: theme-popup-in 120ms ease-out;
+}
+
+.theme-popup[data-closed] {
+  animation: theme-popup-in 120ms ease-in reverse;
+}
+
+@keyframes theme-popup-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+.theme-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  cursor: default;
+  user-select: none;
+}
+
+.theme-item[data-active] {
+  background: light-dark(
+    oklch(97% 0.001 106.424) /* stone-100 */,
+    oklch(26.8% 0.007 34.298) /* stone-800 */
+  );
+}
+
+.theme-indicator {
+  width: 0.75rem;
+}
+
+.theme-indicator[data-unselected] {
+  visibility: hidden;
+}
+
 /* Paper's colours as the fallback, until the page has settled and the
    attribute is set; an app's head script sets it before the first paint. */
 .theme-preview {
