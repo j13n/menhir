@@ -5,21 +5,26 @@ import {
   createSignal,
   createUniqueId,
   isHydrating,
+  merge,
   omit,
   onFlush,
   onSettled,
   untrack,
+  useContext,
 } from "solid-js";
 
 import type { ChangeDetails } from "../../core/changeReason.ts";
 import { createControllableSignal } from "../../core/createControllableSignal.ts";
 import {
+  dateFormatter,
   isDateAvailable,
-  isISODate,
+  readISODate,
   systemToday,
   toUTC,
 } from "../../core/date.ts";
-import { onFormReset } from "../../core/formReset.ts";
+import { DatePickerContext } from "../../core/datePickerContext.ts";
+import type { DatePickerCalendar } from "../../core/datePickerContext.ts";
+import { createHiddenDateInput } from "../../core/hiddenDateInput.tsx";
 import { mergeElementProps } from "../../core/mergeElementProps.ts";
 import { renderElement } from "../../core/renderElement.tsx";
 import type { RenderProp } from "../../core/renderElement.tsx";
@@ -35,7 +40,12 @@ export type CalendarValueChangeDetails = ChangeDetails<"item-press" | "reset">;
  * edge, or a Day of another month pressed.
  */
 export type CalendarMonthChangeDetails = ChangeDetails<
-  "previous-press" | "next-press" | "arrow-key" | "item-press"
+  | "previous-press"
+  | "next-press"
+  | "arrow-key"
+  | "item-press"
+  | "trigger-press"
+  | "input-change"
 >;
 
 export interface CalendarRootProps extends JSX.HTMLAttributes<HTMLElement> {
@@ -90,9 +100,37 @@ export interface CalendarRootProps extends JSX.HTMLAttributes<HTMLElement> {
 /**
  * The calendar: a `<div>` around its parts, which holds the chosen date and
  * the month shown, then a visually hidden `<input type="date">` with the
- * ISO date, the form's view of it.
+ * ISO date, the form's view of it. Inside a Date Picker's Popup it shows
+ * the Date Picker's date, takes its constraints, and renders no hidden
+ * input.
  */
 export function CalendarRoot(props: CalendarRootProps) {
+  // A Date Picker around the Calendar holds the value, the constraints and
+  // the form's view (src/date-picker/README.md, #292).
+  const picker = useContext(DatePickerContext);
+  if (isDev && picker) {
+    // What a Date Picker holds instead: its value, its settings and the
+    // form's view.
+    const ignored = untrack(() =>
+      [
+        "value",
+        "defaultValue",
+        "onValueChange",
+        ...Object.keys(picker.settings),
+        "name",
+        "form",
+        "required",
+      ].filter((name) => props[name as keyof CalendarRootProps] !== undefined),
+    );
+    if (ignored.length)
+      console.warn(
+        `[menhir] Calendar ignored ${ignored.join(", ")} inside a DatePicker. Set them on <DatePicker.Root>.`,
+      );
+  }
+  // The Root's props as the Calendar reads them: inside a Date Picker, its
+  // constraints over the Calendar's own. Outside one, `merge` returns the
+  // props themselves, its one source.
+  const settings: CalendarRootProps = merge(props, picker?.settings);
   const headingId = createUniqueId();
   // Hydration adopts the server's text and attributes as they are, so the
   // month shown starts as the server's, which its Heading carries: near
@@ -101,9 +139,7 @@ export function CalendarRoot(props: CalendarRootProps) {
     ? document.getElementById(headingId)?.getAttribute("data-month")
     : undefined;
   // A date prop that is not an ISO date, such as "2026-02-30", is read as
-  // `null`, so that it cannot break the grid's arithmetic, and development
-  // builds say so. A memo per prop, so each value is checked, and warned
-  // of, once.
+  // `null`, and development builds say so.
   const iso = (
     name:
       | "value"
@@ -114,16 +150,14 @@ export function CalendarRoot(props: CalendarRootProps) {
       | "month"
       | "defaultMonth",
   ) =>
-    createMemo(() => {
-      const text = props[name];
-      const isMonth = name === "month" || name === "defaultMonth";
-      if (text == null || isISODate(isMonth ? text + "-01" : text)) return text;
-      if (isDev)
-        console.warn(
-          `[menhir] Calendar ignored ${name}="${text}", which is not an ISO ${isMonth ? 'month, such as "2026-12"' : 'date, such as "2026-12-04"'}.`,
-        );
-      return null;
-    });
+    createMemo(() =>
+      readISODate(
+        "Calendar",
+        name,
+        settings[name],
+        name === "month" || name === "defaultMonth",
+      ),
+    );
   const appValue = iso("value");
   const defaultValue = iso("defaultValue");
   const appToday = iso("today");
@@ -137,20 +171,21 @@ export function CalendarRoot(props: CalendarRootProps) {
     (
       serverMonth ||
       defaultMonth() ||
-      (appValue() ?? defaultValue() ?? appToday() ?? systemToday())
+      ((picker ? picker.value() : (appValue() ?? defaultValue())) ??
+        appToday() ??
+        systemToday())
     ).slice(0, 7);
-  const [value, setValue] = createControllableSignal<
-    string | null,
-    CalendarValueChangeDetails
-  >({
-    get value() {
-      return appValue();
-    },
-    get defaultValue() {
-      return defaultValue() ?? null;
-    },
-    onChange: (next, details) => props.onValueChange?.(next, details),
-  });
+  const [value, setValue] = picker
+    ? [picker.value]
+    : createControllableSignal<string | null, CalendarValueChangeDetails>({
+        get value() {
+          return appValue();
+        },
+        get defaultValue() {
+          return defaultValue() ?? null;
+        },
+        onChange: (next, details) => props.onValueChange?.(next, details),
+      });
   const [month, setMonth, requestedMonth] = createControllableSignal<
     string,
     CalendarMonthChangeDetails
@@ -177,14 +212,13 @@ export function CalendarRoot(props: CalendarRootProps) {
   // stop stays where it was.
   const [focused, setFocused] = createSignal<(string | undefined)[]>([]);
   const focus = (date: string) => setFocused([date, untrack(tabStop)]);
-  let hidden: HTMLInputElement | undefined;
 
   const isAvailable = (date: string) =>
     isDateAvailable(
       date,
       min() ?? undefined,
       max() ?? undefined,
-      props.isDateUnavailable,
+      settings.isDateUnavailable,
     );
   const clamp = (date: string) => {
     const [earliest, latest] = [min(), max()];
@@ -195,7 +229,7 @@ export function CalendarRoot(props: CalendarRootProps) {
         : date;
   };
   const formatter = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(props.locale, { ...options, timeZone: "UTC" });
+    dateFormatter(settings.locale, options);
   const fullDate = createMemo(() => formatter({ dateStyle: "full" }));
   const dayNumber = createMemo(() => formatter({ day: "numeric" }));
   const tabStop = createMemo(() => {
@@ -211,40 +245,71 @@ export function CalendarRoot(props: CalendarRootProps) {
   const focusTabStop = () =>
     context.grid?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
 
-  // Puts the hidden input back to the value, once it has settled: a
-  // controlled Calendar's consumer may have declined the change.
-  const sync = () => {
-    if (hidden) hidden.value = untrack(value) ?? "";
-  };
-  // Shows the month of `date`, focused, and focuses its Day once rendered.
+  // The form's view of the date, unless a Date Picker around the Calendar
+  // holds it. A blocked submission focuses the grid's tab stop. A form
+  // reset puts a control back to its default, and so it does this one:
+  // through the setter, so that a controlled Calendar asks.
+  const hidden = picker
+    ? undefined
+    : createHiddenDateInput(props, value, min, max, focusTabStop, (event) => {
+        setValue!(defaultValue() ?? null, { reason: "reset", event });
+        onFlush(hidden!.sync);
+      });
+  // Shows the month of `date`, focused, and focuses its Day once rendered
+  // when `moveFocus`. With no date, as a Date Picker opens with none,
+  // today, else the nearest day that can be picked within a year.
   const show = (
-    date: string,
-    reason: "arrow-key" | "item-press",
-    event: Event,
+    date: string | null,
+    details: CalendarMonthChangeDetails,
+    moveFocus: boolean,
   ) => {
-    if (!date.startsWith(requestedMonth()))
-      setMonth(date.slice(0, 7), { reason, event });
-    focus(date);
+    let target = date;
+    if (!target) {
+      const start = clamp(today() ?? systemToday());
+      target = start;
+      for (let days = 0; days <= 366; days++) {
+        const found = [addDays(start, days), addDays(start, -days)].find(
+          isAvailable,
+        );
+        if (found) {
+          target = found;
+          break;
+        }
+      }
+    }
+    if (!target.startsWith(requestedMonth()))
+      setMonth(target.slice(0, 7), details);
+    focus(target);
     // After the month's own write, which `setMonth` queued first.
-    onFlush(focusTabStop);
+    if (moveFocus) onFlush(focusTabStop);
   };
+  if (picker) {
+    const calendar: DatePickerCalendar = { show };
+    picker.calendar = calendar;
+    onSettled(() => () => {
+      if (picker.calendar === calendar) picker.calendar = undefined;
+    });
+  }
 
   const context: CalendarRootContextValue = {
-    props,
+    props: settings,
     value,
     month,
     today,
     tabStop,
     headingId,
+    // A Date Picker's `disabled` and `readOnly`, inside one. Not its
+    // `required`, which the Calendar has no hidden input to act on: the
+    // Date Picker's own parts show it.
     attributes: {
       get "data-disabled"() {
-        return props.disabled ? "" : undefined;
+        return settings.disabled ? "" : undefined;
       },
       get "data-readonly"() {
-        return props.readOnly ? "" : undefined;
+        return settings.readOnly ? "" : undefined;
       },
       get "data-required"() {
-        return props.required ? "" : undefined;
+        return !picker && props.required ? "" : undefined;
       },
     },
     isAvailable,
@@ -267,32 +332,27 @@ export function CalendarRoot(props: CalendarRootProps) {
       focus(clamp(addMonths(untrack(tabStop), months)));
     },
     pick: (date, event) => {
-      if (props.disabled) return;
-      if (!props.readOnly && isAvailable(date)) {
-        // The hidden input changes first and fires its native events, as a
-        // native control does, so the form's listeners see the new date.
-        const before = hidden?.value;
-        if (hidden) hidden.value = date;
-        setValue(date, { reason: "item-press", event });
-        if (hidden && hidden.value !== before) {
-          hidden.dispatchEvent(new Event("input", { bubbles: true }));
-          hidden.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-        onFlush(sync);
+      if (settings.disabled) return;
+      if (!settings.readOnly && isAvailable(date)) {
+        if (picker) return picker.pick(date, event);
+        hidden!.change(date, () =>
+          setValue!(date, { reason: "item-press", event }),
+        );
+        onFlush(hidden!.sync);
       }
       // A day that cannot be picked still shows its month, as a key would.
-      show(date, "item-press", event);
+      show(date, { reason: "item-press", event }, true);
     },
     keyDown: (event, date) => {
       const { key } = event;
-      if (props.disabled || event.altKey || event.ctrlKey || event.metaKey)
+      if (settings.disabled || event.altKey || event.ctrlKey || event.metaKey)
         return;
       if (key === "Enter" || key === " ") {
         // Space would scroll the page.
         event.preventDefault();
         return context.pick(date, event);
       }
-      const firstDayOfWeek = props.firstDayOfWeek ?? 1;
+      const firstDayOfWeek = settings.firstDayOfWeek ?? 1;
       // Right to left, the next day is on the left. `direction` inherits,
       // so the Day's own is the grid's.
       const forward =
@@ -322,23 +382,10 @@ export function CalendarRoot(props: CalendarRootProps) {
       }
       // The keys would scroll the page.
       event.preventDefault();
-      show(clamp(target), "arrow-key", event);
+      show(clamp(target), { reason: "arrow-key", event }, true);
     },
     focus,
   };
-
-  // A form reset puts a control back to its default, and so it does this
-  // one: through the setter, so that a controlled Calendar asks.
-  onFormReset(
-    () => hidden?.form,
-    (event) => {
-      setValue(defaultValue() ?? null, { reason: "reset", event });
-      onFlush(sync);
-    },
-    () => {
-      hidden!.defaultValue = hidden!.value;
-    },
-  );
 
   const elementProps = mergeElementProps(
     context.attributes,
@@ -369,31 +416,7 @@ export function CalendarRoot(props: CalendarRootProps) {
       {renderElement(props, elementProps, (p) => (
         <div {...p} />
       ))}
-      <input
-        type="date"
-        aria-hidden="true"
-        tabindex={-1}
-        style={visuallyHidden}
-        name={props.name}
-        form={props.form}
-        min={min() ?? undefined}
-        max={max() ?? undefined}
-        required={props.required}
-        disabled={props.disabled}
-        readonly={props.readOnly}
-        value={value() ?? ""}
-        // The browser focuses an invalid input when it blocks a submission.
-        // The user knows the grid, not the hidden input.
-        onFocus={focusTabStop}
-        ref={(element) => {
-          hidden = element;
-        }}
-      />
+      {hidden?.element}
     </CalendarRootContext>
   );
 }
-
-// Hidden from sight but not from the form. Not `display: none`, so the
-// browser can still anchor a validation message to it.
-const visuallyHidden =
-  "position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none";

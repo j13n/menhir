@@ -84,6 +84,11 @@
       "solid": "./dist/source/context-menu/index.jsx",
       "import": "./dist/context-menu/index.js"
     },
+    "./date-picker": {
+      "types": "./dist/source/date-picker/index.d.ts",
+      "solid": "./dist/source/date-picker/index.jsx",
+      "import": "./dist/date-picker/index.js"
+    },
     "./dialog": {
       "types": "./dist/source/dialog/index.d.ts",
       "solid": "./dist/source/dialog/index.jsx",

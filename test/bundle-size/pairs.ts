@@ -3,6 +3,8 @@
 // the other alone (packages/menhir/layers.ts), for pairs.size-limit.js and
 // pairSize.test.ts.
 import {
+  childComponentMargins,
+  childComponents,
   floatingNeighbourMargins,
   floatingNeighbours,
   popupBaseMargins,
@@ -15,8 +17,9 @@ export type Pair = {
   /** By folder in src, such as `context-menu`. */
   component: string;
   /**
-   * The component it builds on, such as `menu`, or shares its code with
-   * through `floating`, such as `tooltip`.
+   * The component it builds on, such as `menu`, shares its code with
+   * through `floating`, such as `tooltip`, or holds as a child, such as
+   * `calendar`.
    */
   base: string;
   /** In bytes, gzipped. */
@@ -33,11 +36,15 @@ const pairsOf = <Component extends string>(
     margin: margins[component],
   }));
 
-/** Every pair of `popupBases`, `simpleBases` and `floatingNeighbours`. */
+/**
+ * Every pair of `popupBases`, `simpleBases`, `floatingNeighbours` and
+ * `childComponents`.
+ */
 export const pairs: Pair[] = [
   ...pairsOf(popupBases, popupBaseMargins),
   ...pairsOf(simpleBases, simpleBaseMargins),
   ...pairsOf(floatingNeighbours, floatingNeighbourMargins),
+  ...pairsOf(childComponents, childComponentMargins),
 ];
 
 /** The names of the checks in pairs.size-limit.js. */

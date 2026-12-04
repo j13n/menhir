@@ -34,7 +34,7 @@ export const calendarDoc: ComponentDoc = {
     {
       part: "Root",
       description:
-        'A <div> around the parts, which holds the date and the month shown, then a visually hidden <input type="date"> with the date, the form\'s view of it. Every part has data-disabled, data-readonly and data-required. A date prop that is not a valid ISO date, such as "2026-02-30", is ignored, with a warning in development.',
+        "A <div> around the parts, which holds the date and the month shown, then a visually hidden <input type=\"date\"> with the date, the form's view of it. Every part has data-disabled, data-readonly and data-required. A date prop that is not a valid ISO date, such as \"2026-02-30\", is ignored, with a warning in development. Inside a Date Picker's Popup, it shows the Date Picker's date and takes its min, max, isDateUnavailable, today, locale, firstDayOfWeek, disabled and readOnly over its own, renders no hidden input and has no data-required (the Date Picker's parts have it), and a pick closes the popup.",
       props: [
         {
           name: "value",
@@ -69,9 +69,9 @@ export const calendarDoc: ComponentDoc = {
         },
         {
           name: "onMonthChange",
-          type: '(month: string, details: { reason: "previous-press" | "next-press" | "arrow-key" | "item-press", event: Event }) => void',
+          type: '(month: string, details: { reason: "previous-press" | "next-press" | "arrow-key" | "item-press" | "trigger-press" | "input-change", event: Event }) => void',
           description:
-            "Called with the month to show when the user presses Previous or Next, moves focus across the month's edge with a key, or presses a day of another month.",
+            "Called with the month to show when the user presses Previous or Next, moves focus across the month's edge with a key, or presses a day of another month; inside a Date Picker, also when it opens on a date of another month (trigger-press, arrow-key) or one is typed (input-change).",
         },
         {
           name: "today",

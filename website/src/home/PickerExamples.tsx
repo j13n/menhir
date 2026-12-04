@@ -1,6 +1,7 @@
 import { Autocomplete } from "menhir/autocomplete";
 import { Calendar } from "menhir/calendar";
 import { Combobox, includesText } from "menhir/combobox";
+import { DatePicker } from "menhir/date-picker";
 import { MultiCombobox } from "menhir/multi-combobox";
 import { Select } from "menhir/select";
 import { createMemo, createSignal, For } from "solid-js";
@@ -248,6 +249,67 @@ export default function PickerExamples() {
             </Calendar.GridBody>
           </Calendar.Grid>
         </Calendar.Root>
+      </ExampleCard>
+      <ExampleCard name="Date Picker" href="/docs/components/date-picker">
+        <div class="flex items-center justify-between gap-4">
+          <label for="home-date-picker">Date</label>
+          <DatePicker.Root
+            name="date"
+            id="home-date-picker"
+            locale="en-US"
+            class="flex"
+          >
+            <DatePicker.Input class="w-24 rounded-l-md border border-stone-300 bg-transparent px-2 py-1 text-sm tabular-nums focus-visible:relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:border-stone-700" />
+            <DatePicker.Trigger
+              class="-ms-px cursor-pointer rounded-r-md border border-stone-300 px-1.5 text-sm dark:border-stone-700"
+              label={(date) => (date ? `Change date, ${date}` : "Choose date")}
+            >
+              📅
+            </DatePicker.Trigger>
+            <DatePicker.Popup
+              aria-label="Choose date"
+              sideOffset={4}
+              class="m-0 rounded-lg border border-stone-200 bg-white p-2 text-inherit shadow-lg outline-none transition-opacity duration-100 data-closed:opacity-0 dark:border-stone-800 dark:bg-stone-900 starting:data-open:opacity-0"
+            >
+              <Calendar.Root class="flex flex-col gap-1 text-xs">
+                <div class="flex items-center justify-between">
+                  <Calendar.Previous
+                    aria-label="Previous month"
+                    class={monthButton}
+                  >
+                    ‹
+                  </Calendar.Previous>
+                  <Calendar.Heading class="text-sm font-medium" />
+                  <Calendar.Next aria-label="Next month" class={monthButton}>
+                    ›
+                  </Calendar.Next>
+                </div>
+                <Calendar.Grid class="border-collapse">
+                  <Calendar.GridHead>
+                    {(weekday) => (
+                      <Calendar.HeadCell
+                        weekday={weekday}
+                        class="w-7 pb-1 font-normal text-stone-500"
+                      />
+                    )}
+                  </Calendar.GridHead>
+                  <Calendar.GridBody>
+                    {(week) => (
+                      <Calendar.Week week={week}>
+                        {(date) => (
+                          <Calendar.Day
+                            date={date}
+                            class="size-7 cursor-pointer rounded text-center outline-none hover:bg-stone-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-stone-500 data-outside-month:text-stone-400 data-selected:bg-stone-900 data-selected:text-white data-today:font-bold dark:hover:bg-stone-800 dark:data-selected:bg-stone-100 dark:data-selected:text-stone-900"
+                          />
+                        )}
+                      </Calendar.Week>
+                    )}
+                  </Calendar.GridBody>
+                </Calendar.Grid>
+              </Calendar.Root>
+            </DatePicker.Popup>
+          </DatePicker.Root>
+        </div>
       </ExampleCard>
     </ExampleGroup>
   );

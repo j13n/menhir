@@ -284,6 +284,10 @@ _Avoid_: Date grid, month view (for the component); date picker (a field with a 
 A date as the HTML standard's date string, `YYYY-MM-DD`, such as `"2026-12-04"`: what `<input type="date">` gives the form, with no time and no time zone. A Calendar's value, and every date its parts are given. An ISO month, `YYYY-MM`, is the month shown.
 _Avoid_: Date (for a `Date` object), date string (unqualified)
 
+**Date Picker**:
+A field that holds a date, typed in a text input or picked from a Calendar in a popup beside it, `menhir/date-picker` (#292). The app renders the Calendar inside its Popup; the Calendar reads the Date Picker's value and constraints from `core`. Its value is an ISO date.
+_Avoid_: Date input, date field (a field of segments, left out); datepicker (one word)
+
 **Month shown**:
 The month a Calendar's grid shows, state of its own (`month`, `defaultMonth`, `onMonthChange`), apart from the value: Previous, Next and the keys change it without picking a date.
 _Avoid_: Visible month, current month, page

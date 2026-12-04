@@ -4,8 +4,17 @@
 // strings: `"2026-12-04" < "2027-01-01"`. Code only one component uses
 // stays in it, such as Calendar's grid arithmetic.
 
+import { isDev } from "@solidjs/web";
+
 /** The ISO date as midnight UTC, the zone every date is read and formatted in. */
 export const toUTC = (date: string): Date => new Date(date);
+
+/** A formatter of dates in `locale`, in UTC, the zone of `toUTC`'s dates. */
+export const dateFormatter = (
+  locale: Intl.LocalesArgument,
+  options: Intl.DateTimeFormatOptions,
+): Intl.DateTimeFormat =>
+  new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" });
 
 /** A `Date`'s day in UTC, as an ISO date. */
 export const fromUTC = (date: Date): string => date.toISOString().slice(0, 10);
@@ -22,6 +31,27 @@ export function isISODate(text: string): boolean {
   const date = toUTC(text);
   // An invalid `Date`, such as month 13's, has no ISO string to write.
   return !Number.isNaN(date.getTime()) && fromUTC(date) === text;
+}
+
+/**
+ * A date prop of `component` read as an ISO date, or as an ISO month,
+ * `"2026-12"`, with `month`: `text` when it is one or absent, else `null`,
+ * so that it cannot break the date arithmetic, with a warning in
+ * development builds. Called in a memo per prop, so that each value is
+ * checked, and warned of, once.
+ */
+export function readISODate(
+  component: string,
+  name: string,
+  text: string | null | undefined,
+  month?: boolean,
+): string | null | undefined {
+  if (text == null || isISODate(month ? text + "-01" : text)) return text;
+  if (isDev)
+    console.warn(
+      `[menhir] ${component} ignored ${name}="${text}", which is not an ISO ${month ? 'month, such as "2026-12"' : 'date, such as "2026-12-04"'}.`,
+    );
+  return null;
 }
 
 /** Today on the system's clock, in its own time zone, as an ISO date. */
