@@ -25,9 +25,15 @@
 //   (`aria-pressed` and `data-pressed`), shared by Toggle and Toggle Group.
 // - slot.ts: a value one part registers once mounted, for another part to
 //   read, such as the id of a popup's Title, shared by Dialog and Popover.
-// - date.ts: dates as ISO date strings, checked, to and from a UTC `Date`, today on
-//   the system's clock, and the `min`/`max`/unavailable check, shared by
-//   Calendar and Date Picker.
+// - date.ts: dates as ISO date strings, checked, a date prop read with a
+//   warning when it is not one, to and from a UTC `Date`, formatted in
+//   UTC, today on the system's clock, and the `min`/`max`/unavailable
+//   check, shared by Calendar and Date Picker.
+// - hiddenDateInput.tsx: the visually hidden `<input type="date">` that is
+//   the form's view of a date, with its native events and form reset,
+//   shared by Calendar and Date Picker.
+// - datePickerContext.ts: what a Date Picker shares with the Calendar
+//   inside its Popup, so that neither imports the other.
 // - changeReason.ts: the reasons of a change that is not a popup's, such as
 //   a Calendar's pick or month, typed for a change callback's details.
 // - preference/: a reader's choice saved in `localStorage` or a cookie and

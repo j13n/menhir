@@ -167,6 +167,22 @@ export const forbiddenModules: Record<string, Forbidden[]> = {
     "typeahead",
     "list-navigation/roving",
   ],
+  // A date picker's Popup is a manual popover placed with offset, flip and
+  // shift: Escape and focus leaving reach its own handlers, so it needs no
+  // dismissal; focus moves to the Calendar's day and back from its Root's
+  // handlers, so it needs no focus module; it is non-modal, has no list and
+  // opens on no hover (#292).
+  "menhir/date-picker": [
+    "focus",
+    "scroll-lock",
+    "hover",
+    "dismissal",
+    "typeahead",
+    "list-navigation",
+    "positioning/size",
+    "positioning/arrow",
+    "positioning/hide",
+  ],
   // A toast's Region is a manual popover shown once and never placed, and
   // a toast is no popup: it only waits for its exit, with `presence/exit`,
   // and closes on Escape from its own key handler (#207).

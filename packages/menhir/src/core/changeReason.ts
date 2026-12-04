@@ -8,12 +8,24 @@
  *   such as a Calendar's Day, which picks it and shows its month.
  * - `previous-press` and `next-press`: a Calendar's Previous or Next.
  * - `arrow-key`: a key moved focus across the edge of a Calendar's month:
- *   an arrow, Home, End, Page Up or Page Down.
+ *   an arrow, Home, End, Page Up or Page Down; or Down Arrow opened a Date
+ *   Picker, which showed its date's month.
  * - `reset`: a form reset put the value back to its default; the event is
  *   the form's `reset`.
+ * - `input-change`: the user typed a date in a Date Picker's Input,
+ *   committed on blur or Enter, or, while its popup is open, one that moved
+ *   the Calendar to its month.
+ * - `trigger-press`: a Date Picker's Trigger opened the popup, which showed
+ *   its date's month.
  */
 export type ChangeReason =
-  "item-press" | "previous-press" | "next-press" | "arrow-key" | "reset";
+  | "item-press"
+  | "previous-press"
+  | "next-press"
+  | "arrow-key"
+  | "reset"
+  | "input-change"
+  | "trigger-press";
 
 /**
  * The second argument of a change callback: why, and the key, pointer or

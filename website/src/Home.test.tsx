@@ -901,6 +901,49 @@ describe("home page", () => {
     );
   });
 
+  test("shows a working Date Picker, linked to its page", async () => {
+    stubPopover();
+    const { getByRole } = setup();
+    const example = within(getByRole("region", { name: "Examples" }));
+    const input = example.getByRole<HTMLInputElement>("combobox", {
+      name: "Date",
+    });
+    expect(input).toHaveAttribute("aria-haspopup", "dialog");
+
+    // Typed, and read back on Enter in the locale's format.
+    fireEvent.input(input, { target: { value: "2026-12-04" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    await new Promise<void>((resolve) => onFlush(resolve));
+    await new Promise<void>((resolve) => onFlush(resolve));
+    expect(input).toHaveValue("12/04/2026");
+
+    // Opened on the chosen day, and a pick closes it.
+    fireEvent.click(
+      example.getByRole("button", {
+        name: "Change date, Friday, December 4, 2026",
+      }),
+    );
+    await new Promise<void>((resolve) => onFlush(resolve));
+    await new Promise<void>((resolve) => onFlush(resolve));
+    expect(input).toHaveAttribute("aria-expanded", "true");
+    const popup = document.getElementById(
+      input.getAttribute("aria-controls")!,
+    )!;
+    fireEvent.click(
+      within(popup).getByRole("gridcell", {
+        name: "Thursday, December 10, 2026",
+      }),
+    );
+    await new Promise<void>((resolve) => onFlush(resolve));
+    await new Promise<void>((resolve) => onFlush(resolve));
+    expect(input).toHaveValue("12/10/2026");
+    expect(input).toHaveAttribute("aria-expanded", "false");
+    expect(example.getByRole("link", { name: "Date Picker" })).toHaveAttribute(
+      "href",
+      "/docs/components/date-picker",
+    );
+  });
+
   test("shows a working Multi Combobox, linked to its page", async () => {
     stubPopover();
     const { getByRole } = setup();

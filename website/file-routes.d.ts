@@ -119,6 +119,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/docs/components/date-picker";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/date-picker"), Extract<"default", keyof typeof import("./src/routes/docs/components/date-picker")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/docs/components/dialog";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/dialog"), Extract<"default", keyof typeof import("./src/routes/docs/components/dialog")>>>;
@@ -633,6 +639,14 @@ declare module "virtual:file-routes" {
           id: "/components/collapsible";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/collapsible"), Extract<"default", keyof typeof import("./src/routes/docs/components/collapsible")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/components/date-picker";
+          id: "/components/date-picker";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/date-picker"), Extract<"default", keyof typeof import("./src/routes/docs/components/date-picker")>>>;
           $$route?: undefined;
           children?: undefined;
         },

@@ -17,6 +17,7 @@ export const popupComponents = [
   "combobox",
   "autocomplete",
   "multi-combobox",
+  "date-picker",
   // No popup of its own to open, but its Region is in the top layer and a
   // closed toast waits for its exit with `floating/presence` (#207).
   "toast",
@@ -71,6 +72,30 @@ export const floatingNeighbourMargins: Record<
   number
 > = {
   "preview-card": 650,
+};
+
+// The component each popup holds as a child the app renders inside it, by
+// folder in src: a Date Picker's Popup holds a Calendar, which reads the
+// Date Picker's context from `core` (#292). Neither imports the other, so
+// an app with Calendar alone bundles nothing of the popup, and one with
+// Date Picker alone nothing of Calendar; test/bundle-size/pairSize.test.ts
+// checks the popup's margin over the child alone, as it checks
+// `floatingNeighbours`, and that Date Picker alone bundles no module of
+// Calendar.
+export const childComponents = {
+  "date-picker": "calendar",
+} as const satisfies Record<string, string>;
+
+// What an app that already has the child pays for the popup, kept as
+// `popupBaseMargins` are.
+export const childComponentMargins: Record<
+  keyof typeof childComponents,
+  number
+> = {
+  // 8,660 B measured on 2026-12-04: the Date Picker's own parts, its
+  // positioning with @floating-ui/dom and presence, over Calendar alone,
+  // which pays for the shared `core` once (#292).
+  "date-picker": 10500,
 };
 
 // The simple component each simple component builds on, by folder in src:

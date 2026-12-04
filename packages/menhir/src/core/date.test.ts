@@ -4,6 +4,7 @@ import {
   fromUTC,
   isDateAvailable,
   isISODate,
+  readISODate,
   systemToday,
   toUTC,
 } from "./date.ts";
@@ -48,6 +49,35 @@ describe("isISODate", () => {
       "hello",
     ])
       expect(isISODate(text), text).toBe(false);
+  });
+});
+
+describe("readISODate", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("returns an ISO date, an ISO month with month, or an absent value, as it is, without a warning", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    expect(readISODate("Calendar", "min", "2026-12-04")).toBe("2026-12-04");
+    expect(readISODate("Calendar", "month", "2026-12", true)).toBe("2026-12");
+    expect(readISODate("Calendar", "value", null)).toBe(null);
+    expect(readISODate("Calendar", "value", undefined)).toBe(undefined);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("reads anything else as null, with a warning naming the component and the prop", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    expect(readISODate("DatePicker", "max", "2026-02-30")).toBe(null);
+    expect(warn).toHaveBeenCalledWith(
+      '[menhir] DatePicker ignored max="2026-02-30", which is not an ISO date, such as "2026-12-04".',
+    );
+    expect(readISODate("Calendar", "month", "2026-13", true)).toBe(null);
+    expect(warn).toHaveBeenLastCalledWith(
+      '[menhir] Calendar ignored month="2026-13", which is not an ISO month, such as "2026-12".',
+    );
   });
 });
 

@@ -239,10 +239,21 @@ import { Calendar } from "menhir/calendar";
   puts it back after the flush.
 - **A form reset** goes back to `defaultValue` through the setter
   (`core/formReset.ts`), with the reason `reset`.
-- **Inside a Date Picker** (#292) Calendar will read Date Picker's context
-  from `core`, render no hidden input, and let its own constraint props
-  give way to Root's, with a dev warning. Built with Date Picker, which
-  adds the context: Calendar alone does not carry it.
+- **Inside a Date Picker** (#292) Calendar reads Date Picker's context
+  from `core/datePickerContext.ts`: it shows the Date Picker's value,
+  takes its `min`, `max`, `isDateUnavailable`, `today`, `locale`,
+  `firstDayOfWeek`, `disabled` and `readOnly` over its own, which give way
+  with a development warning, renders no hidden input and so no
+  `data-required`, which the Date Picker's parts show, and hands a pick to
+  the Date Picker, which closes its popup. It registers a `show` with the
+  context, which moves the month and the focused day when the popup opens
+  and as a date is typed, with the reasons `trigger-press`, `arrow-key` and
+  `input-change` for `onMonthChange`. Outside a Date Picker, `merge` of
+  the props and a missing context returns the props themselves, so a
+  Calendar alone pays only the context read and the branches, 143 B
+  (Size). The date check, the formatter and the hidden input with its
+  events and form reset are `core`'s (`date.ts`, `hiddenDateInput.tsx`),
+  shared with Date Picker. Date Picker's tests cover it (`src/date-picker/README.md`).
 
 ## Test list
 
@@ -376,11 +387,11 @@ date and selected state are still to be heard in VoiceOver, NVDA and JAWS
 
 Measured as `test/bundle-size` measures an entry point: an app that uses
 every part, Rolldown, minified, gzipped, Solid left out.
-Measured on 2026-12-04.
+Measured on 2026-12-04, with Date Picker's support (#292).
 
 | App                   | Size    | Budget |
 | --------------------- | ------- | ------ |
-| `menhir/calendar`     | 3,834 B | 4 kB   |
+| `menhir/calendar`     | 4,048 B | 4.2 kB |
 | `menhir/number-field` | 3,201 B | 3.3 kB |
 | `menhir/separator`    | 747 B   | 900 B  |
 
@@ -390,6 +401,13 @@ twice, for the value and the month shown. The rest is the grid's
 arithmetic and key handler, the ten parts' attributes, the tab stop, the
 hidden input with its events and form reset, and the formatters. No
 dependency: the names and dates are `Intl.DateTimeFormat`'s.
+
+Reading Date Picker's context, and the opening day's search for the
+nearest available day, cost 143 B: 3,834 B before, with a budget of 4 kB,
+which it then passed by 23 B; the budget is now 4.2 kB. Sharing the date
+check, the formatter and the hidden input with Date Picker through `core`
+cost Calendar alone 71 B more, 3,977 B before, and saves an app with both
+9 B.
 
 Checking the date props (`isISODate` and a memo for each of the seven)
 cost 169 B: 3,647 B before, with a budget of 3.8 kB, which it then passed.
