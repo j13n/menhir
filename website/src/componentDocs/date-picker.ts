@@ -256,7 +256,7 @@ export const datePickerDoc: ComponentDoc = {
     {
       id: "native-date-input",
       title: "The native date input, and phones",
-      text: "An app that needs none of a popup the page styles, the page's own locale, unavailable dates or the page's own Calendar may need no component: <input type=\"date\"> gives a field with the browser's picker, min, max, required and the form's value (Calendar's page shows it). On a phone, the system's picker may serve better than any popup: it fills the screen, and the thumb knows it.",
+      text: "An app that needs none of a popup the page styles, the page's own locale, unavailable dates or the page's own Calendar may need no component: <input type=\"date\"> gives a field with the browser's picker, min, max, required and the form's value. On a phone, the system's picker may serve better than any popup: it fills the screen, and the thumb knows it.",
     },
   ],
   tryFirst: {

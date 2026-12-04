@@ -4,6 +4,7 @@ import CssExample from "./css/DatePickerExample";
 import cssExampleCode from "./css/DatePickerExample.tsx?highlight";
 import cssCode from "./css/date-picker.css?highlight";
 import inAFieldCode from "./in-a-field/DatePickerInAField.tsx?highlight";
+import nativeDateInputCode from "./native-date-input/NativeDateInput.tsx?highlight";
 import TailwindExample from "./tailwind/DatePickerExample";
 import tailwindExampleCode from "./tailwind/DatePickerExample.tsx?highlight";
 import todayCode from "./today/DatePickerToday.tsx?highlight";
@@ -27,4 +28,5 @@ export const datePickerExample: ComponentExampleProps = {
 export const datePickerSectionCode = {
   "in-a-field": inAFieldCode,
   today: todayCode,
+  "native-date-input": nativeDateInputCode,
 };
