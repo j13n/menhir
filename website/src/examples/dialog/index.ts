@@ -4,6 +4,8 @@ import bootstrapButtonCode from "../../looks/bootstrap/button.module.css?highlig
 import BootstrapExample from "./bootstrap/DialogExample";
 import bootstrapExampleCode from "./bootstrap/DialogExample.tsx?highlight";
 import bootstrapCssCode from "./bootstrap/dialog.module.css?highlight";
+import sidePanelCssCode from "./at-an-edge/side-panel.css?highlight";
+import sidePanelCode from "./at-an-edge/SidePanel.tsx?highlight";
 import CssExample from "./css/DialogExample";
 import cssExampleCode from "./css/DialogExample.tsx?highlight";
 import cssCode from "./css/dialog.css?highlight";
@@ -39,4 +41,9 @@ export const dialogExample: ComponentExampleProps = {
       files: [{ name: "DialogExample.tsx", code: shadcnExampleCode }],
     },
   },
+};
+
+/** The code of the Dialog page's further sections, by their id. */
+export const dialogSectionCode = {
+  "at-an-edge": [sidePanelCode, sidePanelCssCode],
 };

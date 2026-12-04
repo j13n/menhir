@@ -1,0 +1,54 @@
+/* A full-height panel at the inline end. --drawer-swipe-x is a distance
+   on the screen, negative toward the left, so it moves the panel the same
+   way in either direction; only the slide in and out needs to know which
+   way the end is. */
+.drawer-end {
+  --drawer-out: 100%;
+  box-sizing: border-box;
+  inset-block: 0;
+  width: min(20rem, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin-block: 0;
+  margin-inline: auto 0;
+  padding: 1.5rem;
+  border: 0;
+  translate: var(--drawer-swipe-x, 0) 0;
+  transition: translate 200ms ease-out;
+}
+
+.drawer-end:dir(rtl) {
+  --drawer-out: -100%;
+}
+
+.drawer-end[data-swipe="move"] {
+  transition: none;
+}
+
+.drawer-end[data-open] {
+  animation: drawer-end-in 250ms ease-out;
+}
+
+.drawer-end[data-closed] {
+  animation: drawer-end-out 200ms ease-in forwards;
+}
+
+@keyframes drawer-end-in {
+  from {
+    translate: var(--drawer-out) 0;
+  }
+}
+
+@keyframes drawer-end-out {
+  to {
+    translate: var(--drawer-out) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-end {
+    animation: none !important;
+    transition: none;
+  }
+}

@@ -6,6 +6,7 @@
 export const popupComponents = [
   "dialog",
   "alert-dialog",
+  "drawer",
   "popover",
   "tooltip",
   "preview-card",
@@ -31,6 +32,7 @@ export const popupBases = {
   "alert-dialog": "dialog",
   autocomplete: "combobox",
   "context-menu": "menu",
+  drawer: "dialog",
   menubar: "menu",
   "multi-combobox": "combobox",
 } as const satisfies Record<string, string>;
@@ -48,6 +50,9 @@ export const popupBaseMargins: Record<keyof typeof popupBases, number> = {
   "alert-dialog": 100,
   autocomplete: 300,
   "context-menu": 350,
+  // 825 B measured on 2026-12-04: the Popup, its swipe and what tells a
+  // press to leave alone, over Dialog alone (#293).
+  drawer: 1050,
   menubar: 700,
   // 1,191 B measured on 2026-11-25: its Root, Chips, Value, Chip,
   // ChipRemove, Input and Item, and the List and Popup that wrap

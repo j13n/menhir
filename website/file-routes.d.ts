@@ -131,6 +131,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/docs/components/drawer";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/drawer"), Extract<"default", keyof typeof import("./src/routes/docs/components/drawer")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/docs/components/field";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/field"), Extract<"default", keyof typeof import("./src/routes/docs/components/field")>>>;
@@ -511,6 +517,14 @@ declare module "virtual:file-routes" {
           id: "/components/dialog";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/dialog"), Extract<"default", keyof typeof import("./src/routes/docs/components/dialog")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/components/drawer";
+          id: "/components/drawer";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/drawer"), Extract<"default", keyof typeof import("./src/routes/docs/components/drawer")>>>;
           $$route?: undefined;
           children?: undefined;
         },

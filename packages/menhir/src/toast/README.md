@@ -131,10 +131,20 @@ Decided with the build (#207, "Decide and record"):
   distance in pixels that dismisses (default 50). A press that moves 5 px or less is a click, and moves nothing. While the pointer drags further,
   the Root has `data-swipe="move"` and `--toast-swipe-x` and
   `--toast-swipe-y`, the distance along the allowed directions; released
-  past the threshold it has `data-swipe="end"` and
-  `data-swipe-direction`, and closes with the reason `swipe`; released
-  before, the attributes are removed. A press that became a swipe does not
-  click the button under it.
+  past the threshold, or flicked toward a direction it takes faster than
+  0.5 px/ms, it has `data-swipe="end"` and `data-swipe-direction`, and
+  closes with the reason `swipe`; released before, the attributes are
+  removed. A press that became a swipe does not click the button under
+  it. Only the primary pointer swipes, so a second finger starts nothing.
+- **The swipe moved to `floating/dismissal/swipe.ts`** (#293), so that
+  Drawer shares it, as Radio's hidden input moved to `core` (#147).
+  `Toast.swipe` is now a thin wrapper over it with the same public names,
+  `--toast-swipe-x`, `--toast-swipe-y`, `data-swipe` and
+  `data-swipe-direction`, and sets the Root's `touch-action` itself. Two
+  things came with the move: the flick, and swiping with the primary
+  pointer only. It passes no `ignore`, so a drag that starts on a toast's
+  text or a field in it still swipes; #302 proposes Drawer's filter
+  for it. The move cost `menhir/toast` 120 B (see "Size").
 - **Updating and removing.** `update(id, options)` changes the fields
   given. `add()` with the id of an open toast in the list updates it, and
   with the id of one that has closed and is still leaving, replaces it at once.
@@ -235,11 +245,14 @@ stub (`test/popover/stubPopover.ts`).
 
 - A drag past the threshold in its direction closes the toast, reporting `swipe`, with `data-swipe="end"` and `data-swipe-direction` (C)
 - While dragging, the Root has `data-swipe="move"` and the distance in `--toast-swipe-x` (C)
-- A drag released before the threshold leaves it open, with the attributes removed (C)
+- A drag released slowly before the threshold leaves it open, with the attributes removed (C)
+- A flick short of the threshold closes it, reporting `swipe` (C)
 - A drag the other way moves nothing and closes nothing (C)
 - `threshold` and several directions are taken (C)
 - A press that moves 5 px or less moves nothing, and is still a click on the button under it (C)
 - A press on the Close button that became a swipe does not also click it (C)
+
+The gesture's other cases are `floating/dismissal/swipe.test.tsx`'s (#293).
 
 `measure/measure.test.tsx`
 
@@ -295,16 +308,25 @@ Measured as `test/bundle-size` measures an entry point: Rolldown, minified,
 gzipped, Solid left out, as a production build. The budget is the measured
 size plus about 20%, rounded.
 
-Measured on 2026-11-25.
+Measured on 2026-11-25; `menhir/toast` and the swipe again on 2026-12-04
+(#293).
 
 | What                                        | Size    | Budget |
 | ------------------------------------------- | ------- | ------ |
-| `menhir/toast`, everything                  | 3,389 B | 4 kB   |
+| `menhir/toast`, everything                  | 3,509 B | 4 kB   |
 | The manager and the seven parts             | 2,658 B |        |
-| `Toast.swipe` on top of them                | 453 B   |        |
+| `Toast.swipe` on top of them (2026-11-25)   | 453 B   |        |
+| `floating/dismissal/swipe.ts`, alone        | 661 B   | 800 B  |
 | `Toast.measure` on top of them              | 162 B   |        |
 | Of the parts: `region/dialogHost.ts`, alone | 371 B   |        |
 | `floating/presence/exit.ts`, alone          | 290 B   | 350 B  |
 
 An app that uses every part but `swipe` and `measure` bundles neither
 (`test/bundle-size/toastModules.test.ts`).
+
+Moving the swipe to `floating/dismissal/swipe.ts` (#293) took
+`menhir/toast` from 3,389 B to 3,509 B, 120 B, more than gzip noise: the
+flick is 56 B of it, the primary-pointer check and the `ignore` call 15 B,
+the two fixes from review (a cancelled press, and a click under a threshold below 5 px) 5 B, and the rest, about 45 B, the shared function itself (its prefix, its
+directions and threshold read through functions, and what it returns for
+Drawer). An app with no swipe pays none of it.

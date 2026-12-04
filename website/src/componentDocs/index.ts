@@ -10,6 +10,7 @@ import { comboboxDoc } from "./combobox";
 import { contextMenuDoc } from "./context-menu";
 import { datePickerDoc } from "./date-picker";
 import { dialogDoc } from "./dialog";
+import { drawerDoc } from "./drawer";
 import { fieldDoc } from "./field";
 import { formDoc } from "./form";
 import { inputDoc } from "./input";
@@ -51,6 +52,7 @@ export const componentDocs: ComponentDoc[] = [
   contextMenuDoc,
   datePickerDoc,
   dialogDoc,
+  drawerDoc,
   fieldDoc,
   formDoc,
   inputDoc,

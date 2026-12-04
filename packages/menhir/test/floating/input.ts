@@ -19,8 +19,8 @@ export interface Point {
   y: number;
 }
 
-/** The middle of an element, in the viewport. */
-export function centerOf(element: Element): Point {
+/** The middle of an element, or of a range, in the viewport. */
+export function centerOf(element: Element | Range): Point {
   const { left, top, width, height } = element.getBoundingClientRect();
   return { x: left + width / 2, y: top + height / 2 };
 }

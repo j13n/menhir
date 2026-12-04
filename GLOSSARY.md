@@ -37,8 +37,8 @@ The part of a positioned popup that points at the middle of its anchor, on the p
 _Avoid_: Caret, pointer, tip, beak
 
 **Side**:
-The edge of the anchor a positioned popup is placed against: top, right, bottom or left.
-_Avoid_: Placement (for the side alone), position
+The edge of the anchor a positioned popup is placed against: top, right, bottom or left. Of a Drawer, the edge of the screen it is at and is swiped away toward: top, right, bottom, left, or start or end, the inline edges (#293).
+_Avoid_: Placement (for the side alone), position, edge (for a drawer's side), anchor (for a drawer's side)
 
 **Alignment**:
 Where along its side a positioned popup sits against the anchor: start, center or end, following the writing direction.
@@ -63,6 +63,14 @@ _Avoid_: Hide (for a dismissal), cancel
 **Outside press**:
 A press outside a popup that dismisses it: on a dialog's backdrop, or anywhere outside a popover. It counts on release, and only if the press also started outside.
 _Avoid_: Click outside, interact outside, pointer down outside
+
+**Swipe**:
+A drag by mouse, pen or touch that moves a Drawer or a toast toward an edge and closes it once let go past its threshold, or flicked toward the edge faster than about 0.5 px/ms (#207, #293). A press that moves 5 px or less is a click, not a swipe.
+_Avoid_: Swipe to dismiss (as a name), drag to close, gesture (for this one)
+
+**Drawer**:
+A modal panel at an edge of the screen that is swiped away toward that edge, `menhir/drawer` (#293): a Dialog whose Popup takes a side and a swipe.
+_Avoid_: Sheet, bottom sheet, side panel, off-canvas (words a description may use, since people search for them)
 
 **Leaving**:
 Of a popup: closed, but still shown while its exit animations run. It takes no focus and no press, and is hidden once they have ended.
@@ -137,7 +145,7 @@ To put a suggestion's `value` in an autocomplete's input, by a click or Enter: t
 _Avoid_: Select (a combobox's, which sets a value apart from the text), pick, choose
 
 **Base popup**:
-The popup another popup builds on, whose parts it re-exports: Dialog is Alert Dialog's (#32), Menu is Context Menu's (#100) and Menubar's (#101), and Combobox is Autocomplete's (#104) and Multi Combobox's (#206). The only popup it may import (PLAN.md section 6, rule 4).
+The popup another popup builds on, whose parts it re-exports: Dialog is Alert Dialog's (#32) and Drawer's (#293), Menu is Context Menu's (#100) and Menubar's (#101), and Combobox is Autocomplete's (#104) and Multi Combobox's (#206). The only popup it may import (PLAN.md section 6, rule 4).
 _Avoid_: Parent popup, super-component
 
 ### Popup parts
