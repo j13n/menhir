@@ -22,6 +22,7 @@ export const floatingBudgets: Record<string, string> = {
   "dismissal/outsidePress": "500 B",
   "dismissal/popoverClose": "650 B",
   "dismissal/escape": "400 B",
+  "dismissal/swipe": "800 B",
   // focus/README.md records each size.
   "focus/tabWrap": "1050 B",
   "focus/tabbable": "650 B",

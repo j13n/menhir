@@ -1,0 +1,40 @@
+/* A full-height panel at the inline end, placed with logical properties,
+   so a right-to-left page has it on the left. It slides in on data-open
+   and out on data-closed, which Menhir waits for. */
+.side-panel {
+  --side-panel-out: 100%;
+  box-sizing: border-box;
+  inset-block: 0;
+  width: min(20rem, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin-block: 0;
+  margin-inline: auto 0;
+  padding: 1.5rem;
+  border: 0;
+}
+
+.side-panel:dir(rtl) {
+  --side-panel-out: -100%;
+}
+
+.side-panel[data-open] {
+  animation: side-panel-in 250ms ease-out;
+}
+
+.side-panel[data-closed] {
+  animation: side-panel-in 200ms ease-in reverse forwards;
+}
+
+@keyframes side-panel-in {
+  from {
+    translate: var(--side-panel-out) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-panel {
+    animation: none !important;
+  }
+}

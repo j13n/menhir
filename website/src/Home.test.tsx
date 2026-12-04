@@ -702,6 +702,30 @@ describe("home page", () => {
     );
   });
 
+  test("shows a working Drawer, linked to its page", async () => {
+    stubDialog();
+    const { getByRole } = setup();
+    const example = within(getByRole("region", { name: "Examples" }));
+    fireEvent.click(example.getByRole("button", { name: "Filters" }));
+    // The drawer opens after the click's flush.
+    await Promise.resolve();
+    flush();
+    const drawer = getByRole("dialog", { name: "Filters" });
+    expect(drawer).toHaveAttribute("open");
+    expect(drawer).toHaveAttribute("data-side", "bottom");
+    expect(drawer).toHaveAccessibleDescription(
+      "Swipe down, or press Done, to close.",
+    );
+    fireEvent.click(within(drawer).getByRole("button", { name: "Done" }));
+    await Promise.resolve();
+    flush();
+    expect(drawer).not.toHaveAttribute("open");
+    expect(example.getByRole("link", { name: "Drawer" })).toHaveAttribute(
+      "href",
+      "/docs/components/drawer",
+    );
+  });
+
   test("shows a working Popover, linked to its page", async () => {
     stubPopover();
     const { getByRole } = setup();
@@ -1208,7 +1232,7 @@ describe("home page", () => {
     stubDialog();
     const { artifact } = await captureArtifact(
       () => {
-        const { getByRole } = setup();
+        const { getByRole, getAllByRole } = setup();
         tick(2);
         fireEvent.click(getByRole("switch", { name: "Airplane mode" }));
         fireEvent.click(getByRole("checkbox", { name: "Email updates" }));
@@ -1219,7 +1243,16 @@ describe("home page", () => {
         flush();
         fireEvent.click(getByRole("button", { name: "Edit" }));
         flush();
-        fireEvent.click(getByRole("button", { name: "Done", hidden: true }));
+        // The Dialog's Done, then the Drawer's: their cards are in that order.
+        const [dialogDone, drawerDone] = getAllByRole("button", {
+          name: "Done",
+          hidden: true,
+        });
+        fireEvent.click(dialogDone!);
+        flush();
+        fireEvent.click(getByRole("button", { name: "Filters" }));
+        flush();
+        fireEvent.click(drawerDone!);
         flush();
         fireEvent.click(getByRole("button", { name: "Delete draft" }));
         flush();

@@ -5,7 +5,13 @@ import { describe, expect, it, vi } from "vitest";
 import { afterFlush, createRenderer, isJSDOM, screen } from "#test-utils";
 
 import { centerOf } from "../../../test/floating/input.ts";
-import { dragTo, hold, moved, release } from "../../../test/toast/drag.ts";
+import {
+  dragTo,
+  hold,
+  moved,
+  pause,
+  release,
+} from "../../../test/floating/drag.ts";
 import {
   Notifications,
   rendered,
@@ -74,10 +80,11 @@ describe.skipIf(isJSDOM)("Toast.swipe", () => {
     await release(moved(start, 20, 7));
   });
 
-  it("stays open when released before the threshold, with the attributes removed", async () => {
+  it("stays open when released slowly before the threshold, with the attributes removed", async () => {
     const { id, onOpenChange, start } = await setup();
     await hold(start);
     await dragTo(moved(start, 49));
+    await pause();
     await release(moved(start, 49));
 
     expect(onOpenChange).not.toHaveBeenCalled();
@@ -97,6 +104,20 @@ describe.skipIf(isJSDOM)("Toast.swipe", () => {
 
     expect(onOpenChange).not.toHaveBeenCalled();
     expect(rendered()).toEqual([id]);
+  });
+
+  it("closes the toast on a flick short of the threshold", async () => {
+    const { onOpenChange, start } = await setup();
+    await hold(start);
+    await pause();
+    // Short of the threshold: the last 38 px in a few milliseconds.
+    await dragTo(moved(start, 10), moved(start, 48));
+    await release(moved(start, 48));
+
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false, {
+      reason: "swipe",
+      event: expect.objectContaining({ type: "pointerup" }),
+    });
   });
 
   it("takes a threshold and several directions", async () => {
@@ -134,6 +155,7 @@ describe.skipIf(isJSDOM)("Toast.swipe", () => {
     const close = centerOf(screen.getByRole("button", { name: `Close ${id}` }));
     await hold(close);
     await dragTo(moved(close, 20));
+    await pause();
     await release(moved(close, 20));
     expect(onOpenChange).not.toHaveBeenCalled();
     expect(start).toBeDefined();

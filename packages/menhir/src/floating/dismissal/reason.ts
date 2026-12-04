@@ -30,6 +30,8 @@
  *   list (Combobox).
  * - `enter-key`: Enter closed a combobox's list with no item active
  *   (Combobox).
+ * - `swipe`: a drag or flick toward the edge the popup is at, released
+ *   past its threshold (Drawer, `swipe.ts`).
  */
 export type OpenChangeReason =
   | "escape-key"
@@ -44,7 +46,8 @@ export type OpenChangeReason =
   | "item-press"
   | "arrow-key"
   | "input-change"
-  | "enter-key";
+  | "enter-key"
+  | "swipe";
 
 /**
  * The second argument of `onOpenChange`. `event` is the event that caused

@@ -22,6 +22,7 @@ const budgets = {
   "menhir/context-menu": "13 kB",
   "menhir/date-picker": "11 kB",
   "menhir/dialog": "4.2 kB",
+  "menhir/drawer": "5.2 kB",
   "menhir/field": "1.9 kB",
   "menhir/form": "1.2 kB",
   "menhir/form/standard-schema": "300 B",

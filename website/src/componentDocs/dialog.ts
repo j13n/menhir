@@ -114,4 +114,11 @@ export const dialogDoc: ComponentDoc = {
       action: "Closes the dialog, and the topmost one of nested dialogs.",
     },
   ],
+  sections: [
+    {
+      id: "at-an-edge",
+      title: "A panel at an edge, with no swipe",
+      text: "A side menu or a sheet that no one swipes away is a Dialog placed at an edge: margin-inline: auto 0 and the full height put the <dialog> at the inline end, and a slide on data-open and data-closed brings it in and out. Logical properties put it on the left in a right-to-left page. Escape, a press on the backdrop and Close close it, as any Dialog. For a panel swiped away toward its edge, use Drawer, which adds the swipe's bytes.",
+    },
+  ],
 };

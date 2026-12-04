@@ -6,7 +6,8 @@ and the reason a popup closed (#26). The browser closes the topmost modal
 light dismiss), and nests both (PLAN.md section 8, "What the browser does for
 popups"). This folder adds what is left: a press on a dialog's backdrop,
 Escape for Tooltip's `manual` popover and Navigation Menu's in-page Panels,
-keeping a refused close open, and the reason for each close.
+a swipe toward an edge for Drawer and Toast, keeping a refused close open,
+and the reason for each close.
 
 One file per way of closing, so a popup bundles only those it uses
 (PLAN.md section 6, rule 6): Alert Dialog has no outside press, Tooltip has
@@ -16,15 +17,16 @@ only Escape.
 
 In order of precedence (PLAN.md section 8).
 
-| Source                                                                                                                                                                                                                                        | Read       |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Solid 2.0 idioms: AGENTS.md and `node_modules/solid-js/CHEATSHEET.md` (solid-js 2.0.1)                                                                                                                                                        | 2026-11-22 |
-| WAI-ARIA [modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/): "Escape: Closes the dialog."                                                                                                                         | 2026-11-22 |
-| WAI-ARIA [tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/): "Escape: Dismisses the Tooltip." Focus stays on the trigger                                                                                                    | 2026-11-22 |
-| WAI-ARIA [menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) and [menu and menubar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) patterns: Escape closes the menu that contains focus, and focus returns to its opener | 2026-11-22 |
-| WCAG 2.2 [Understanding 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) (updated 2026-07-12): dismissible "without moving pointer hover or keyboard focus", such as with Esc    | 2026-11-22 |
-| Size: PLAN.md section 6, rules 2 and 6                                                                                                                                                                                                        | 2026-11-22 |
-| HTML standard, [the `popover` attribute](https://html.spec.whatwg.org/multipage/popover.html) (last updated 2026-11-22): light dismiss runs on `pointerdown` and `pointerup`, checks no button, and counts a press on the invoker as inside   | 2026-11-22 |
+| Source                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Read       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Solid 2.0 idioms: AGENTS.md and `node_modules/solid-js/CHEATSHEET.md` (solid-js 2.0.1)                                                                                                                                                                                                                                                                                                                                                                                      | 2026-11-22 |
+| WAI-ARIA [modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/): "Escape: Closes the dialog."                                                                                                                                                                                                                                                                                                                                                       | 2026-11-22 |
+| WAI-ARIA [tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/): "Escape: Dismisses the Tooltip." Focus stays on the trigger                                                                                                                                                                                                                                                                                                                                  | 2026-11-22 |
+| WAI-ARIA [menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) and [menu and menubar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) patterns: Escape closes the menu that contains focus, and focus returns to its opener                                                                                                                                                                                                                               | 2026-11-22 |
+| WCAG 2.2 [Understanding 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) (updated 2026-07-12): dismissible "without moving pointer hover or keyboard focus", such as with Esc                                                                                                                                                                                                                                  | 2026-11-22 |
+| Size: PLAN.md section 6, rules 2 and 6                                                                                                                                                                                                                                                                                                                                                                                                                                      | 2026-11-22 |
+| HTML standard, [the `popover` attribute](https://html.spec.whatwg.org/multipage/popover.html) (last updated 2026-11-22): light dismiss runs on `pointerdown` and `pointerup`, checks no button, and counts a press on the invoker as inside                                                                                                                                                                                                                                 | 2026-11-22 |
+| [Pointer Events, Level 4](https://www.w3.org/TR/pointerevents/) (Working Draft, 2026-10-08): panning is checked against "each element between the hit tested element and its nearest inclusive ancestor that is a scroll container", why the caller of the swipe sets `touch-action` for its axis; the first finger is the primary pointer; a click while captured goes to the capturing element. Read through a summary of the text, not the text itself (the swipe, #293) | 2026-12-04 |
 
 No pattern asks for a press outside to close a popup. The modal dialog
 pattern allows it ("in some implementations, attempts to interact with the
@@ -39,8 +41,9 @@ inert content cause the dialog to close"), and #94 decided Dialog has it.
 | `outsidePress.ts` | `createOutsidePress` | Dialog                   | Reports a press on a dialog's backdrop                                                                           |
 | `popoverClose.ts` | `createPopoverClose` | Popover, the menus       | Reports an `auto` popover the browser closed, with the reason, and shows it again if refused                     |
 | `escape.ts`       | `createEscape`       | Tooltip, Navigation Menu | Reports Escape for a `manual` popover or an in-page Panel, the topmost only, and keeps the popups below it open  |
+| `swipe.ts`        | `createSwipe`        | Drawer, Toast            | A drag or flick toward an edge, by mouse, pen or touch, that calls back to close; plain DOM, no context (#293)   |
 
-Each takes its options as getters and an `onDismiss(details)` callback. The
+Each but `swipe.ts` takes its options as getters and an `onDismiss(details)` callback. The
 popup closes through its own setter, so a controlled popup only asks
 (`createControllableSignal`, PLAN.md section 8, "A part's own state is not
 held by its consumer's async work"):
@@ -89,6 +92,7 @@ reasons; they do not rename these.
 | `link-press`    | A link inside the component was activated, by pointer or keyboard: Navigation Menu's `Link` (#105)                                |
 | `item-press`    | An item of a menu was activated, by pointer or keyboard, which closes every open menu: Menu's items (#99)                         |
 | `arrow-key`     | An arrow key opened or closed a submenu, or a key that moves through a menu closed its open submenu: Menu (#99)                   |
+| `swipe`         | A drag or flick toward the edge the popup is at, let go past its threshold: Drawer's Popup (#293), with the `pointerup`           |
 
 ### Decisions
 
@@ -146,6 +150,32 @@ reasons; they do not rename these.
 - **No way to declare an element inside** that is not in the popup, such as
   a toast: no popup of this phase needs one. A dialog's backdrop covers the
   page, and a popover's light dismiss is the browser's.
+- **The swipe is plain DOM** (#293), moved from `toast/swipe` so that
+  Drawer and Toast share it: `createSwipe(element, prefix, directions,
+threshold, onSwipe, ignore?)`, positional, which minifies smaller than
+  an options object. It reads no context and runs no effect, so it goes
+  with its element: a ref sets it up, and its listeners live as long as
+  the element. `directions` and `threshold` are functions read at each
+  press, so they follow the props they come from, and no direction means
+  no swipe, which is how a closed toast refuses one. It returns `reset`,
+  which Drawer calls once its Popup has closed. The caller sets
+  `touch-action`, since only it knows when its directions change: Toast
+  for its axis, and Drawer none, leaving it to the scroll lock.
+- **What a swipe is**: a press of the primary pointer and button, by
+  mouse, pen or touch, that `ignore` does not claim. It moves nothing until
+  it has gone more than 5 px, so a press that shakes is a click; past that
+  the element captures the pointer, has `data-swipe="move"` and the
+  distance in `<prefix>-x` and `<prefix>-y`, clamped to 0 away from every
+  direction it takes, and swallows the click that ends the press. Let go
+  past the threshold, or faster than 0.5 px/ms toward an edge it takes,
+  measured from the move before the last to the release, it has
+  `data-swipe="end"` and `data-swipe-direction`, keeps the distance and
+  calls back; let go short of that, all is removed. A press that never
+  went past 5 px never calls back, whatever the threshold, nor does one
+  the browser cancels, which also leaves the next click alone. `ignore` gets the
+  press, since a press on selected text is told by its point, not its
+  target. `pointercancel` removes all only while a press is under way, so
+  it does not undo a swipe's `data-swipe="end"` during an exit.
 - **Refusing a close needs the controlled form** (PLAN.md section 8,
   "Nothing cancels the part's handler"): the details have no `cancel()`.
 
@@ -214,6 +244,25 @@ wire each module as a popup component will, through
 - A popover below the tooltip stays open, and the next Escape closes it (C)
 - Listeners exist only while open, and are removed on close and on disposal
 
+`swipe.test.tsx` (C: real pointer input and pointer capture; on a plain element)
+
+- A drag past the threshold calls back with the `pointerup`, with `data-swipe="end"` and the distance kept
+- While dragging, `data-swipe="move"` and the distance, and nothing before the drag starts
+- A slow release short of the threshold removes the attribute and the distance
+- A flick toward the edge short of the threshold calls back
+- A flick away from the edge calls back for nothing and moves nothing
+- A flick back toward where the press started calls back for nothing
+- Several directions are taken, and the one dragged furthest is reported
+- A press that moves 5 px or less is still a click on the button under it
+- No press that moves 5 px or less calls back, whatever the threshold
+- The click of a press that became a swipe is swallowed, and the next is not
+- A press the browser cancels, such as a touch the system takes over, leaves the next click alone
+- Touch and pen swipe
+- A secondary button does not swipe
+- A target `ignore` claims does not swipe, and another does
+- The directions and the threshold are read at each press; none means no swipe
+- The returned `reset` removes what a swipe kept
+
 `test/floating/dismissal/Dismissal.hydrate.test.tsx`
 
 - The server render adds nothing and reads no `document` or `window`
@@ -230,6 +279,8 @@ wire each module as a popup component will, through
 | Safari's `keyCode` 229 for an Escape that ends a composition | Tests run in Chromium (PLAN.md section 5), which reports `isComposing`; revisit with a WebKit report                                                                                                |
 | Focus leaving closes a popup                                 | No popup of this phase closes on it ("Decisions" above); Tooltip's blur is #34's                                                                                                                    |
 | An element declared as inside                                | No popup of this phase needs one ("Decisions" above)                                                                                                                                                |
+| The swipe in jsdom                                           | jsdom has no pointer capture and no layout; `swipe.test.tsx` runs in Chromium only                                                                                                                  |
+| A swipe's hydration                                          | The swipe is set up by a ref, which the server never runs; `test/drawer/Drawer.hydrate.test.tsx` swipes a hydrated Drawer                                                                           |
 | The Android back gesture                                     | Not available to the tests. It reaches the same `cancel` and `beforetoggle` as Escape, without a key, so it reports `close-request`; the `<form method="dialog">` and popover cases cover that path |
 | Firefox and WebKit                                           | Tests run in Chromium (PLAN.md section 5). #94 ran the browser's part in all three engines                                                                                                          |
 
@@ -238,7 +289,8 @@ wire each module as a popup component will, through
 Measured as `test/bundle-size` measures a module (`floatingBudgets.ts`):
 Rolldown, minified, gzipped, Solid left out.
 
-Measured on 2026-11-22. `reason.ts` holds types only, so it adds nothing.
+Measured on 2026-11-22, and `swipe.ts` on 2026-12-04 (#293). `reason.ts`
+holds types only, so it adds nothing.
 
 | File              | Size  | Budget |
 | ----------------- | ----- | ------ |
@@ -246,8 +298,9 @@ Measured on 2026-11-22. `reason.ts` holds types only, so it adds nothing.
 | `outsidePress.ts` | 408 B | 500 B  |
 | `popoverClose.ts` | 526 B | 650 B  |
 | `escape.ts`       | 344 B | 400 B  |
+| `swipe.ts`        | 661 B | 800 B  |
 
 Dialog uses `dialogClose` and `outsidePress`, Alert Dialog uses
 `dialogClose` alone (#32), Popover and the menus `popoverClose`, and Tooltip
-and Navigation Menu (#105) `escape` (`test/bundle-size/popupModules.ts`
-checks what each must not bundle).
+and Navigation Menu (#105) `escape`, and Drawer and Toast `swipe` (#293)
+(`test/bundle-size/popupModules.ts` checks what each must not bundle).

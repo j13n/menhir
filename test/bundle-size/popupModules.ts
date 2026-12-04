@@ -35,6 +35,15 @@ export const forbiddenModules: Record<string, Forbidden[]> = {
     "typeahead",
     "dismissal/outsidePress",
   ],
+  // A drawer is a dialog: neither positioned, nor opened on hover, nor a
+  // list (#293).
+  "menhir/drawer": [
+    "@floating-ui",
+    "positioning",
+    "hover",
+    "list-navigation",
+    "typeahead",
+  ],
   // A popover is non-modal: it keeps the browser's Tab order (#27, #33) and
   // leaves the page scrolling (#28). It does not open on hover, and the
   // browser closes it, so it needs neither a dialog's dismissal nor
@@ -185,12 +194,16 @@ export const forbiddenModules: Record<string, Forbidden[]> = {
   ],
   // A toast's Region is a manual popover shown once and never placed, and
   // a toast is no popup: it only waits for its exit, with `presence/exit`,
-  // and closes on Escape from its own key handler (#207).
+  // and closes on Escape from its own key handler (#207). Of dismissal it
+  // bundles only the swipe, which Drawer shares (#293).
   "menhir/toast": [
     "@floating-ui",
     "positioning",
     "presence/presence",
-    "dismissal",
+    "dismissal/dialogClose",
+    "dismissal/outsidePress",
+    "dismissal/popoverClose",
+    "dismissal/escape",
     "focus",
     "scroll-lock",
     "hover",
