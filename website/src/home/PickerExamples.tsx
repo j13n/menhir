@@ -1,4 +1,5 @@
 import { Autocomplete } from "menhir/autocomplete";
+import { Calendar } from "menhir/calendar";
 import { Combobox, includesText } from "menhir/combobox";
 import { MultiCombobox } from "menhir/multi-combobox";
 import { Select } from "menhir/select";
@@ -12,6 +13,9 @@ const stones = ["Basalt", "Granite", "Limestone", "Sandstone"];
 /** A stone's label, from its value. */
 const stoneLabel = (value: string) =>
   stones.find((stone) => stone.toLowerCase() === value);
+
+const monthButton =
+  "size-6 cursor-pointer rounded text-base hover:bg-stone-100 dark:hover:bg-stone-800";
 
 export default function PickerExamples() {
   // The Combobox's list, filtered by what the user typed.
@@ -205,6 +209,45 @@ export default function PickerExamples() {
             </Autocomplete.Popup>
           </Autocomplete.Root>
         </div>
+      </ExampleCard>
+      <ExampleCard name="Calendar" href="/docs/components/calendar">
+        <Calendar.Root
+          name="visit"
+          locale="en-US"
+          class="mx-auto flex flex-col gap-1 text-xs"
+        >
+          <div class="flex items-center justify-between">
+            <Calendar.Previous aria-label="Previous month" class={monthButton}>
+              ‹
+            </Calendar.Previous>
+            <Calendar.Heading class="text-sm font-medium" />
+            <Calendar.Next aria-label="Next month" class={monthButton}>
+              ›
+            </Calendar.Next>
+          </div>
+          <Calendar.Grid class="border-collapse">
+            <Calendar.GridHead>
+              {(weekday) => (
+                <Calendar.HeadCell
+                  weekday={weekday}
+                  class="w-7 pb-1 font-normal text-stone-500"
+                />
+              )}
+            </Calendar.GridHead>
+            <Calendar.GridBody>
+              {(week) => (
+                <Calendar.Week week={week}>
+                  {(date) => (
+                    <Calendar.Day
+                      date={date}
+                      class="size-7 cursor-pointer rounded text-center outline-none hover:bg-stone-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-stone-500 data-outside-month:text-stone-400 data-selected:bg-stone-900 data-selected:text-white data-today:font-bold dark:hover:bg-stone-800 dark:data-selected:bg-stone-100 dark:data-selected:text-stone-900"
+                    />
+                  )}
+                </Calendar.Week>
+              )}
+            </Calendar.GridBody>
+          </Calendar.Grid>
+        </Calendar.Root>
       </ExampleCard>
     </ExampleGroup>
   );

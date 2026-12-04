@@ -83,6 +83,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/docs/components/calendar";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/calendar"), Extract<"default", keyof typeof import("./src/routes/docs/components/calendar")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/docs/components/checkbox-group";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/checkbox-group"), Extract<"default", keyof typeof import("./src/routes/docs/components/checkbox-group")>>>;
@@ -563,6 +569,14 @@ declare module "virtual:file-routes" {
           id: "/components/tooltip";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/tooltip"), Extract<"default", keyof typeof import("./src/routes/docs/components/tooltip")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/components/calendar";
+          id: "/components/calendar";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/calendar"), Extract<"default", keyof typeof import("./src/routes/docs/components/calendar")>>>;
           $$route?: undefined;
           children?: undefined;
         },

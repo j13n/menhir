@@ -12,6 +12,7 @@ const budgets = {
   "menhir/alert-dialog": "4.1 kB",
   "menhir/autocomplete": "11.5 kB",
   "menhir/avatar": "1.3 kB",
+  "menhir/calendar": "4 kB",
   "menhir/checkbox": "2 kB",
   "menhir/checkbox-group": "2.5 kB",
   "menhir/collapsible": "1.5 kB",

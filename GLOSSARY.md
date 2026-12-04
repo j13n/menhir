@@ -274,6 +274,32 @@ _Avoid_: Container, scroll container (for the part)
 An element that scrolls with `overflow: auto`, styled only by CSS such as `scrollbar-width` and `scrollbar-color`: the recipe to try before a Scroll Area.
 _Avoid_: Plain scroll area, CSS scroll area
 
+### Calendars
+
+**Calendar**:
+A month of days shown as a grid, from which a date is picked by pointer or by keys, `menhir/calendar` (#291): on the page, or inside a Date Picker. Its value is an ISO date.
+_Avoid_: Date grid, month view (for the component); date picker (a field with a popup, #292)
+
+**ISO date**:
+A date as the HTML standard's date string, `YYYY-MM-DD`, such as `"2026-12-04"`: what `<input type="date">` gives the form, with no time and no time zone. A Calendar's value, and every date its parts are given. An ISO month, `YYYY-MM`, is the month shown.
+_Avoid_: Date (for a `Date` object), date string (unqualified)
+
+**Month shown**:
+The month a Calendar's grid shows, state of its own (`month`, `defaultMonth`, `onMonthChange`), apart from the value: Previous, Next and the keys change it without picking a date.
+_Avoid_: Visible month, current month, page
+
+**Focused day**:
+The Day with the grid's one tab stop: the day the keys last moved to in the month shown, else the value, else today, else the month's first available day.
+_Avoid_: Active day, highlighted day
+
+**Unavailable** (a date):
+A date the user cannot pick: before `min`, after `max`, or ruled out by `isDateUnavailable`. Its Day stays focusable, with `aria-disabled` and `data-disabled`.
+_Avoid_: Disabled date, blocked date
+
+**Day** (the part):
+One cell of a Calendar's grid, the `<td role="gridcell">` that takes focus itself, named by its full date. Days of the months before and after are Days too, with `data-outside-month`.
+_Avoid_: Cell, date button
+
 ### Styling
 
 **Look**:

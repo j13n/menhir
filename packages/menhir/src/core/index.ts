@@ -25,6 +25,11 @@
 //   (`aria-pressed` and `data-pressed`), shared by Toggle and Toggle Group.
 // - slot.ts: a value one part registers once mounted, for another part to
 //   read, such as the id of a popup's Title, shared by Dialog and Popover.
+// - date.ts: dates as ISO date strings, checked, to and from a UTC `Date`, today on
+//   the system's clock, and the `min`/`max`/unavailable check, shared by
+//   Calendar and Date Picker.
+// - changeReason.ts: the reasons of a change that is not a popup's, such as
+//   a Calendar's pick or month, typed for a change callback's details.
 // - preference/: a reader's choice saved in `localStorage` or a cookie and
 //   applied to `<html>`, with its pre-paint head script. What the
 //   color-scheme and theme utilities share.

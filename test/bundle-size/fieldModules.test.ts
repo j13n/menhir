@@ -29,6 +29,7 @@ describe("Field", () => {
     "menhir/radio",
     "menhir/number-field",
     "menhir/otp-field",
+    "menhir/calendar",
     "menhir/slider",
     "menhir/form",
   ])("is not in an app that imports %s alone", async (entryPoint) => {
