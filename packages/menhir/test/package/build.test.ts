@@ -17,9 +17,12 @@ function files(pattern: string, cwd: string, exclude: string[] = []) {
 
 const sources = files("**/*.{ts,tsx}", "src/", ["**/*.test.*"]);
 
-// core/index.ts only documents the layer: no entry imports it, so the Vite
-// build, which starts from the component entries, does not reach it.
-const isUnreached = (file: string) => file === "core/index.ts";
+// core/index.ts only documents the layer, and core/changeReason.ts holds only
+// types, which `import type` erases: no entry imports either at run time, so
+// the Vite build, which starts from the component entries, does not reach
+// them. A type-only module of `floating` is an entry, and so built, empty.
+const isUnreached = (file: string) =>
+  file === "core/index.ts" || file === "core/changeReason.ts";
 
 const { "./package.json": _, ...components } = manifest.exports;
 

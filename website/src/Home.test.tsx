@@ -867,6 +867,40 @@ describe("home page", () => {
     );
   });
 
+  test("shows a working Calendar, linked to its page", async () => {
+    const { getByRole } = setup();
+    const example = within(getByRole("region", { name: "Examples" }));
+    const grid = example.getByRole("grid");
+    const heading = document.getElementById(
+      grid.getAttribute("aria-labelledby")!,
+    )!;
+    const month = heading.getAttribute("data-month")!;
+    expect(grid).toHaveAccessibleName(heading.textContent!);
+    expect(within(grid).getAllByRole("gridcell")).toHaveLength(42);
+    // The 15th of the month shown, which no other month's day shares.
+    const fifteenth = within(grid)
+      .getAllByRole("gridcell")
+      .find(
+        (cell) =>
+          cell.textContent === "15" && !cell.hasAttribute("data-outside-month"),
+      )!;
+
+    fireEvent.click(fifteenth);
+    // The value lands after the click's flush (`onFlush`).
+    await new Promise<void>((resolve) => onFlush(resolve));
+    await new Promise<void>((resolve) => onFlush(resolve));
+    expect(fifteenth).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.click(example.getByRole("button", { name: "Next month" }));
+    await new Promise<void>((resolve) => onFlush(resolve));
+    await new Promise<void>((resolve) => onFlush(resolve));
+    expect(heading.getAttribute("data-month")).not.toBe(month);
+    expect(example.getByRole("link", { name: "Calendar" })).toHaveAttribute(
+      "href",
+      "/docs/components/calendar",
+    );
+  });
+
   test("shows a working Multi Combobox, linked to its page", async () => {
     stubPopover();
     const { getByRole } = setup();

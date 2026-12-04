@@ -44,6 +44,11 @@
       "solid": "./dist/source/avatar/index.jsx",
       "import": "./dist/avatar/index.js"
     },
+    "./calendar": {
+      "types": "./dist/source/calendar/index.d.ts",
+      "solid": "./dist/source/calendar/index.jsx",
+      "import": "./dist/calendar/index.js"
+    },
     "./checkbox": {
       "types": "./dist/source/checkbox/index.d.ts",
       "solid": "./dist/source/checkbox/index.jsx",

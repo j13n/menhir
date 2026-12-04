@@ -2,6 +2,7 @@ import { accordionDoc } from "./accordion";
 import { alertDialogDoc } from "./alert-dialog";
 import { autocompleteDoc } from "./autocomplete";
 import { avatarDoc } from "./avatar";
+import { calendarDoc } from "./calendar";
 import { checkboxDoc } from "./checkbox";
 import { checkboxGroupDoc } from "./checkbox-group";
 import { collapsibleDoc } from "./collapsible";
@@ -41,6 +42,7 @@ export const componentDocs: ComponentDoc[] = [
   alertDialogDoc,
   autocompleteDoc,
   avatarDoc,
+  calendarDoc,
   checkboxDoc,
   checkboxGroupDoc,
   collapsibleDoc,

@@ -175,6 +175,7 @@ export const libraries: Library[] = [
     production: solid1Production,
     components: {
       accordion: "corvu/accordion",
+      calendar: "corvu/calendar",
       collapsible: "corvu/disclosure",
       dialog: "corvu/dialog",
       "otp-field": "corvu/otp-field",

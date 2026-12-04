@@ -1,0 +1,6 @@
+/* Keeps each cell's place, so the grid does not move, and leaves the days
+   of the months before and after unseen and out of reach of a press. The
+   arrow keys still reach them, and show their month. */
+td[data-outside-month] {
+  visibility: hidden;
+}
