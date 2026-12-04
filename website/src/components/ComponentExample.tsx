@@ -105,7 +105,10 @@ export default function ComponentExample(props: ComponentExampleProps) {
               <Show when={chosen() === choiceOf(item)}>
                 <div class="flex justify-center rounded-lg border border-stone-200 p-10 dark:border-stone-800">
                   <div
-                    class={{ "unstyled-example": item.styling === "css" }}
+                    class={[
+                      "live-example",
+                      { "unstyled-example": item.styling === "css" },
+                    ]}
                     data-look={item.look}
                   >
                     {item.variant.render()}
