@@ -1,5 +1,5 @@
 import { Toast, toaster } from "@kobalte/core/toast";
-import { Portal } from "solid-js/web";
+import { Portal } from "@solidjs/web";
 
 // A toast's priority is "high" unless it says otherwise: announced at once.
 // "low" waits for the screen reader to finish. The saved toast is "low" so

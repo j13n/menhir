@@ -221,3 +221,121 @@ input:focus-visible + label {
   border: 1px solid #888;
   border-radius: 4px;
 }
+
+/* OTP field: the slots the page draws under the transparent input. The
+   slots' box is positioned, so the input covers it and not the label. */
+.otp {
+  position: relative;
+}
+.otp-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.6rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+  font-size: 1.2rem;
+}
+.otp-slot[data-active] {
+  outline: 3px solid #05f;
+  outline-offset: 2px;
+}
+.otp-caret {
+  position: absolute;
+  width: 1px;
+  height: 1.4rem;
+  background: #111;
+}
+
+/* Drawer: a sheet at the bottom edge. The library sets the transform; the
+   transition is what it waits for before it removes the sheet. */
+.drawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(60vh, 24rem);
+  box-sizing: border-box;
+  padding: 1rem;
+  background: #fff;
+  border-top: 1px solid #888;
+  border-radius: 6px 6px 0 0;
+  z-index: 51;
+}
+.drawer[data-transitioning] {
+  transition: transform 0.3s ease;
+}
+
+/* Resizable: the root is a flex box of panels and handles */
+.resizable {
+  width: 100%;
+  height: 12rem;
+  border: 1px solid #888;
+}
+.resizable-panel {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  overflow: auto;
+}
+.resizable-handle {
+  padding: 0;
+  border: 0;
+  background: #999;
+}
+.resizable-handle[data-orientation="horizontal"] {
+  width: 0.5rem;
+}
+.resizable-handle[data-orientation="vertical"] {
+  height: 0.5rem;
+}
+.resizable-handle[data-active],
+.resizable-handle[data-dragging] {
+  background: #05f;
+}
+
+/* Calendar, and the date picker's: a grid of days. A day is a div with the
+   role of a button. */
+.calendar h2 {
+  margin: 0;
+  min-width: 10rem;
+  font-size: 1rem;
+  text-align: center;
+}
+.calendar table {
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+}
+.calendar th {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #555;
+}
+.calendar td {
+  padding: 1px;
+}
+.calendar [data-type="day"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: default;
+}
+.calendar [data-type="day"][data-outside-month] {
+  color: #999;
+}
+.calendar [data-type="day"][data-today] {
+  border-color: #888;
+}
+.calendar [data-type="day"][data-selected] {
+  background: #05f;
+  color: #fff;
+}
+.calendar [data-type="day"]:focus-visible {
+  outline: 3px solid #05f;
+  outline-offset: 1px;
+}

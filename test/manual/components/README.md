@@ -7,7 +7,7 @@ compares behaviour; no code of theirs is copied.
 
 | App     | Library                    | Framework | Folder               | Port |
 | ------- | -------------------------- | --------- | -------------------- | ---- |
-| Kobalte | `@kobalte/core` 0.13       | Solid 1   | `libraries/kobalte/` | 5191 |
+| Kobalte | `@kobalte/core` 2.0        | Solid 2   | `libraries/kobalte/` | 5191 |
 | corvu   | `corvu` 0.7                | Solid 1   | `libraries/corvu/`   | 5192 |
 | Base UI | `@base-ui/react` 1.9       | React 19  | `libraries/base-ui/` | 5193 |
 | Radix   | `radix-ui` 1.8 (all parts) | React 19  | `libraries/radix/`   | 5194 |
@@ -22,7 +22,7 @@ without the component says so.
 
 The shell (`shared/shell.ts`), the styles (`shared/page.css`) and the words
 (`shared/content.ts`) are shared. The apps are left out of lint
-(`oxlint.config.ts`): the repo's rules are for Solid 2.
+(`oxlint.config.ts`): the repo's rules are for Menhir's own code.
 
 ## Run
 
@@ -100,9 +100,9 @@ out, not rebuilt by hand. A variant gets its own `<h2>`.
 | `toolbar`         | Label "Formatting": buttons "Bold" and "Italic", a separator, a link "Help", and a toggle group "Left", "Center", "Right" if the toolbar has one.                                                                                                                                                              |
 | `tooltip`         | Button "Save" with tooltip "Save the document". A second, disabled button "Publish" with tooltip "Nothing to publish", if the library shows tooltips on disabled triggers.                                                                                                                                     |
 
-A component Menhir has no name for keeps the library's own name, lower case
-with hyphens (`drawer`, `pagination`, `color-area`), and renders the
-library's basic example.
+A component outside this table keeps the library's own name, lower case
+with hyphens (`calendar`, `drawer`, `pagination`, `color-area`), and renders
+the library's basic example.
 
 ## Styles
 
@@ -140,6 +140,17 @@ Read a difference on these pages as the page's, not the library's.
     with both in a bundle `Dialog.Content` has the alert dialog's role.
   - `toggle-group` and `listbox` have no label part; their captions are
     plain text.
+  - `otp-field`: the page draws the six slots, in a positioned box so that
+    the transparent input covers them and not the label. `OTPField.Label`
+    is a `<label>` that names nothing: the input has no accessible name.
+  - `drawer`: `CloseButton` has `aria-label="Dismiss"`, whatever its text.
+  - `date-picker` is a button that opens a calendar; there is no field to
+    type a date in.
+  - In development, Solid 2 reports diagnostics (`STRICT_READ_UNTRACKED`,
+    `EFFECT_WRITES_OWN_SOURCE`, `EFFECT_RELAY_TEAR`) as warnings on
+    `avatar`, `otp-field`, `slider`, `tabs`, `color-area`,
+    `color-channel-field`, `color-field`, `color-slider` and
+    `segmented-control`. They come from Kobalte's components, not the pages.
 - corvu
   - `alert-dialog` is `Dialog` with `role="alertdialog"`.
   - "Save" and "Delete" are plain buttons that set `open`. `Dialog.Close`
@@ -177,10 +188,11 @@ indeterminate until its first change.
 
 | Library | Shared names it has no component for                                                                         |
 | ------- | ------------------------------------------------------------------------------------------------------------ |
-| Kobalte | `checkbox-group`, `fieldset`, `form`, `otp-field`, `scroll-area`, `toolbar`                                  |
+| Kobalte | `checkbox-group`, `fieldset`, `form`, `scroll-area`, `toolbar`                                               |
 | corvu   | all but `accordion`, `alert-dialog`, `collapsible`, `dialog`, `otp-field`, `popover`, `tooltip`              |
 | Base UI | none                                                                                                         |
 | Radix   | `autocomplete`, `checkbox-group`, `combobox`, `fieldset`, `input`, `meter`, `multi-combobox`, `number-field` |
 
 The apps have been loaded in Chromium, page by page, with no console
-errors (2026-11-27). No screen reader has been run against them yet.
+errors (2026-11-27; Kobalte's again on 2.0, 2026-12-05). No screen reader
+has been run against them yet.

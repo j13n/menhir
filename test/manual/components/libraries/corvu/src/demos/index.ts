@@ -33,7 +33,7 @@ export const demos: Demo[] = [
   { slug: "otp-field", label: "OTP Field", component: OtpField },
   { slug: "popover", label: "Popover", component: Popover },
   { slug: "tooltip", label: "Tooltip", component: Tooltip },
-  // What only corvu has a name for.
+  // Names outside the README's table, alphabetically.
   { slug: "calendar", label: "Calendar", component: Calendar },
   { slug: "drawer", label: "Drawer", component: Drawer },
   { slug: "resizable", label: "Resizable", component: Resizable },

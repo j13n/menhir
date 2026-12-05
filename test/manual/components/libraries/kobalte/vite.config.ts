@@ -1,7 +1,7 @@
-// Kobalte on Solid 1. The library ships JSX source, which only this plugin
+// Kobalte 2 on Solid 2. The library ships JSX source, which only this plugin
 // compiles.
+import solid from "@solidjs/vite-plugin";
 import { defineConfig } from "vite";
-import solid from "vite-plugin-solid";
 
 export default defineConfig({
   plugins: [solid()],

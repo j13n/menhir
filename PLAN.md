@@ -38,7 +38,7 @@ Status: first release (2026-11-21). Phases 0 and 1 are done and released as 0.1.
 
 ## 4. Landscape
 
-The established Solid component libraries were built for Solid 1.x, and some of them have Solid 2.0 branches that are unreleased or stalled. Several libraries for Solid 2.0 appeared in late 2026; they follow the file structure of a React library and have its bundle sizes (a Switch is 18 to 22 kB minified). Styled, copy-paste layers built on the existing libraries are potential consumers of Menhir, not competitors.
+The established Solid component libraries were built for Solid 1.x. Kobalte released 2.0.0 for Solid 2.0 on 2026-11-28, with the API of its 0.13 for Solid 1; the others' Solid 2.0 branches are unreleased or stalled. Kobalte 2.0's components that Menhir also has are 79.1 kB together, against Menhir's 40.2 kB, minified and gzipped (2026-12-05; the docs site's bundle-size page measures them again on every build). Several libraries for Solid 2.0 appeared in late 2026; they follow the file structure of a React library and have its bundle sizes (a Switch is 18 to 22 kB minified). Styled, copy-paste layers built on the existing libraries are potential consumers of Menhir, not competitors.
 
 The Solid 2.0 libraries were evaluated by reading their code on 2026-11-19 (#1), and those on npm had their bundles measured. None of them competes on bundle size, and the one viable to contribute to has a goal that conflicts with section 8, so the decision is to continue with Menhir (section 12, question 1).
 

@@ -7,13 +7,14 @@ import type { Entry } from "../../../../shared/shell.ts";
 import "../app.css";
 
 import Accordion from "./accordion.tsx";
-import AlertDialog from "./alert-dialog.tsx";
 import Alert from "./alert.tsx";
+import AlertDialog from "./alert-dialog.tsx";
 import Autocomplete from "./autocomplete.tsx";
 import Avatar from "./avatar.tsx";
 import Badge from "./badge.tsx";
 import Breadcrumbs from "./breadcrumbs.tsx";
 import Button from "./button.tsx";
+import Calendar from "./calendar.tsx";
 import Checkbox from "./checkbox.tsx";
 import Collapsible from "./collapsible.tsx";
 import ColorArea from "./color-area.tsx";
@@ -24,7 +25,9 @@ import ColorSwatch from "./color-swatch.tsx";
 import ColorWheel from "./color-wheel.tsx";
 import Combobox from "./combobox.tsx";
 import ContextMenu from "./context-menu.tsx";
+import DatePicker from "./date-picker.tsx";
 import Dialog from "./dialog.tsx";
+import Drawer from "./drawer.tsx";
 import Field from "./field.tsx";
 import FileField from "./file-field.tsx";
 import Input from "./input.tsx";
@@ -36,12 +39,14 @@ import Meter from "./meter.tsx";
 import MultiCombobox from "./multi-combobox.tsx";
 import NavigationMenu from "./navigation-menu.tsx";
 import NumberField from "./number-field.tsx";
+import OtpField from "./otp-field.tsx";
 import Pagination from "./pagination.tsx";
 import Popover from "./popover.tsx";
 import PreviewCard from "./preview-card.tsx";
 import Progress from "./progress.tsx";
 import Radio from "./radio.tsx";
 import Rating from "./rating.tsx";
+import Resizable from "./resizable.tsx";
 import SegmentedControl from "./segmented-control.tsx";
 import Select from "./select.tsx";
 import Separator from "./separator.tsx";
@@ -51,8 +56,8 @@ import Switch from "./switch.tsx";
 import Tabs from "./tabs.tsx";
 import TimeField from "./time-field.tsx";
 import Toast from "./toast.tsx";
-import ToggleGroup from "./toggle-group.tsx";
 import Toggle from "./toggle.tsx";
+import ToggleGroup from "./toggle-group.tsx";
 import Tooltip from "./tooltip.tsx";
 
 export interface Demo extends Entry {
@@ -86,6 +91,7 @@ export const demos: Demo[] = [
     component: NavigationMenu,
   },
   { slug: "number-field", label: "Number Field", component: NumberField },
+  { slug: "otp-field", label: "OTP Field", component: OtpField },
   { slug: "popover", label: "Popover", component: Popover },
   { slug: "preview-card", label: "Hover Card", component: PreviewCard },
   { slug: "progress", label: "Progress", component: Progress },
@@ -100,11 +106,12 @@ export const demos: Demo[] = [
   { slug: "toggle-group", label: "Toggle Group", component: ToggleGroup },
   { slug: "tooltip", label: "Tooltip", component: Tooltip },
 
-  // What only Kobalte has a name for, alphabetically.
+  // Names outside the README's table, alphabetically.
   { slug: "alert", label: "Alert", component: Alert },
   { slug: "badge", label: "Badge", component: Badge },
   { slug: "breadcrumbs", label: "Breadcrumbs", component: Breadcrumbs },
   { slug: "button", label: "Button", component: Button },
+  { slug: "calendar", label: "Calendar", component: Calendar },
   { slug: "color-area", label: "Color Area", component: ColorArea },
   {
     slug: "color-channel-field",
@@ -115,11 +122,14 @@ export const demos: Demo[] = [
   { slug: "color-slider", label: "Color Slider", component: ColorSlider },
   { slug: "color-swatch", label: "Color Swatch", component: ColorSwatch },
   { slug: "color-wheel", label: "Color Wheel", component: ColorWheel },
+  { slug: "date-picker", label: "Date Picker", component: DatePicker },
+  { slug: "drawer", label: "Drawer", component: Drawer },
   { slug: "file-field", label: "File Field", component: FileField },
   { slug: "link", label: "Link", component: Link },
   { slug: "listbox", label: "Listbox", component: Listbox },
   { slug: "pagination", label: "Pagination", component: Pagination },
   { slug: "rating", label: "Rating", component: Rating },
+  { slug: "resizable", label: "Resizable", component: Resizable },
   {
     slug: "segmented-control",
     label: "Segmented Control",
