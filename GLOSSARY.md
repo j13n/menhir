@@ -72,6 +72,10 @@ _Avoid_: Swipe to dismiss (as a name), drag to close, gesture (for this one)
 A modal panel at an edge of the screen that is swiped away toward that edge, `menhir/drawer` (#293): a Dialog whose Popup takes a side and a swipe.
 _Avoid_: Sheet, bottom sheet, side panel, off-canvas (words a description may use, since people search for them)
 
+**Command palette**:
+A search field over a list of commands, filtered as one types, where activating a command runs it, `menhir/command-palette` (#294): in a Dialog, or on the page without one. Its list is always shown while it is live, so it holds no open state of its own, and nothing is kept as a value.
+_Avoid_: Command menu, quick open, spotlight, launcher, omnibox (words a description may use, since people search for them)
+
 **Leaving**:
 Of a popup: closed, but still shown while its exit animations run. It takes no focus and no press, and is hidden once they have ended.
 _Avoid_: Exiting, unmounting, closing (for this phase)
@@ -97,7 +101,7 @@ In a modal popup, Tab from the last tab stop moving to the first, and Shift+Tab 
 _Avoid_: Focus trap, focus lock, focus loop
 
 **Active item**:
-The item of a list popup that the keyboard acts on: focused in a menu, or named in `aria-activedescendant` by a select's Trigger or a combobox's input, which keeps focus. It carries `data-active`, and none is active while the popup is closed.
+The item of a list popup that the keyboard acts on: focused in a menu, or named in `aria-activedescendant` by a select's Trigger or a combobox's or a command palette's input, which keeps focus. It carries `data-active`, and none is active while the popup is closed. A command palette's first item is active whenever its list turns live or its items change.
 _Avoid_: Highlighted item, current item, focused item (it may not have focus), selected item (a selection is a value)
 
 **Submenu**:
@@ -125,7 +129,7 @@ The element the toasts are in: a landmark, a polite live region and a `manual` p
 _Avoid_: Viewport, container, toaster
 
 **Activate**:
-To use an item of a menu, by a click, Enter or Space: it calls its `onClick` and closes every open menu.
+To use an item of a menu, by a click, Enter or Space: it calls its `onClick` and closes every open menu. A command palette's item is activated by a click, or by Enter in its input while it is the active item, and the palette closes.
 _Avoid_: Select (a selection is a value), choose, trigger (as a verb)
 
 **Select** (the verb):
@@ -137,7 +141,7 @@ The item whose `value` is the select's or the combobox's value, or one of a mult
 _Avoid_: Active item (the keys' position), current item, checked item
 
 **Input value**:
-The text in a combobox's input, apart from its value: what the user typed, or the selected item's label. A multi combobox's is only what the user typed, emptied once an item is selected. The form receives the value, not the text. An autocomplete has no input value apart from its value: its value is the text.
+The text in a combobox's input, apart from its value: what the user typed, or the selected item's label. A multi combobox's is only what the user typed, emptied once an item is selected. The form receives the value, not the text. An autocomplete has no input value apart from its value: its value is the text. A command palette's input value is only what the user typed, emptied once it has closed; it has no value.
 _Avoid_: Query (the app's filter, which follows the text only while the user types), search term, input text
 
 **Accept**:
@@ -145,7 +149,7 @@ To put a suggestion's `value` in an autocomplete's input, by a click or Enter: t
 _Avoid_: Select (a combobox's, which sets a value apart from the text), pick, choose
 
 **Base popup**:
-The popup another popup builds on, whose parts it re-exports: Dialog is Alert Dialog's (#32) and Drawer's (#293), Menu is Context Menu's (#100) and Menubar's (#101), and Combobox is Autocomplete's (#104) and Multi Combobox's (#206). The only popup it may import (PLAN.md section 6, rule 4).
+The popup another popup builds on, whose parts it re-exports: Dialog is Alert Dialog's (#32), Drawer's (#293) and Command Palette's (#294), Menu is Context Menu's (#100) and Menubar's (#101), and Combobox is Autocomplete's (#104) and Multi Combobox's (#206). The only popup it may import (PLAN.md section 6, rule 4).
 _Avoid_: Parent popup, super-component
 
 ### Popup parts
@@ -173,15 +177,15 @@ A button inside a popup that closes it.
 _Avoid_: Dismiss button, cancel (as the part's name)
 
 **Item**:
-An entry of a list popup that the keys move through: a menu's action, checkbox or radio option, or a submenu's trigger, which does something when activated, a select's or a combobox's entry, which is selected, or an autocomplete's suggestion, which is accepted. A select's, a combobox's or an autocomplete's Item has the `option` role. Outside popups, one control of a group that holds one value: a Toggle Group's toggle button, a Checkbox Group's checkbox, a Radio's radio button.
+An entry of a list popup that the keys move through: a menu's action, checkbox or radio option, or a submenu's trigger, which does something when activated, a select's or a combobox's entry, which is selected, an autocomplete's suggestion, which is accepted, or a command palette's command, which is activated. A select's, a combobox's, an autocomplete's or a command palette's Item has the `option` role. Outside popups, one control of a group that holds one value: a Toggle Group's toggle button, a Checkbox Group's checkbox, a Radio's radio button.
 _Avoid_: Option (as the part's name), entry, row, menu entry
 
 **List** (the part):
-The `listbox` inside a combobox's Popup, which holds its items; the Popup around it also holds a Status or a loading message.
+The `listbox` that holds a combobox's or a command palette's items; around it, the Popup also holds a Status or a loading message.
 _Avoid_: Listbox (as the part's name), options, menu
 
 **Status** (the part):
-A combobox's live region, which says the number of items in the app's words while the list is open: a message for an empty list, or a count for a screen reader.
+A combobox's or a command palette's live region, which says the number of items in the app's words while the list is open (a command palette's, while live): a message for an empty list, or a count for a screen reader.
 _Avoid_: Empty (it says more than that), live region (as the part's name), announcer
 
 **Value** (the part):

@@ -154,6 +154,23 @@ describe("built package", () => {
     }
   });
 
+  it("bundles the parts Dialog and Command Palette share once, and the filter Combobox shares", async () => {
+    const code = await bundle("dialogAndCommandPalette.js");
+
+    for (const name of [
+      "DialogRoot",
+      "DialogTitle",
+      "renderDialogPopup",
+      "DialogPopup",
+      "CommandPalettePopup",
+      "createOutsidePress",
+      "createActiveDescendantList",
+      "includesText",
+    ]) {
+      expect(count(code, name)).toBe(1);
+    }
+  });
+
   it("bundles the parts Combobox and Autocomplete share once", async () => {
     const code = await bundle("comboboxAndAutocomplete.js");
 

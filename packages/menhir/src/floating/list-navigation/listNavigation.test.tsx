@@ -449,6 +449,24 @@ describe.each(forms)("list navigation, $form", ({ List }) => {
     );
 
     it.skipIf(isJSDOM)(
+      "moves quietly, without focusing or scrolling, as the pointer does",
+      async () => {
+        let list!: ListNavigation<TestItem>;
+        await render(() => (
+          <List items={fruit} scroll onList={(value) => (list = value)} />
+        ));
+        const before = document.activeElement;
+
+        list.move(list.items().at(-1), true);
+        flush();
+
+        expect(activeLabel()).toBe("Fig");
+        expect(scroller().scrollTop).toBe(0);
+        expect(document.activeElement).toBe(before);
+      },
+    );
+
+    it.skipIf(isJSDOM)(
       "scrolls the item the keyboard moves to into view at the near edge",
       async () => {
         await render(() => <List items={fruit} scroll />);

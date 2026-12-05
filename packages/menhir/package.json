@@ -79,6 +79,11 @@
       "solid": "./dist/source/combobox/index.jsx",
       "import": "./dist/combobox/index.js"
     },
+    "./command-palette": {
+      "types": "./dist/source/command-palette/index.d.ts",
+      "solid": "./dist/source/command-palette/index.jsx",
+      "import": "./dist/command-palette/index.js"
+    },
     "./context-menu": {
       "types": "./dist/source/context-menu/index.d.ts",
       "solid": "./dist/source/context-menu/index.jsx",

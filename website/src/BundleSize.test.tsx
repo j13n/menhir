@@ -77,6 +77,19 @@ describe("bundle size page", () => {
     );
   });
 
+  test("says the libraries without a command palette are measured by their dialog and autocomplete or combobox modules", () => {
+    const { getByRole } = render(() => <BundleSize />);
+    const notes = within(
+      getByRole("region", { name: "Other libraries" }),
+    ).getByRole("list", { name: "Notes" });
+    expect(notes).toHaveTextContent(
+      "Base UI has no command palette: this is its @base-ui/react/dialog and @base-ui/react/autocomplete",
+    );
+    expect(notes).toHaveTextContent(
+      "Kobalte has no command palette: this is its @kobalte/core/dialog and @kobalte/core/combobox",
+    );
+  });
+
   test("compares the components imported together", () => {
     const { getByRole } = render(() => <BundleSize />);
     const comparison = within(getByRole("region", { name: "Other libraries" }));

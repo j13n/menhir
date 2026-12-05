@@ -1,4 +1,4 @@
-// The test list and the cases left out are in ../README.md.
+// The test list and the cases left out are in ../combobox/README.md.
 import { describe, expect, it } from "vitest";
 
 import { includesText } from "./includesText.ts";

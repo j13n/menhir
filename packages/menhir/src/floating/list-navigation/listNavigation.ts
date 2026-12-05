@@ -53,9 +53,11 @@ export interface ListNavigation<T extends ListItem> {
   /**
    * Makes `item` active as the keyboard does: it is focused, in the roving
    * form, and scrolled into view. An item the keys do not reach is ignored;
-   * `undefined` leaves no item active.
+   * `undefined` leaves no item active. `quietly` makes it active as the
+   * pointer does, neither focused nor scrolled, such as an item a
+   * component makes active by itself, which must not scroll the page.
    */
-  move(item: T | undefined): void;
+  move(item: T | undefined, quietly?: boolean): void;
   /**
    * Arrow keys, Home and End, from one of the items or from the element
    * that hands them over; returns whether it used the key.
@@ -126,9 +128,10 @@ export function createListNavigation<T extends ListItem>(
     items: () => ordered().filter(reachable),
     active,
     isActive: (item) => activeSignal(item)[0](),
-    move: (item) => {
+    move: (item, quietly) => {
       if (item && !reachable(item)) return;
       activate(item);
+      if (quietly) return;
       // While the popup is closed, the item takes no focus and does not
       // scroll, though an exit animation may still show it: it is focused
       // and scrolled into view once the popup opens (below).
@@ -213,6 +216,9 @@ export function createListNavigation<T extends ListItem>(
         activate(undefined);
         return;
       }
+      // A list that is always shown, with `open` left out, takes no focus
+      // and scrolls nothing as it mounts (#294).
+      if (!open) return;
       // Once the popup is shown: after its own `showPopover()` in this
       // flush, whichever effect runs first, as `focus/initialFocus.ts`.
       queueMicrotask(() => {

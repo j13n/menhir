@@ -138,6 +138,11 @@ What the browser does, the `floating` layer adds, and the parts decide:
   once (`src/alert-dialog/README.md`, "Size"). A part outside its Root
   names both Roots in its error, since the part cannot tell which one is
   missing.
+- **Command Palette builds on them too** (#294): its Root renders this
+  Root, it re-exports the Trigger, Title, Description and Close, and its
+  Popup calls `popup/renderDialogPopup.tsx` with `createOutsidePress` and
+  initial focus on its Input. This folder did not change for it, so its
+  parts' development messages name Dialog (`src/command-palette/README.md`).
 - **Nested dialogs** need nothing of their own: a Dialog inside another's
   Popup opens over it, Escape closes the topmost (the close request goes to
   it alone), the outside press of each counts only on its own backdrop,

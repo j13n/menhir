@@ -1,0 +1,156 @@
+/* The least CSS that makes the Command Palette look like one: a card near
+   the top of the screen over a dimmed page, with the search field above a
+   list that scrolls. The <dialog> is in the top layer; its margins place
+   it, and ::backdrop covers the page behind it. The item the keys or the
+   pointer reached has data-active, and a disabled one data-disabled. The
+   Status is empty unless no command matches. The card fades in on
+   data-open and out on data-closed: the Popup stays shown until the exit
+   animation has ended. Colours are Tailwind's stone palette; light-dark()
+   picks the second one in dark mode (color-scheme: dark). */
+.command-palette-example {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font:
+    0.875rem system-ui,
+    sans-serif;
+}
+
+.command-palette-example p {
+  margin: 0;
+}
+
+.command-palette-button {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid
+    light-dark(
+      oklch(86.9% 0.005 56.366) /* stone-300 */,
+      oklch(44.4% 0.011 73.639) /* stone-600 */
+    );
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.command-palette-popup {
+  box-sizing: border-box;
+  width: min(32rem, calc(100% - 2rem));
+  max-width: none;
+  /* Near the top, so the card does not move as the list gets shorter. */
+  margin: 15dvh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid
+    light-dark(
+      oklch(92.3% 0.003 48.717) /* stone-200 */,
+      oklch(37.4% 0.01 67.558) /* stone-700 */
+    );
+  border-radius: 0.75rem;
+  background: light-dark(white, oklch(21.6% 0.006 56.043) /* stone-900 */);
+  color: inherit;
+  font:
+    0.875rem system-ui,
+    sans-serif;
+  box-shadow: 0 16px 48px oklch(0% 0 0 / 20%);
+}
+
+.command-palette-popup::backdrop {
+  background: oklch(0% 0 0 / 40%);
+}
+
+.command-palette-popup[data-open],
+.command-palette-popup[data-open]::backdrop {
+  animation: command-palette-fade 150ms ease-out;
+}
+
+.command-palette-popup[data-closed],
+.command-palette-popup[data-closed]::backdrop {
+  animation: command-palette-fade 150ms ease-in reverse forwards;
+}
+
+@keyframes command-palette-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-palette-popup,
+  .command-palette-popup::backdrop {
+    animation: none !important;
+  }
+}
+
+/* The Title names the dialog for a screen reader; the input says the rest. */
+.command-palette-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.command-palette-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-bottom: 1px solid
+    light-dark(
+      oklch(92.3% 0.003 48.717) /* stone-200 */,
+      oklch(37.4% 0.01 67.558) /* stone-700 */
+    );
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.command-palette-list {
+  max-height: 18rem;
+  padding: 0.25rem;
+  overflow-y: auto;
+}
+
+.command-palette-group-label {
+  padding: 0.5rem 0.5rem 0.25rem;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.command-palette-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  cursor: default;
+  user-select: none;
+}
+
+.command-palette-item[data-active] {
+  background: light-dark(
+    oklch(97% 0.001 106.424) /* stone-100 */,
+    oklch(26.8% 0.007 34.298) /* stone-800 */
+  );
+}
+
+.command-palette-item[data-disabled] {
+  opacity: 0.5;
+}
+
+.command-palette-kbd {
+  font: inherit;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.command-palette-status:not(:empty) {
+  padding: 0.75rem 1rem;
+  opacity: 0.7;
+}

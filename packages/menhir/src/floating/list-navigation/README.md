@@ -69,15 +69,15 @@ server HTML has no `aria-activedescendant`.
 
 What both return:
 
-| Member                       | What it is                                                                                                                                                          |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `register(item)`             | Adds a mounted item; returns what removes it. An item is `{ element, text? }`, plus `id` in the `aria-activedescendant` form                                        |
-| `items()`                    | The items the keys reach, in document order                                                                                                                         |
-| `active()`                   | The active item, or `undefined`                                                                                                                                     |
-| `isActive(item)`             | Whether this item is the active one. A move re-runs it for the two items that change, not for every item                                                            |
-| `move(item)`                 | Makes the item active as a key does: focused in the roving form, and scrolled into view. `undefined` leaves none active                                             |
-| `onKeyDown(event)`           | Arrow keys, Home and End, and the keys into an item and out of the list, from one of its items or the element that hands them over; returns whether it used the key |
-| `onPointerMove(item, event)` | The pointer moving on an item makes it active, without scrolling                                                                                                    |
+| Member                       | What it is                                                                                                                                                                                   |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `register(item)`             | Adds a mounted item; returns what removes it. An item is `{ element, text? }`, plus `id` in the `aria-activedescendant` form                                                                 |
+| `items()`                    | The items the keys reach, in document order                                                                                                                                                  |
+| `active()`                   | The active item, or `undefined`                                                                                                                                                              |
+| `isActive(item)`             | Whether this item is the active one. A move re-runs it for the two items that change, not for every item                                                                                     |
+| `move(item, quietly?)`       | Makes the item active as a key does: focused in the roving form, and scrolled into view. `undefined` leaves none active. `quietly`, as the pointer does: neither focused nor scrolled (#294) |
+| `onKeyDown(event)`           | Arrow keys, Home and End, and the keys into an item and out of the list, from one of its items or the element that hands them over; returns whether it used the key                          |
+| `onPointerMove(item, event)` | The pointer moving on an item makes it active, without scrolling                                                                                                                             |
 
 ### What typeahead reads
 
@@ -136,7 +136,13 @@ without typeahead bundles none of it (`test/bundle-size/popupModules.test.ts`).
   the component sets one on each opening, such as the first or last by the
   key that opened it, or a Select's selected option, and a `move` while
   closed, as typeahead makes on a closed Select, stays until it opens. A
-  list that is not in a popup leaves `open` out.
+  list that is not in a popup leaves `open` out, and its active item is
+  neither focused nor scrolled into view as it mounts, which would scroll
+  the page to it, as an inline Command Palette's first build did (#294).
+- **`move(item, quietly)`** makes the item active as the pointer does,
+  neither focused nor scrolled, for an item a component hands the list
+  without a key: a Command Palette derives its first item, and gives it to
+  the list quietly before a key moves from it (#294).
 - **Which items the keys reach is the component's** (`reachable`), since
   the keyboard practice keeps disabled menu items and options focusable.
   An item that is not reachable is never active: the keys skip it, the
@@ -240,6 +246,7 @@ typeahead's tests (#98).
 - A move re-runs the reads of the two items that change, of 200
 - The pointer moving on an item makes it active, with a mouse or a pen; on an unreachable item, or by touch, it changes nothing
 - The keyboard scrolls the active item into view at the near edge (C)
+- `move(item, true)` makes it active without focusing or scrolling, as the pointer does (C)
 - An item moved to while the popup is closed is scrolled into view once it opens (C)
 - An item moved to while the popup is closed but still shown, as during an exit animation, does not scroll (C)
 - The pointer does not scroll for the item it moves on (C, real pointer)
@@ -294,14 +301,16 @@ typeahead's tests (#98).
 Measured as `test/bundle-size` measures a module (`floatingBudgets.ts`):
 Rolldown, minified, gzipped, Solid left out.
 
-Measured on 2026-11-23. `roving.ts` and `activeDescendant.ts` include
-`listNavigation.ts`.
+Measured on 2026-12-05, after #294 (975 B, 1,005 B and 1,010 B on
+2026-11-23: `move`'s `quietly` and the list that is always shown scrolling
+nothing as it mounts added 4 B to 5 B). `roving.ts` and
+`activeDescendant.ts` include `listNavigation.ts`.
 
 | File                  | Size    | Budget  |
 | --------------------- | ------- | ------- |
-| `listNavigation.ts`   | 975 B   | 1,150 B |
-| `roving.ts`           | 1,005 B | 1,200 B |
-| `activeDescendant.ts` | 1,010 B | 1,200 B |
+| `listNavigation.ts`   | 979 B   | 1,150 B |
+| `roving.ts`           | 1,009 B | 1,200 B |
+| `activeDescendant.ts` | 1,015 B | 1,200 B |
 
-Menu uses `roving`, Select, Combobox and Autocomplete `activeDescendant`. Dialog, Alert Dialog,
+Menu uses `roving`, Select, Combobox, Autocomplete and Command Palette `activeDescendant`. Dialog, Alert Dialog,
 Popover and Tooltip bundle none of it (`test/bundle-size/popupModules.ts`).

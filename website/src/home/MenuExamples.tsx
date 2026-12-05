@@ -1,8 +1,9 @@
+import { CommandPalette, includesText } from "menhir/command-palette";
 import { ContextMenu } from "menhir/context-menu";
 import { Menu } from "menhir/menu";
 import { Menubar } from "menhir/menubar";
 import { NavigationMenu } from "menhir/navigation-menu";
-import { For } from "solid-js";
+import { createMemo, createSignal, For } from "solid-js";
 
 import { ExampleCard, ExampleGroup } from "./ExampleGroup";
 
@@ -24,7 +25,22 @@ const siteSections = [
   },
 ];
 
+// The Command Palette example's commands.
+const documentCommands = [
+  "New document",
+  "Rename",
+  "Duplicate",
+  "Move to trash",
+];
+
 export default function MenuExamples() {
+  // The Command Palette's list, filtered by what the user typed, and the
+  // command it ran last.
+  const [commandQuery, setCommandQuery] = createSignal("");
+  const shownCommands = createMemo(() =>
+    documentCommands.filter((command) => includesText(command, commandQuery())),
+  );
+  const [ran, setRan] = createSignal("Nothing yet");
   return (
     <ExampleGroup category="Menus & navigation">
       <ExampleCard name="Menu" href="/docs/components/menu">
@@ -139,6 +155,48 @@ export default function MenuExamples() {
             </Menubar.Popup>
           </Menubar.Menu>
         </Menubar.Root>
+      </ExampleCard>
+      <ExampleCard
+        name="Command Palette"
+        href="/docs/components/command-palette"
+      >
+        <div class="flex items-center justify-between gap-4">
+          {/* Not an <output>: its status role would be one more on the page. */}
+          <span>Ran: {ran()}</span>
+          <CommandPalette.Root onInputValueChange={setCommandQuery}>
+            <CommandPalette.Trigger class="shrink-0 cursor-pointer rounded-md border border-stone-300 px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:border-stone-700">
+              Commands
+            </CommandPalette.Trigger>
+            <CommandPalette.Popup class="mx-auto mt-[15vh] w-[min(28rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-stone-200 bg-white p-0 text-sm text-inherit shadow-xl transition-[opacity,scale] duration-150 backdrop:bg-black/40 backdrop:transition-opacity backdrop:duration-150 data-closed:scale-95 data-closed:opacity-0 data-closed:backdrop:opacity-0 motion-reduce:transition-none dark:border-stone-800 dark:bg-stone-900 starting:open:scale-95 starting:open:opacity-0 starting:open:backdrop:opacity-0">
+              <CommandPalette.Title class="sr-only">
+                Commands
+              </CommandPalette.Title>
+              <CommandPalette.Input
+                aria-label="Search commands"
+                placeholder="Type a command…"
+                class="box-border w-full border-0 border-b border-stone-200 bg-transparent px-4 py-3 text-inherit outline-none dark:border-stone-800"
+              />
+              <CommandPalette.List
+                aria-label="Commands"
+                class="max-h-64 overflow-y-auto p-1"
+              >
+                <For each={shownCommands()}>
+                  {(command) => (
+                    <CommandPalette.Item
+                      class="cursor-default rounded px-3 py-2 select-none data-active:bg-stone-100 dark:data-active:bg-stone-800"
+                      onClick={() => setRan(command)}
+                    >
+                      {command}
+                    </CommandPalette.Item>
+                  )}
+                </For>
+              </CommandPalette.List>
+              <CommandPalette.Status class="px-4 py-3 text-stone-500 empty:hidden">
+                {(count) => count === 0 && "No commands found"}
+              </CommandPalette.Status>
+            </CommandPalette.Popup>
+          </CommandPalette.Root>
+        </div>
       </ExampleCard>
       <ExampleCard
         name="Navigation Menu"

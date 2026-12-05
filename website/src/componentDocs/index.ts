@@ -7,6 +7,7 @@ import { checkboxDoc } from "./checkbox";
 import { checkboxGroupDoc } from "./checkbox-group";
 import { collapsibleDoc } from "./collapsible";
 import { comboboxDoc } from "./combobox";
+import { commandPaletteDoc } from "./command-palette";
 import { contextMenuDoc } from "./context-menu";
 import { datePickerDoc } from "./date-picker";
 import { dialogDoc } from "./dialog";
@@ -49,6 +50,7 @@ export const componentDocs: ComponentDoc[] = [
   checkboxGroupDoc,
   collapsibleDoc,
   comboboxDoc,
+  commandPaletteDoc,
   contextMenuDoc,
   datePickerDoc,
   dialogDoc,
