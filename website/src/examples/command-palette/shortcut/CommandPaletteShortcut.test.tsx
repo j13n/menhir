@@ -4,6 +4,7 @@ import { flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import CommandPaletteShortcut from "./CommandPaletteShortcut";
+import { untimedAttribution } from "../../../untimedAttribution";
 
 /** Lets the palette's writes land: they follow the event's flush. */
 async function settle() {
@@ -45,38 +46,41 @@ afterEach(() => {
 
 describe("the Command Palette page's Opened with Ctrl+K recipe", () => {
   test("opens on Control+K or Command+K, cancelling the browser's, closes on it again, and leaves other keys alone", async () => {
-    const { artifact } = await captureArtifact(async () => {
-      const { container, getByRole, unmount } = render(() => (
-        <CommandPaletteShortcut />
-      ));
-      const dialog = container.querySelector("dialog")!;
-      expect(getByRole("button", { name: /Commands/ })).toHaveAttribute(
-        "aria-keyshortcuts",
-        "Control+K Meta+K",
-      );
+    const { artifact } = await captureArtifact(
+      async () => {
+        const { container, getByRole, unmount } = render(() => (
+          <CommandPaletteShortcut />
+        ));
+        const dialog = container.querySelector("dialog")!;
+        expect(getByRole("button", { name: /Commands/ })).toHaveAttribute(
+          "aria-keyshortcuts",
+          "Control+K Meta+K",
+        );
 
-      expect(fireEvent.keyDown(document.body, { key: "k" })).toBe(true);
-      expect(
-        fireEvent.keyDown(document.body, {
-          key: "k",
-          shiftKey: true,
-          ctrlKey: true,
-        }),
-      ).toBe(true);
-      await settle();
-      expect(dialog).not.toHaveAttribute("open");
+        expect(fireEvent.keyDown(document.body, { key: "k" })).toBe(true);
+        expect(
+          fireEvent.keyDown(document.body, {
+            key: "k",
+            shiftKey: true,
+            ctrlKey: true,
+          }),
+        ).toBe(true);
+        await settle();
+        expect(dialog).not.toHaveAttribute("open");
 
-      expect(
-        fireEvent.keyDown(document.body, { key: "k", ctrlKey: true }),
-      ).toBe(false);
-      await settle();
-      expect(dialog).toHaveAttribute("open");
+        expect(
+          fireEvent.keyDown(document.body, { key: "k", ctrlKey: true }),
+        ).toBe(false);
+        await settle();
+        expect(dialog).toHaveAttribute("open");
 
-      fireEvent.keyDown(document.activeElement!, { key: "k", metaKey: true });
-      await settle();
-      expect(dialog).not.toHaveAttribute("open");
-      unmount();
-    });
+        fireEvent.keyDown(document.activeElement!, { key: "k", metaKey: true });
+        await settle();
+        expect(dialog).not.toHaveAttribute("open");
+        unmount();
+      },
+      { attribution: untimedAttribution },
+    );
     expectNoDiagnostics(artifact);
   });
 });

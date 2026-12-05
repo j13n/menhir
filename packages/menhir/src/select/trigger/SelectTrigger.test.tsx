@@ -28,6 +28,7 @@ import {
   trigger,
 } from "../../../test/select/queries.ts";
 import { Select } from "../index.ts";
+import { untimedAttribution } from "../../../test/diagnostics.ts";
 
 describeConformance(
   "<Select.Trigger />",
@@ -119,7 +120,7 @@ describe("<Select.Trigger />", () => {
           expect(trigger()).not.toHaveAttribute("aria-activedescendant");
         }
       },
-      { attribution: true },
+      { attribution: untimedAttribution },
     );
 
     expectNoDiagnostics(artifact);

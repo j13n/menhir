@@ -12,6 +12,7 @@ import {
 import { FRAME_MS } from "./components/MenhirScene";
 // Kept outside src/routes so the file-system router never sees it as a page.
 import Home from "./routes/index";
+import { untimedAttribution } from "./untimedAttribution";
 
 /** jsdom has no matchMedia; this answers the reduced-motion query. */
 function preferReducedMotion(reduce: boolean) {
@@ -1293,7 +1294,7 @@ describe("home page", () => {
         flush();
         tick();
       },
-      { scenario: "home-page" },
+      { scenario: "home-page", attribution: untimedAttribution },
     );
     expectNoDiagnostics(artifact);
   });

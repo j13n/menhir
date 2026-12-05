@@ -5,6 +5,7 @@ import { describe, expect, test } from "vitest";
 import type { ComparedLibrary } from "virtual:size-comparison";
 
 import ComparisonTable from "./ComparisonTable";
+import { untimedAttribution } from "../untimedAttribution";
 
 const sizes = [
   { entryPoint: "menhir/separator", size: 746 },
@@ -318,7 +319,7 @@ describe("<ComparisonTable />", () => {
           "—None",
         ]);
       },
-      { scenario: "comparison-table-render" },
+      { scenario: "comparison-table-render", attribution: untimedAttribution },
     );
     expectNoDiagnostics(artifact);
   });

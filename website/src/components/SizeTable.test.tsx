@@ -5,6 +5,7 @@ import { describe, expect, test } from "vitest";
 import type { EntryPointSize } from "virtual:menhir-sizes";
 
 import SizeTable from "./SizeTable";
+import { untimedAttribution } from "../untimedAttribution";
 
 describe("<SizeTable />", () => {
   test("lists each entry point with its measured size, linked to its page", () => {
@@ -72,7 +73,7 @@ describe("<SizeTable />", () => {
           )[0],
         ).toHaveTextContent("2.2 kB");
       },
-      { scenario: "size-table-render" },
+      { scenario: "size-table-render", attribution: untimedAttribution },
     );
     expectNoDiagnostics(artifact);
   });

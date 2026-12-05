@@ -7,6 +7,7 @@ import { PackageManagerProvider } from "./components/PackageManager";
 import { pickPackageManager } from "./pickPackageManager";
 // Kept outside src/routes so the file-system router never sees it as a page.
 import GettingStarted from "./routes/docs/getting-started";
+import { untimedAttribution } from "./untimedAttribution";
 
 /** The page in the provider App.tsx puts around every page. */
 function setup() {
@@ -61,29 +62,32 @@ describe("getting started page", () => {
   });
 
   test("switches both install commands when either picker changes", async () => {
-    const { artifact } = await captureArtifact(async () => {
-      const { getByRole, unmount } = setup();
-      const install = getByRole("region", { name: "Install" });
-      const [first, second] = within(install).getAllByRole("combobox", {
-        name: "Package manager",
-      });
+    const { artifact } = await captureArtifact(
+      async () => {
+        const { getByRole, unmount } = setup();
+        const install = getByRole("region", { name: "Install" });
+        const [first, second] = within(install).getAllByRole("combobox", {
+          name: "Package manager",
+        });
 
-      await pickPackageManager(second, "deno");
-      expect(first).toHaveTextContent("deno");
-      expect(second).toHaveTextContent("deno");
-      expect(commandsIn(install)).toEqual([
-        "deno add npm:menhir",
-        "deno add npm:solid-js npm:@solidjs/web",
-      ]);
+        await pickPackageManager(second, "deno");
+        expect(first).toHaveTextContent("deno");
+        expect(second).toHaveTextContent("deno");
+        expect(commandsIn(install)).toEqual([
+          "deno add npm:menhir",
+          "deno add npm:solid-js npm:@solidjs/web",
+        ]);
 
-      await pickPackageManager(first, "yarn");
-      expect(commandsIn(install)).toEqual([
-        "yarn add menhir",
-        "yarn add solid-js @solidjs/web",
-      ]);
-      expect(localStorage.getItem("package-manager")).toBe("yarn");
-      unmount();
-    });
+        await pickPackageManager(first, "yarn");
+        expect(commandsIn(install)).toEqual([
+          "yarn add menhir",
+          "yarn add solid-js @solidjs/web",
+        ]);
+        expect(localStorage.getItem("package-manager")).toBe("yarn");
+        unmount();
+      },
+      { attribution: untimedAttribution },
+    );
     expectNoDiagnostics(artifact);
   });
 
