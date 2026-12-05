@@ -93,9 +93,10 @@ export default function BundleSize() {
           The other libraries are measured the same way, each module with every
           part of it, and each library's framework is left out as Solid is:{" "}
           <code>react</code> and <code>react-dom</code> for the React libraries,{" "}
-          <code>solid-js</code> for the Solid ones. The sizes are of the
-          versions listed under the table, and are measured again whenever this
-          site is built.
+          <code>solid-js</code> and <code>@solidjs/web</code> for those built
+          for Solid 2.0, and <code>solid-js</code> for those built for Solid
+          1.x. The sizes are of the versions listed under the table, and are
+          measured again whenever this site is built.
         </p>
         <p>
           A component's size counts all the code it needs, so code that two

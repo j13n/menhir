@@ -11,9 +11,11 @@ export type ProductionConstants = Record<string, Record<string, string>>;
 
 /**
  * What Solid 2.0's production build for the browser defines
- * (`@solidjs/web/dist/web.js`).
+ * (`@solidjs/web/dist/web.js` and `solid-js/dist/solid.js`). Menhir reads
+ * only `@solidjs/web`'s; Kobalte 2 reads `DEV` of `solid-js` too.
  */
 export const solidProduction: ProductionConstants = {
+  "solid-js": { DEV: "undefined" },
   "@solidjs/web": { isDev: "false", isServer: "false" },
 };
 
