@@ -1,5 +1,6 @@
 import {
   solid1Production,
+  solidProduction,
   type ProductionConstants,
 } from "./productionConstants.ts";
 
@@ -137,14 +138,15 @@ export const libraries: Library[] = [
   },
   {
     name: "Kobalte",
-    framework: "Solid 1.x",
-    ignore: ["solid-js"],
-    production: solid1Production,
+    framework: "Solid 2.0",
+    ignore: ["solid-js", "@solidjs/web"],
+    production: solidProduction,
     components: {
       accordion: "@kobalte/core/accordion",
       "alert-dialog": "@kobalte/core/alert-dialog",
       // Its Image is an avatar: a picture with a fallback.
       avatar: "@kobalte/core/image",
+      calendar: "@kobalte/core/calendar",
       checkbox: "@kobalte/core/checkbox",
       collapsible: "@kobalte/core/collapsible",
       combobox: "@kobalte/core/combobox",
@@ -152,7 +154,9 @@ export const libraries: Library[] = [
       // (#294).
       "command-palette": ["@kobalte/core/dialog", "@kobalte/core/combobox"],
       "context-menu": "@kobalte/core/context-menu",
+      "date-picker": "@kobalte/core/date-picker",
       dialog: "@kobalte/core/dialog",
+      drawer: "@kobalte/core/drawer",
       meter: "@kobalte/core/meter",
       menu: "@kobalte/core/dropdown-menu",
       menubar: "@kobalte/core/menubar",
@@ -160,6 +164,7 @@ export const libraries: Library[] = [
       "multi-combobox": "@kobalte/core/combobox",
       "navigation-menu": "@kobalte/core/navigation-menu",
       "number-field": "@kobalte/core/number-field",
+      "otp-field": "@kobalte/core/otp-field",
       popover: "@kobalte/core/popover",
       // Its hover card is a preview card: a card shown on a link's hover.
       "preview-card": "@kobalte/core/hover-card",
