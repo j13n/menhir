@@ -11,7 +11,12 @@
     "unstyled",
     "accessible",
     "primitives",
-    "components"
+    "components",
+    "calendar",
+    "date-picker",
+    "datepicker",
+    "command-palette",
+    "drawer"
   ],
   "license": "MIT",
   "homepage": "https://menhir-ui.com",
