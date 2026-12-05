@@ -15,6 +15,7 @@ import Badge from "./badge.tsx";
 import Breadcrumbs from "./breadcrumbs.tsx";
 import Button from "./button.tsx";
 import Calendar from "./calendar.tsx";
+import Card from "./card.tsx";
 import Checkbox from "./checkbox.tsx";
 import Collapsible from "./collapsible.tsx";
 import ColorArea from "./color-area.tsx";
@@ -25,8 +26,10 @@ import ColorSwatch from "./color-swatch.tsx";
 import ColorWheel from "./color-wheel.tsx";
 import Combobox from "./combobox.tsx";
 import ContextMenu from "./context-menu.tsx";
+import DateField from "./date-field.tsx";
 import DatePicker from "./date-picker.tsx";
 import Dialog from "./dialog.tsx";
+import Divider from "./divider.tsx";
 import Drawer from "./drawer.tsx";
 import Field from "./field.tsx";
 import FileField from "./file-field.tsx";
@@ -52,6 +55,8 @@ import Select from "./select.tsx";
 import Separator from "./separator.tsx";
 import Skeleton from "./skeleton.tsx";
 import Slider from "./slider.tsx";
+import Statistic from "./statistic.tsx";
+import Steps from "./steps.tsx";
 import Switch from "./switch.tsx";
 import Tabs from "./tabs.tsx";
 import TimeField from "./time-field.tsx";
@@ -112,6 +117,7 @@ export const demos: Demo[] = [
   { slug: "breadcrumbs", label: "Breadcrumbs", component: Breadcrumbs },
   { slug: "button", label: "Button", component: Button },
   { slug: "calendar", label: "Calendar", component: Calendar },
+  { slug: "card", label: "Card", component: Card },
   { slug: "color-area", label: "Color Area", component: ColorArea },
   {
     slug: "color-channel-field",
@@ -122,7 +128,9 @@ export const demos: Demo[] = [
   { slug: "color-slider", label: "Color Slider", component: ColorSlider },
   { slug: "color-swatch", label: "Color Swatch", component: ColorSwatch },
   { slug: "color-wheel", label: "Color Wheel", component: ColorWheel },
+  { slug: "date-field", label: "Date Field", component: DateField },
   { slug: "date-picker", label: "Date Picker", component: DatePicker },
+  { slug: "divider", label: "Divider", component: Divider },
   { slug: "drawer", label: "Drawer", component: Drawer },
   { slug: "file-field", label: "File Field", component: FileField },
   { slug: "link", label: "Link", component: Link },
@@ -136,5 +144,7 @@ export const demos: Demo[] = [
     component: SegmentedControl,
   },
   { slug: "skeleton", label: "Skeleton", component: Skeleton },
+  { slug: "statistic", label: "Statistic", component: Statistic },
+  { slug: "steps", label: "Steps", component: Steps },
   { slug: "time-field", label: "Time Field", component: TimeField },
 ];

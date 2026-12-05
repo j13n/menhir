@@ -339,3 +339,74 @@ input:focus-visible + label {
   outline: 3px solid #05f;
   outline-offset: 1px;
 }
+
+/* Card: no layout of its own */
+.card {
+  max-width: 22rem;
+  padding: 1rem;
+  border: 1px solid #888;
+  border-radius: 6px;
+}
+.card-header {
+  align-self: stretch;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* Divider: a line, with its content in the middle if it has any */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  color: #555;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #888;
+}
+/* Without content, one line: no gap where the content would be. */
+.divider:empty {
+  gap: 0;
+}
+.divider[data-orientation="vertical"] {
+  flex-direction: column;
+  align-self: stretch;
+  min-height: 1.5rem;
+  margin: 0;
+}
+.divider[data-orientation="vertical"]::before,
+.divider[data-orientation="vertical"]::after {
+  border-top: 0;
+  border-left: 1px solid #888;
+}
+
+/* Steps: which step is done and which is current */
+.step-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 0.3rem;
+  border: 1px solid #888;
+  border-radius: 50%;
+}
+.step-indicator[data-current] {
+  border-color: #05f;
+  color: #05f;
+}
+.step-indicator[data-complete] {
+  background: #05f;
+  border-color: #05f;
+  color: #fff;
+}
+.step-separator {
+  width: 2rem;
+  border-top: 1px solid #888;
+}
+.step-separator[data-complete] {
+  border-color: #05f;
+}

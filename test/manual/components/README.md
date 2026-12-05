@@ -146,11 +146,15 @@ Read a difference on these pages as the page's, not the library's.
   - `drawer`: `CloseButton` has `aria-label="Dismiss"`, whatever its text.
   - `date-picker` is a button that opens a calendar; there is no field to
     type a date in.
+  - `date-field`: once typed in, the month's `aria-valuetext` adds each new
+    month to the last (" – December – March"), and the day's and year's
+    stay "Empty".
   - In development, Solid 2 reports diagnostics (`STRICT_READ_UNTRACKED`,
     `EFFECT_WRITES_OWN_SOURCE`, `EFFECT_RELAY_TEAR`) as warnings on
     `avatar`, `otp-field`, `slider`, `tabs`, `color-area`,
-    `color-channel-field`, `color-field`, `color-slider` and
-    `segmented-control`. They come from Kobalte's components, not the pages.
+    `color-channel-field`, `color-field`, `color-slider`,
+    `segmented-control` and `steps`, and on `date-field` once typed in. They
+    come from Kobalte's components, not the pages.
 - corvu
   - `alert-dialog` is `Dialog` with `role="alertdialog"`.
   - "Save" and "Delete" are plain buttons that set `open`. `Dialog.Close`

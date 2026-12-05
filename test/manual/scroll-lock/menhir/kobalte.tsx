@@ -1,6 +1,6 @@
 import { Dialog } from "@kobalte/core/dialog";
+import { render } from "@solidjs/web";
 import { For, Show } from "solid-js";
-import { render } from "solid-js/web";
 
 import {
   lines,
@@ -9,8 +9,8 @@ import {
   rowsAfter,
   rowsBefore,
   startStatus,
-} from "../../shared/status.ts";
-import "../../shared/page.css";
+} from "../shared/status.ts";
+import "../shared/page.css";
 
 function Page() {
   return (
@@ -42,4 +42,5 @@ function Page() {
 }
 
 render(() => <Page />, document.getElementById("root")!);
-startStatus("Kobalte");
+// Links on the bar go to the library pages on the other server.
+startStatus("Kobalte", `http://${location.hostname}:5181`);
