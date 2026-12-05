@@ -5,6 +5,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import { css, tsx } from "../highlight";
 import ComponentPage, { type ComponentPageProps } from "./ComponentPage";
+import { untimedAttribution } from "../untimedAttribution";
 
 const switchPage: ComponentPageProps = {
   slug: "switch",
@@ -397,7 +398,7 @@ describe("<ComponentPage />", () => {
         flush();
         expect(getByRole("heading", { level: 1 })).toHaveTextContent("Toggle");
       },
-      { scenario: "component-page-render" },
+      { scenario: "component-page-render", attribution: untimedAttribution },
     );
     expectNoDiagnostics(artifact);
   });

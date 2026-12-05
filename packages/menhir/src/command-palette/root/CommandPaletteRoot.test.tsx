@@ -16,6 +16,7 @@ import {
 } from "../../../test/command-palette/queries.ts";
 import { stubDialog } from "../../../test/dialog/stubDialog.ts";
 import { CommandPalette } from "../index.ts";
+import { untimedAttribution } from "../../../test/diagnostics.ts";
 
 describe("<CommandPalette.Root />", () => {
   const { render } = createRenderer();
@@ -177,7 +178,7 @@ describe("<CommandPalette.Root />", () => {
           await vi.waitFor(() => expect(input()).toHaveValue(""));
         }
       },
-      { attribution: true },
+      { attribution: untimedAttribution },
     );
 
     expectNoDiagnostics(artifact);
