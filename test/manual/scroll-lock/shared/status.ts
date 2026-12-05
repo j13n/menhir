@@ -8,7 +8,7 @@ export function startStatus(name: string, base = "") {
   const pages: [string, string][] = [
     ["Radix", `${base}/radix.html`],
     ["Base UI", `${base}/base-ui.html`],
-    ["Kobalte", `${base}/kobalte.html`],
+    ["Kobalte", `http://${location.hostname}:5180/kobalte.html`],
     ["corvu", `${base}/corvu.html`],
     ["Menhir", `http://${location.hostname}:5180/`],
   ];

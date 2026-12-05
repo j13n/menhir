@@ -13,12 +13,14 @@ copied.
 | Menhir  | `floating/scroll-lock`, Solid 2         | `menhir/` (port 5180)    |
 | Radix   | `@radix-ui/react-dialog` 1.3, React 19  | `libraries/` (port 5181) |
 | Base UI | `@base-ui/react` 1.9 `Dialog`, React 19 | `libraries/`             |
-| Kobalte | `@kobalte/core` 0.13 `Dialog`, Solid 1  | `libraries/`             |
+| Kobalte | `@kobalte/core` 2.0 `Dialog`, Solid 2   | `menhir/`                |
 | corvu   | `corvu` 0.7 `Dialog`, Solid 1           | `libraries/`             |
 
-Two packages, because one cannot depend on both Solid 1 and Solid 2. The
-yellow bar and the page styles are shared (`shared/`). The libraries' pages
-are left out of lint (`oxlint.config.ts`): the repo's rules are for Solid 2.
+Two packages, because one cannot depend on both Solid 1 and Solid 2:
+`menhir/` has the Solid 2 pages, Menhir's and Kobalte's, and `libraries/` the
+rest. The yellow bar and the page styles are shared (`shared/`). The pages
+in `libraries/` are left out of lint (`oxlint.config.ts`): the repo's rules
+are for Solid 2.
 
 ## Run
 
@@ -82,7 +84,8 @@ date.
 
 Menhir's rows: iPhone 17, iOS 26.5.1, 2026-11-22.
 
-What each writes while open, in Chromium on 2026-11-22:
+What each writes while open, in Chromium on 2026-11-22 (Kobalte's on 2.0,
+2026-12-05, the same as on 0.13):
 
 | Page    | `<html>`           | `<body>`                                     | Dialog                                                     |
 | ------- | ------------------ | -------------------------------------------- | ---------------------------------------------------------- |

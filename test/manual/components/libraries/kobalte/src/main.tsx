@@ -1,4 +1,4 @@
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 
 import { startShell } from "../../../shared/shell.ts";
 import { demos } from "./demos/index.ts";

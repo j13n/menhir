@@ -36,16 +36,16 @@ const libraries: ComparedLibrary[] = [
   },
   {
     name: "Kobalte",
-    framework: "Solid 1.x",
+    framework: "Solid 2.0",
     components: {
       separator: {
         module: "@kobalte/core/separator",
-        version: "0.13.14",
+        version: "2.0.0",
         size: 700,
       },
       switch: {
         module: "@kobalte/core/switch",
-        version: "0.13.14",
+        version: "2.0.0",
         size: 3472,
       },
     },
@@ -78,7 +78,7 @@ describe("<ComparisonTable />", () => {
       "Component",
       "MenhirSolid 2.0",
       "RadixReact",
-      "KobalteSolid 1.x",
+      "KobalteSolid 2.0",
       "corvuSolid 1.x",
     ]);
 
@@ -274,7 +274,7 @@ describe("<ComparisonTable />", () => {
         .map((item) => item.textContent),
     ).toEqual([
       "Radix: @radix-ui/react-separator 1.2.0, @radix-ui/react-switch 1.4.1",
-      "Kobalte: @kobalte/core/separator 0.13.14, @kobalte/core/switch 0.13.14",
+      "Kobalte: @kobalte/core/separator 2.0.0, @kobalte/core/switch 2.0.0",
       "corvu: none of these components yet",
     ]);
   });
