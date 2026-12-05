@@ -36,6 +36,9 @@
 //   inside its Popup, so that neither imports the other.
 // - changeReason.ts: the reasons of a change that is not a popup's, such as
 //   a Calendar's pick or month, typed for a change callback's details.
+// - includesText.ts: whether a text contains a query, case and accents
+//   ignored, the filter Combobox, Autocomplete, Multi Combobox and Command
+//   Palette re-export, each from its entry point (#294).
 // - preference/: a reader's choice saved in `localStorage` or a cookie and
 //   applied to `<html>`, with its pre-paint head script. What the
 //   color-scheme and theme utilities share.

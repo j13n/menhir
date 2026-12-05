@@ -113,6 +113,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/docs/components/command-palette";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/command-palette"), Extract<"default", keyof typeof import("./src/routes/docs/components/command-palette")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/docs/components/context-menu";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/context-menu"), Extract<"default", keyof typeof import("./src/routes/docs/components/context-menu")>>>;
@@ -741,6 +747,14 @@ declare module "virtual:file-routes" {
           id: "/components/multi-combobox";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/multi-combobox"), Extract<"default", keyof typeof import("./src/routes/docs/components/multi-combobox")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/components/command-palette";
+          id: "/components/command-palette";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/command-palette"), Extract<"default", keyof typeof import("./src/routes/docs/components/command-palette")>>>;
           $$route?: undefined;
           children?: undefined;
         },

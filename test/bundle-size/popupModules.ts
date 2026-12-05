@@ -44,6 +44,16 @@ export const forbiddenModules: Record<string, Forbidden[]> = {
     "list-navigation",
     "typeahead",
   ],
+  // A command palette is a dialog with a list whose active item the input
+  // names: neither positioned nor opened on hover, with no roving list and
+  // no typeahead, since typing filters (#294).
+  "menhir/command-palette": [
+    "@floating-ui",
+    "positioning",
+    "hover",
+    "typeahead",
+    "list-navigation/roving",
+  ],
   // A popover is non-modal: it keeps the browser's Tab order (#27, #33) and
   // leaves the page scrolling (#28). It does not open on hover, and the
   // browser closes it, so it needs neither a dialog's dismissal nor

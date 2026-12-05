@@ -62,6 +62,12 @@ export const libraries: Library[] = [
       "checkbox-group": "@base-ui/react/checkbox-group",
       collapsible: "@base-ui/react/collapsible",
       combobox: "@base-ui/react/combobox",
+      // It ships no palette: its Dialog and its Autocomplete, which holds
+      // no value either, measured together (#294).
+      "command-palette": [
+        "@base-ui/react/dialog",
+        "@base-ui/react/autocomplete",
+      ],
       "context-menu": "@base-ui/react/context-menu",
       dialog: "@base-ui/react/dialog",
       drawer: "@base-ui/react/drawer",
@@ -142,6 +148,9 @@ export const libraries: Library[] = [
       checkbox: "@kobalte/core/checkbox",
       collapsible: "@kobalte/core/collapsible",
       combobox: "@kobalte/core/combobox",
+      // It ships no palette: its Dialog and its Combobox, measured together
+      // (#294).
+      "command-palette": ["@kobalte/core/dialog", "@kobalte/core/combobox"],
       "context-menu": "@kobalte/core/context-menu",
       dialog: "@kobalte/core/dialog",
       meter: "@kobalte/core/meter",

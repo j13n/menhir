@@ -19,6 +19,7 @@ export const popupComponents = [
   "autocomplete",
   "multi-combobox",
   "date-picker",
+  "command-palette",
   // No popup of its own to open, but its Region is in the top layer and a
   // closed toast waits for its exit with `floating/presence` (#207).
   "toast",
@@ -31,6 +32,7 @@ export const popupComponents = [
 export const popupBases = {
   "alert-dialog": "dialog",
   autocomplete: "combobox",
+  "command-palette": "dialog",
   "context-menu": "menu",
   drawer: "dialog",
   menubar: "menu",
@@ -49,6 +51,10 @@ export const popupBaseMargins: Record<keyof typeof popupBases, number> = {
   // when either popup changes, so the margin is larger than 20%.
   "alert-dialog": 100,
   autocomplete: 300,
+  // 1,978 B measured on 2026-12-05: its Root, Input, List, Item, Group,
+  // GroupLabel, Status and Popup, the active-descendant list and
+  // `includesText`, over Dialog alone (#294).
+  "command-palette": 2400,
   "context-menu": 350,
   // 825 B measured on 2026-12-04: the Popup, its swipe and what tells a
   // press to leave alone, over Dialog alone (#293).

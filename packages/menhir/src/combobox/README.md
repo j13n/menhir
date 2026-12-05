@@ -171,8 +171,10 @@ What the browser does, the `floating` layer adds, and the parts decide:
   `menhir/combobox`, is the filter for the usual case: whether `text`
   contains `query`, case and accents ignored, with the built-in
   `Intl.Collator` made on the first call (PLAN.md section 6, rules 5 and
-  6). An empty query matches everything. Items that leave the list leave
-  list navigation, and the active item with them.
+  6). An empty query matches everything. Since #294 it is
+  `core/includesText.ts`, re-exported by `menhir/command-palette` too, so
+  Combobox's size did not change. Items that leave the list leave list
+  navigation, and the active item with them.
 - **Items that arrive asynchronously**: the list is an async computation,
   `createDeferred(() => search(query()))`, its items rendered under
   `<Loading>` in the List, and the Status in a `<Loading>` beside it
@@ -395,7 +397,7 @@ from a stub (`test/popover/stubPopover.ts`).
 - While open, shows what its function returns for the number of items, and follows filtering
 - Throws a descriptive error outside `Combobox.Root`
 
-`filter/includesText.test.ts`
+`../core/includesText.test.ts`
 
 - Whether a text contains a query, case and accents ignored; an empty query matches everything
 

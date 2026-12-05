@@ -1,0 +1,9 @@
+/* Only what a palette needs to be usable: the active item shows. */
+.loading-popup {
+  min-width: 16rem;
+}
+
+.loading-item[data-active] {
+  background: Highlight;
+  color: HighlightText;
+}

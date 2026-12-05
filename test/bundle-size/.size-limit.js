@@ -19,6 +19,7 @@ const budgets = {
   "menhir/color-scheme/cookie": "1.7 kB",
   "menhir/color-scheme/local-storage": "1.4 kB",
   "menhir/combobox": "12.5 kB",
+  "menhir/command-palette": "7 kB",
   "menhir/context-menu": "13 kB",
   "menhir/date-picker": "11 kB",
   "menhir/dialog": "4.2 kB",

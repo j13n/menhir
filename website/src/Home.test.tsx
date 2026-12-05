@@ -829,6 +829,37 @@ describe("home page", () => {
     );
   });
 
+  test("shows a working Command Palette, linked to its page", async () => {
+    stubDialog();
+    const { getByRole } = setup();
+    const example = within(getByRole("region", { name: "Examples" }));
+    fireEvent.click(example.getByRole("button", { name: "Commands" }));
+    // The palette opens after the click's flush.
+    await Promise.resolve();
+    flush();
+    const palette = getByRole("dialog", { name: "Commands" });
+    expect(palette).toHaveAttribute("open");
+    const input = within(palette).getByRole("combobox", {
+      name: "Search commands",
+    });
+    fireEvent.input(input, { target: { value: "dup" } });
+    await Promise.resolve();
+    flush();
+    expect(
+      within(palette)
+        .getAllByRole("option")
+        .map((option) => option.textContent),
+    ).toEqual(["Duplicate"]);
+    fireEvent.keyDown(input, { key: "Enter" });
+    await Promise.resolve();
+    flush();
+    expect(palette).not.toHaveAttribute("open");
+    expect(example.getByText("Ran: Duplicate")).toBeInTheDocument();
+    expect(
+      example.getByRole("link", { name: "Command Palette" }),
+    ).toHaveAttribute("href", "/docs/components/command-palette");
+  });
+
   test("shows a working Select, linked to its page", async () => {
     stubPopover();
     const { getByRole } = setup();

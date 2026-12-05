@@ -51,6 +51,30 @@ export default function BundleSize() {
                 </>
               ),
             },
+            {
+              library: "Base UI",
+              component: "command-palette",
+              children: (
+                <>
+                  Base UI has no command palette: this is its{" "}
+                  <code>@base-ui/react/dialog</code> and{" "}
+                  <code>@base-ui/react/autocomplete</code>, which a palette
+                  built with Base UI would import together.
+                </>
+              ),
+            },
+            {
+              library: "Kobalte",
+              component: "command-palette",
+              children: (
+                <>
+                  Kobalte has no command palette: this is its{" "}
+                  <code>@kobalte/core/dialog</code> and{" "}
+                  <code>@kobalte/core/combobox</code>, which a palette built
+                  with Kobalte would import together.
+                </>
+              ),
+            },
           ]}
         />
       </Section>
