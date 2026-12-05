@@ -31,7 +31,10 @@ export function ExampleGroup(props: {
 
 /**
  * One component at work, captioned with a link to its page. The caption sits
- * at the bottom, so captions line up along each row.
+ * at the bottom, so captions line up along each row. The example is a live
+ * example, out of reach of the docs pages' element defaults (a table's full
+ * width and cell padding would push the Calendar out of its card), and
+ * `display: contents` keeps its elements the card's flex items.
  */
 export function ExampleCard(props: {
   name: string;
@@ -40,7 +43,7 @@ export function ExampleCard(props: {
 }) {
   return (
     <figure class="m-0 flex flex-col justify-between gap-6 rounded-xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900/60">
-      {props.children}
+      <div class="live-example contents">{props.children}</div>
       <figcaption class="text-sm">
         <a href={props.href}>{props.name}</a>
       </figcaption>

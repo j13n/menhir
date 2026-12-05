@@ -117,7 +117,7 @@ export default function InputExamples() {
               class="w-36 min-w-0 rounded-md border border-stone-300 bg-transparent px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:border-stone-700"
             />
           </label>
-          <p class="text-sm opacity-70">Digits only: try a letter.</p>
+          <p class="my-3 text-sm opacity-70">Digits only: try a letter.</p>
         </div>
       </ExampleCard>
       <ExampleCard name="Number Field" href="/docs/components/number-field">
