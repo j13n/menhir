@@ -817,6 +817,7 @@ Components asked for after Phase 5 closed (tracking issue #290, opened on 2026-1
 - Works with SSR and hydration.
 - Size budget set and met; only allowed layers imported.
 - Docs page with an unstyled example and the measured size.
+- Its docs page is ready for search results and link previews. `ComponentPage` sets the title, description and breadcrumbs, so the route sets no `<Title>` of its own. The first sentence of the `ComponentDoc` description, or a `summary`, says what the component is in words people search for, within 160 characters (`website/src/pageHead.test.ts`). A new page that is not a component page, such as a guide or a recipe, sets its title and description with `PageHead`.
 - A working example on the home page, linked to its docs page and tested in `website/src/Home.test.tsx`.
 - A row on the bundle-size page's comparison: each library in `test/bundle-size/comparison.ts` that has the component maps it to its module.
 - Its sources are recorded (section 8), and which browsers and screen readers it was tried with.
