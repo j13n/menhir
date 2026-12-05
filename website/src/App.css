@@ -16,9 +16,10 @@
 
 /* Element defaults for the docs pages. Preflight resets them, and pages are
    plain TSX without utility classes on every element. They stop at a live
-   example (.live-example, from ComponentExample): the Tailwind example is
-   shown with preflight only, as in an app that uses Tailwind, so a table
-   cell's padding here would push the example's own centred text aside.
+   example (.live-example, from ComponentExample and the home page's cards):
+   the Tailwind example is shown with preflight only, as in an app that uses
+   Tailwind, so a table cell's padding here would push the example's own
+   centred text aside.
    :where() keeps each selector's specificity that of its element. */
 @layer base {
   /* A reading width for the docs pages; the home page is wider. */
