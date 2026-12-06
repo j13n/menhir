@@ -1,0 +1,15 @@
+# The workflows pin each action to a commit, with its version in a comment,
+# so that a moved tag cannot change what runs. Dependabot moves the pins to
+# new releases, in one pull request a week. npm dependencies get security
+# updates only, which are a repository setting, not this file.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
