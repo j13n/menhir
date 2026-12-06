@@ -4,6 +4,8 @@ How a component is built in Menhir, so that every component is built the same wa
 
 [Switch](packages/menhir/src/switch) is the worked example of everything below.
 
+Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Report a security vulnerability privately, as [SECURITY.md](SECURITY.md) says, not in an issue.
+
 ## What decides how a component behaves
 
 An earlier one wins when two disagree.
@@ -30,8 +32,8 @@ Each component's `README.md` (`packages/menhir/src/<component>/README.md`) has a
 ## Copyright notices
 
 - Menhir's code and tests are written for Menhir. Reading another project for ideas needs no notice.
-- Do not copy code or test bodies from another project. If that is ever unavoidable, the source's licence notice, and any further notice its file carries, goes into [LICENSE](LICENSE) and `packages/menhir/LICENSE` in the same pull request.
-- A look of the styling skill that reproduces another library's styles is the exception, since reproducing them is its purpose. The library's licence goes in the look's own `LICENSE`, and a line in both LICENSE files points to it.
+- Do not copy code or test bodies from another project. If that is ever unavoidable, the source's licence notice, and any further notice its file carries, goes into [NOTICE](NOTICE) and `packages/menhir/NOTICE` in the same pull request. The LICENSE files stay the MIT text alone, which is how GitHub and other tools recognise the licence.
+- A look of the styling skill that reproduces another library's styles is the exception, since reproducing them is its purpose. The library's licence goes in the look's own `LICENSE`, and a line in both NOTICE files points to it.
 
 Policy: [PLAN.md section 8](PLAN.md#8-sources-and-approach), "Licences".
 

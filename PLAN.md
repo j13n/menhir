@@ -280,7 +280,7 @@ How this applies to each component:
 - **Assemble the test list first.** Start from the cases the WAI-ARIA Authoring Practices pattern requires, then add browser and assistive-technology behaviour, forms, SSR and hydration, and Menhir's own conventions. Write each test against Menhir's API.
 - **Set the size budget with the component.** Its entry point gets a budget in `test/bundle-size` when it is added, and it imports only the layers it is allowed to (section 6).
 - **Record the sources.** For each component, record the WAI-ARIA pattern and the date it was read, and check the pattern for changes at each release ([CONTRIBUTING.md](CONTRIBUTING.md)).
-- **Licences.** Menhir's code and tests are its own; reading another project for ideas needs no notice. Code or test bodies are not copied from other projects. If that is ever unavoidable, the source's licence notice goes into LICENSE with the change. A look of the styling skill reproduces another library's styles on purpose; that library's licence goes in the look's own `LICENSE` (CONTRIBUTING, "Copyright notices").
+- **Licences.** Menhir's code and tests are its own; reading another project for ideas needs no notice. Code or test bodies are not copied from other projects. If that is ever unavoidable, the source's licence notice goes into NOTICE with the change. A look of the styling skill reproduces another library's styles on purpose; that library's licence goes in the look's own `LICENSE` (CONTRIBUTING, "Copyright notices").
 
 ### What does not translate directly
 

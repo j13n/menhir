@@ -253,7 +253,8 @@
   },
   "files": [
     "dist",
-    "skills"
+    "skills",
+    "NOTICE"
   ],
   "imports": {
     "#test-utils": "./test/index.ts"
