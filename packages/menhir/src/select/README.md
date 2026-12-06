@@ -370,6 +370,8 @@ Each is within one frame at 60 Hz (16.7 ms). A move re-runs two items, not
 Opening, closing and the first move re-read every item's `data-active`
 once, as the item the list opened on changes.
 Typing reads every item's text content, and a selection re-reads every
-item's `aria-selected`. The test fails a step over 50 ms. The items are
+item's `aria-selected`. The test runs the steps five times and fails a
+step whose fastest time is over 50 ms, so that one slow moment on a busy
+machine does not fail it (#323). The items are
 all in the document, closed too; a list of thousands needs a Combobox that
 filters, or virtual scrolling, which Select does not have.
