@@ -1,0 +1,50 @@
+name: Bug report
+description: A component or utility does something it should not, or throws.
+labels: [bug, needs-triage]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: The entry point and part, such as `menhir/toast` and `Toast.Root`.
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happens
+      description: Include the full error and its stack, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: A link to a repository or sandbox, or the smallest code and steps that show it.
+    validations:
+      required: true
+  - type: input
+    id: menhir-version
+    attributes:
+      label: menhir version
+      placeholder: "0.1.37"
+    validations:
+      required: true
+  - type: input
+    id: solid-versions
+    attributes:
+      label: solid-js and @solidjs/web versions
+      placeholder: "solid-js 2.0.5, @solidjs/web 2.0.5"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, assistive technology, and server rendering
+      description: Where you saw it, such as "Safari 26 with VoiceOver" or "SolidStart, after hydration".

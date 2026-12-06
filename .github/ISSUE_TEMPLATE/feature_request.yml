@@ -1,0 +1,23 @@
+name: Feature request
+description: A component, part, prop or behaviour menhir does not have.
+labels: [enhancement, needs-triage]
+body:
+  - type: input
+    id: area
+    attributes:
+      label: Component or area
+      description: An existing entry point, such as `menhir/select`, or the component you would like added.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: The app's need, not the API yet.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: The API or behaviour you have in mind, and the WAI-ARIA pattern it follows, if there is one.
