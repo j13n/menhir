@@ -1,0 +1,15 @@
+Notices for files in this repository that are not Menhir's own work. Menhir
+itself is under the MIT licence in LICENSE.
+
+The shadcn look of the styling skill (website/src/looks/shadcn/, its examples in
+website/src/examples/*/shadcn/, and their copies in
+packages/menhir/skills/menhir-styling/looks/shadcn/) reproduces class strings
+and token values from shadcn/ui, under the licence in that look's LICENSE file.
+
+The Bootstrap look of the styling skill (website/src/looks/bootstrap/, its
+examples in website/src/examples/*/bootstrap/, and their copies in
+packages/menhir/skills/menhir-styling/looks/bootstrap/) reproduces declarations
+and token values from Bootstrap, under the licence in that look's LICENSE file.
+
+CODE_OF_CONDUCT.md is adapted from the Contributor Covenant, version 3.0,
+under CC BY-SA 4.0, as its Attribution section says.
