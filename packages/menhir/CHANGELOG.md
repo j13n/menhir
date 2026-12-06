@@ -1,5 +1,11 @@
 # menhir
 
+## 0.1.37
+
+### Patch Changes
+
+- 0c4bf3c: Fix `Toast.swipe` throwing "Context can only be accessed under a reactive root" when a `Toast.Root` is created inside a held transition, such as a Toaster that mounts with a toast already up while a route loads.
+
 ## 0.1.36
 
 ### Patch Changes
