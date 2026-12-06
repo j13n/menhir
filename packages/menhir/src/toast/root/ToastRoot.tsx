@@ -19,7 +19,7 @@ import type {
 } from "../manager/createToastManager.ts";
 import { useToastProviderContext } from "../provider/ToastProviderContext.ts";
 import { useToastRegionContext } from "../region/ToastRegionContext.ts";
-import { ToastRootContext } from "./ToastRootContext.ts";
+import { ToastRootContext, toastRoots } from "./ToastRootContext.ts";
 import type {
   ToastRootContextValue,
   ToastStateAttributes,
@@ -137,6 +137,7 @@ export function ToastRoot<T = unknown>(props: ToastRootProps<T>) {
     },
     ref: (root: HTMLElement) => {
       element = root;
+      toastRoots.set(root, context);
     },
   } satisfies ElementProps);
   const elementProps = mergeElementProps(

@@ -1,5 +1,5 @@
 // The test list and the cases left out are in ../README.md.
-import { flush } from "solid-js";
+import { createMemo, createSignal, flush, Loading, Show } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 
 import { afterFlush, createRenderer, isJSDOM, screen } from "#test-utils";
@@ -165,6 +165,70 @@ describe.skipIf(isJSDOM)("Toast.swipe", () => {
     expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false, {
       reason: "close-press",
       event: expect.objectContaining({ type: "click" }),
+    });
+  });
+
+  // A Toaster that mounts in a held transition, as when a route with its
+  // own Toaster loads, renders a toast that is already up. Solid applies the
+  // ref of a spread whose props are pending once they land, with no owner
+  // (#316).
+  it("swipes a toast whose Root was created in a held transition", async () => {
+    const toasts = createToastManager<TestData>();
+    const onOpenChange = vi.fn();
+    const id = toasts.add({ title: "Saved", duration: Infinity, onOpenChange });
+    const [route, setRoute] = createSignal("home");
+    let land!: (page: string) => void;
+    function Settings() {
+      const page = createMemo(
+        () => new Promise<string>((resolve) => (land = resolve)),
+      );
+      return (
+        <Toast.Provider manager={toasts}>
+          <h1>{page()}</h1>
+          <Toast.Region
+            aria-label="Notifications"
+            style={{
+              inset: "100px auto auto 200px",
+              margin: 0,
+              width: "300px",
+            }}
+          >
+            {(entry) => (
+              <Toast.Root
+                toast={entry}
+                data-testid={entry.id}
+                data-page={page()}
+                ref={Toast.swipe()}
+              >
+                <Toast.Title />
+              </Toast.Root>
+            )}
+          </Toast.Region>
+        </Toast.Provider>
+      );
+    }
+    await render(() => (
+      <Loading fallback={<p>Loading</p>}>
+        <Show when={route() === "settings"} fallback={<h1>Home</h1>}>
+          <Settings />
+        </Show>
+      </Loading>
+    ));
+    setRoute("settings");
+    await settle();
+    // Held: the old page stays.
+    expect(screen.getByRole("heading")).toHaveTextContent("Home");
+    land("Settings");
+    await settle();
+    expect(screen.getByRole("heading")).toHaveTextContent("Settings");
+
+    const start = centerOf(toast(id));
+    await hold(start);
+    await dragTo(moved(start, 20), moved(start, 60));
+    await release(moved(start, 60));
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false, {
+      reason: "swipe",
+      event: expect.objectContaining({ type: "pointerup" }),
     });
   });
 });
