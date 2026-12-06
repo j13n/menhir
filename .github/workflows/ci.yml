@@ -92,6 +92,36 @@ jobs:
       - run: pnpm --filter menhir exec playwright install --with-deps chromium
       - run: pnpm --filter menhir test:chromium --run
 
+  # menhir's peer range takes any Solid 2, and the jobs above test the one the
+  # lockfile resolves. These run the client and hydrate projects on the
+  # oldest Solid the range admits and on the newest release.
+  test-solid:
+    name: Tests (Solid ${{ matrix.solid }}, ${{ matrix.environment }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        solid: [min, latest]
+        environment: [jsdom, chromium]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          install: "false"
+      # Pins solid-js, @solidjs/web, @solidjs/signals, @solidjs/compiler and
+      # @solidjs/diagnostics, installs, and fails unless each resolved to it.
+      - run: .github/scripts/pin-solid.sh ${{ matrix.solid }}
+      # @solidjs/diagnostics on another copy of the reactive core records
+      # nothing, and every test's diagnostics check would pass.
+      - run: pnpm --filter menhir exec vitest run --project workspace test/workspace/signals.test.ts
+      - if: matrix.environment == 'chromium'
+        run: pnpm --filter menhir exec playwright install --with-deps chromium
+      - run: pnpm --filter menhir exec vitest run --project client --project hydrate
+        env:
+          VITEST_ENV: ${{ matrix.environment == 'chromium' && 'chromium' || '' }}
+
   test-ssr:
     name: Tests (SSR app)
     runs-on: ubuntu-latest
