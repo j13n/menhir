@@ -1,0 +1,53 @@
+name: Solid versions
+
+# menhir's peer range takes any Solid 2, and CI's other test jobs test the one
+# the lockfile resolves. These run the client and hydrate projects on the
+# oldest Solid the range admits and on the newest release: CI calls this on
+# every pull request and push to main with both, and the weekly run tests the
+# newest release again, which can change with no commit here.
+
+on:
+  workflow_call:
+    inputs:
+      versions:
+        description: A JSON array of pin-solid.sh arguments.
+        type: string
+        default: '["min", "latest"]'
+  schedule:
+    # Mondays, 06:17 UTC.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Solid ${{ matrix.solid }}, ${{ matrix.environment }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # A scheduled or manual run has no inputs: the newest release only.
+        solid: ${{ fromJSON(inputs.versions || '["latest"]') }}
+        environment: [jsdom, chromium]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          install: "false"
+      # Pins solid-js, @solidjs/web, @solidjs/signals, @solidjs/compiler and
+      # @solidjs/diagnostics, installs, and fails unless each resolved to it.
+      - run: .github/scripts/pin-solid.sh "$SOLID"
+        env:
+          SOLID: ${{ matrix.solid }}
+      # @solidjs/diagnostics on another copy of the reactive core records
+      # nothing, and every test's diagnostics check would pass.
+      - run: pnpm --filter menhir exec vitest run --project workspace test/workspace/signals.test.ts
+      - if: matrix.environment == 'chromium'
+        run: pnpm --filter menhir exec playwright install --with-deps chromium
+      - run: pnpm --filter menhir exec vitest run --project client --project hydrate
+        env:
+          VITEST_ENV: ${{ matrix.environment == 'chromium' && 'chromium' || '' }}

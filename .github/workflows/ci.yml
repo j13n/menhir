@@ -92,6 +92,12 @@ jobs:
       - run: pnpm --filter menhir exec playwright install --with-deps chromium
       - run: pnpm --filter menhir test:chromium --run
 
+  # The client and hydrate projects on the oldest and newest Solid 2 that
+  # menhir's peer range admits (solid-versions.yml).
+  test-solid:
+    name: Solid versions
+    uses: ./.github/workflows/solid-versions.yml
+
   test-ssr:
     name: Tests (SSR app)
     runs-on: ubuntu-latest
