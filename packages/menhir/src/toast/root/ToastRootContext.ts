@@ -35,6 +35,13 @@ export const ToastRootContext = createContext<ToastRootContextValue | null>(
   null,
 );
 
+/**
+ * Each Root's context by its element, for code that has the element but
+ * runs outside the Root: a ref may run with no owner (#316). The Root's own
+ * ref records it.
+ */
+export const toastRoots = new WeakMap<Element, ToastRootContextValue>();
+
 export function useToastRootContext(): ToastRootContextValue {
   const context = useContext(ToastRootContext);
   // Production builds drop the check, and its message, with `isDev`.

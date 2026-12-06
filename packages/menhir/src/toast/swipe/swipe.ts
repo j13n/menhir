@@ -1,6 +1,6 @@
 import { createSwipe } from "../../floating/dismissal/swipe.ts";
 import type { SwipeDirection } from "../../floating/dismissal/swipe.ts";
-import { useToastRootContext } from "../root/ToastRootContext.ts";
+import { toastRoots } from "../root/ToastRootContext.ts";
 
 export type { SwipeDirection } from "../../floating/dismissal/swipe.ts";
 
@@ -29,8 +29,11 @@ export interface SwipeOptions {
  */
 export function swipe(options: SwipeOptions = {}) {
   return (element: HTMLElement) => {
-    // A ref runs while the Root renders its element, inside its context.
-    const root = useToastRootContext();
+    // The Root's context is looked up by the element when a pointer needs
+    // it, not read here: Solid applies the ref of a spread whose props are
+    // pending once they land, with no owner and so no context (#316). The
+    // Root's own ref, which runs after this one, records it.
+    const root = () => toastRoots.get(element)!;
     const directions = [options.direction ?? "right"].flat();
     const takes = (direction: SwipeDirection) => directions.includes(direction);
     const horizontal = takes("left") || takes("right");
@@ -46,9 +49,9 @@ export function swipe(options: SwipeOptions = {}) {
       element,
       "--toast-swipe",
       // A closed toast, leaving, is swiped no more.
-      () => (root.toast.open ? directions : []),
+      () => (root().toast.open ? directions : []),
       () => options.threshold ?? 50,
-      (event) => root.close("swipe", event),
+      (event) => root().close("swipe", event),
     );
   };
 }

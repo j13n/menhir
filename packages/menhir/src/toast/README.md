@@ -251,6 +251,7 @@ stub (`test/popover/stubPopover.ts`).
 - `threshold` and several directions are taken (C)
 - A press that moves 5 px or less moves nothing, and is still a click on the button under it (C)
 - A press on the Close button that became a swipe does not also click it (C)
+- A Root created in a held transition, whose ref Solid applies with no owner, throws nothing and still swipes (#316) (C)
 
 The gesture's other cases are `floating/dismissal/swipe.test.tsx`'s (#293).
 
