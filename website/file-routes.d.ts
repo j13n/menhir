@@ -345,6 +345,30 @@ declare module "virtual:file-routes" {
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/index"), Extract<"default", keyof typeof import("./src/routes/index")>>>;
       $$route?: undefined;
+    },
+    {
+      path: "/shadcn";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn"), Extract<"default", keyof typeof import("./src/routes/shadcn")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/shadcn/button";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/button"), Extract<"default", keyof typeof import("./src/routes/shadcn/button")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/shadcn/";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/index"), Extract<"default", keyof typeof import("./src/routes/shadcn/index")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/shadcn/switch";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/switch"), Extract<"default", keyof typeof import("./src/routes/shadcn/switch")>>>;
+      $$route?: undefined;
     }
   ];
   export default routes;
@@ -763,6 +787,39 @@ declare module "virtual:file-routes" {
           id: "/components/navigation-menu";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/navigation-menu"), Extract<"default", keyof typeof import("./src/routes/docs/components/navigation-menu")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        }
+      ];
+    },
+    {
+      path: "/shadcn";
+      id: "/shadcn";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn"), Extract<"default", keyof typeof import("./src/routes/shadcn")>>>;
+      $$route?: undefined;
+      children: readonly [
+        {
+          path: "/";
+          id: "/";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/index"), Extract<"default", keyof typeof import("./src/routes/shadcn/index")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/button";
+          id: "/button";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/button"), Extract<"default", keyof typeof import("./src/routes/shadcn/button")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/switch";
+          id: "/switch";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/switch"), Extract<"default", keyof typeof import("./src/routes/shadcn/switch")>>>;
           $$route?: undefined;
           children?: undefined;
         }

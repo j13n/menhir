@@ -1,5 +1,3 @@
-import { Link } from "@solidjs/meta";
-import { Tooltip } from "menhir/tooltip";
 import { For, Show } from "solid-js";
 
 import { tryFirstSection } from "../componentDocs/tryFirst";
@@ -12,9 +10,8 @@ import {
   componentTitle,
 } from "../pageHead";
 import type { Highlighted } from "../highlight";
+import AgentLinks from "./AgentLinks";
 import CodeBlock from "./CodeBlock";
-import CopyButton from "./CopyButton";
-import SiteTooltip from "./SiteTooltip";
 import PageHead from "./PageHead";
 import ComponentExample, {
   type ComponentExampleProps,
@@ -38,10 +35,6 @@ export type ComponentPageProps = ComponentDoc & {
   sectionCode?: Record<string, Highlighted | Highlighted[]>;
 };
 
-/** The look of the page's links for agents, beside the heading. */
-const agentLinkClass =
-  "rounded-sm text-stone-500 hover:text-stone-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:text-stone-400 dark:hover:text-white";
-
 export default function ComponentPage(props: ComponentPageProps) {
   return (
     <main>
@@ -50,48 +43,12 @@ export default function ComponentPage(props: ComponentPageProps) {
         description={componentDescription(props)}
         structuredData={componentBreadcrumbs(props.name, props.slug)}
       />
-      <Link
-        rel="alternate"
-        type="text/markdown"
-        href={markdownPath(props.slug)}
+      <AgentLinks
+        title={props.name}
+        markdownPath={markdownPath(props.slug)}
+        prompt={(url) => `Add the Menhir ${props.name} from ${url}`}
+        promptDescription="A prompt that asks your coding agent to add this component"
       />
-      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h1 class="m-0">{props.name}</h1>
-        <div class="flex items-baseline gap-4 text-sm">
-          <Tooltip.Root>
-            <CopyButton
-              getText={() =>
-                `Add the Menhir ${props.name} from ${location.origin}${markdownPath(props.slug)}`
-              }
-              label="Copy prompt"
-              class={agentLinkClass}
-              render={(p) => <Tooltip.Trigger {...p} />}
-            />
-            <SiteTooltip>
-              A prompt that asks your coding agent to add this component
-            </SiteTooltip>
-          </Tooltip.Root>
-          <Tooltip.Root>
-            {/* target opts the link out of the router: it is a file, not a
-                page. type, which the Trigger sets to "button", is the
-                file's media type on a link. */}
-            <Tooltip.Trigger
-              render={(p) => (
-                <a
-                  {...p}
-                  type="text/markdown"
-                  href={markdownPath(props.slug)}
-                  target="_self"
-                />
-              )}
-              class={`no-underline ${agentLinkClass}`}
-            >
-              View as Markdown
-            </Tooltip.Trigger>
-            <SiteTooltip>This page as Markdown, for agents</SiteTooltip>
-          </Tooltip.Root>
-        </div>
-      </div>
       <p>{props.description}</p>
       <Show when={props.tryFirst}>
         {(tryFirst) => (

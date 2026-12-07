@@ -8,6 +8,7 @@ import { parseSync, type Plugin } from "vite";
 
 import { menhirDark, menhirLight } from "./highlight-theme.ts";
 import { highlight, type Language } from "./src/highlight.ts";
+import { appImports } from "./src/looks/appImports.ts";
 
 const highlightModule = fileURLToPath(
   new URL("src/highlight.ts", import.meta.url),
@@ -66,7 +67,8 @@ function walk(node: unknown, visit: (node: Node) => void) {
  * - replaces each tag imported from it, as in tsx`<Switch.Root />`, with
  *   the `Highlighted` it would return;
  * - serves `<file>?highlight`, such as `./Example.tsx?highlight`, as that
- *   file's `Highlighted`;
+ *   file's `Highlighted`, with its imports of look components as an app
+ *   has them (`src/looks/appImports.ts`);
  * - serves `virtual:highlight-theme.css`, the colours.
  *
  * A tag's template must have no `${}`, or the build fails. So does a client
@@ -98,7 +100,10 @@ export default function highlightPlugin(): Plugin {
         );
       }
       this.addWatchFile(file);
-      const highlighted = highlight(readFileSync(file, "utf8"), lang);
+      const highlighted = highlight(
+        appImports(readFileSync(file, "utf8")),
+        lang,
+      );
       return `export default ${JSON.stringify(highlighted)};`;
     },
     async transform(code, id) {

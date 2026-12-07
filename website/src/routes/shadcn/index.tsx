@@ -1,0 +1,182 @@
+import type { JSX } from "@solidjs/web";
+import { For } from "solid-js";
+
+import CodeBlock from "../../components/CodeBlock";
+import { LiveExample } from "../../components/ComponentExample";
+import InstallCommand from "../../components/InstallCommand";
+import PageHead from "../../components/PageHead";
+import Section from "../../components/Section";
+import ButtonExample from "../../examples/button/shadcn/ButtonExample";
+import SwitchExample from "../../examples/switch/shadcn/SwitchExample";
+import { css } from "../../highlight";
+import { Button } from "../../looks/shadcn/components/button";
+import { Switch } from "../../looks/shadcn/components/switch";
+import { lookComponents, lookPath, registryPath } from "../../looks/components";
+import { breadcrumbs, lookTitle } from "../../pageHead";
+import { siteUrl } from "../../site";
+
+const darkVariant = css`@custom-variant dark (&:where([data-color-scheme="dark"], [data-color-scheme="dark"] *));
+
+:root[data-color-scheme="dark"] {
+  color-scheme: dark;
+}`;
+
+/** Each look component's live example, for the grid. */
+const examples: Record<string, () => JSX.Element> = {
+  button: ButtonExample,
+  switch: SwitchExample,
+};
+
+/** What shadcn/ui calls a component, where Menhir's name differs. */
+const names = [
+  ["dropdown-menu", "menu"],
+  ["hover-card", "preview-card"],
+  ["sheet", "drawer"],
+  ["command", "command-palette"],
+  ["input-otp", "otp-field"],
+  ["radio-group", "radio"],
+];
+
+const settingRow = "flex items-center justify-between gap-6 py-3";
+
+/** The demo at the top: a card of settings, built only from the look's components. */
+function SettingsCard() {
+  return (
+    <div class="w-full max-w-md rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
+      <h2 class="m-0 text-base font-semibold">Notifications</h2>
+      <p class="mt-1 mb-4 text-sm text-muted-foreground">
+        Choose what reaches you, and how.
+      </p>
+      <div class="divide-y">
+        <label class={settingRow}>
+          <span class="text-sm font-medium">Comments on your posts</span>
+          <Switch.Root name="comments" defaultChecked>
+            <Switch.Thumb />
+          </Switch.Root>
+        </label>
+        <label class={settingRow}>
+          <span class="text-sm font-medium">Weekly summary</span>
+          <Switch.Root name="summary">
+            <Switch.Thumb />
+          </Switch.Root>
+        </label>
+        <label class={settingRow}>
+          <span class="text-sm font-medium">Product news</span>
+          <Switch.Root name="news" disabled>
+            <Switch.Thumb />
+          </Switch.Root>
+        </label>
+      </div>
+      <div class="mt-4 flex justify-end gap-2">
+        <Button variant="outline">Cancel</Button>
+        <Button>Save</Button>
+      </div>
+    </div>
+  );
+}
+
+export default function ShadcnLook() {
+  const components = lookComponents.shadcn;
+  return (
+    <main>
+      <PageHead
+        title={lookTitle("shadcn")}
+        description="Menhir's SolidJS components in the shadcn look, styled with Tailwind CSS v4: copy each one's source, or install it with the shadcn CLI."
+        structuredData={breadcrumbs([{ name: "shadcn look", path: "/shadcn" }])}
+      />
+      <h1>The shadcn look</h1>
+      <p>
+        Menhir's components in the look of shadcn/ui's default theme
+        ("new-york", neutral), styled with Tailwind CSS v4. Each one is a file
+        for your app: copy its source, or install it with the shadcn CLI. It
+        then is your code, built on Menhir's unstyled parts, which keep the
+        behaviour and accessibility.
+      </p>
+      <LiveExample styling="tailwind" look="shadcn">
+        <SettingsCard />
+      </LiveExample>
+
+      <Section id="setup" title="Setup">
+        <p>
+          The components use the token names a shadcn/ui app already has, such
+          as <code>bg-primary</code> and <code>ring-ring/50</code>, so an app
+          that has shadcn/ui's theme needs nothing more. An app without one
+          installs the look's tokens, light and dark:
+        </p>
+        <InstallCommand
+          run={`shadcn@latest add ${siteUrl}${registryPath("shadcn", "tokens")}`}
+          fullWidth
+        />
+        <p>
+          Then import <code>tokens.css</code> after Tailwind, and put{" "}
+          <code>data-look="shadcn"</code> on <code>&lt;html&gt;</code>, with{" "}
+          <code>class="bg-background text-foreground"</code> on{" "}
+          <code>&lt;body&gt;</code>. The tokens follow the CSS{" "}
+          <code>color-scheme</code>. With Menhir's{" "}
+          <a href="/docs/utilities/color-scheme">color-scheme utility</a>, give
+          Tailwind's <code>dark</code> variant the same condition:
+        </p>
+        <CodeBlock code={darkVariant} />
+      </Section>
+
+      <Section id="components" title="Components">
+        <ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
+          <For each={components}>
+            {(component) => (
+              <li class="flex flex-col rounded-lg border border-stone-200 dark:border-stone-800">
+                <div
+                  class="live-example flex min-h-32 flex-1 items-center justify-center p-6"
+                  data-look="shadcn"
+                >
+                  {examples[component.slug]!()}
+                </div>
+                <a
+                  href={lookPath("shadcn", component.slug)}
+                  class="border-t border-stone-200 px-4 py-3 font-medium dark:border-stone-800"
+                >
+                  {component.name}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+        <p>
+          Every other Menhir component has a recipe in the look, in the{" "}
+          <a href="/docs/styling">styling skill</a>, until it gets a component
+          here.
+        </p>
+      </Section>
+
+      <Section id="names" title="shadcn/ui's names">
+        <p>
+          Each component keeps Menhir's name and parts, so its page in the docs
+          describes it as it is. Where shadcn/ui names one differently:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">shadcn/ui</th>
+              <th scope="col">Menhir</th>
+            </tr>
+          </thead>
+          <tbody>
+            <For each={names}>
+              {([theirs, ours]) => (
+                <tr>
+                  <td>
+                    <code>{theirs}</code>
+                  </td>
+                  <td>
+                    <a href={`/docs/components/${ours}`}>
+                      <code>{ours}</code>
+                    </a>
+                  </td>
+                </tr>
+              )}
+            </For>
+          </tbody>
+        </table>
+      </Section>
+    </main>
+  );
+}

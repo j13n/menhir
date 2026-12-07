@@ -38,29 +38,33 @@ describe("badge page", () => {
     );
   });
 
+  /** The statuses in a region, the code blocks' "Copied" left out. */
+  const exampleStatuses = (region: HTMLElement) =>
+    within(region)
+      .queryAllByRole("status")
+      .filter((status) => !status.parentElement?.querySelector("pre"));
+
   test("announces a count that changes through a status that is there before it changes", async () => {
     const { getByRole } = render(() => <Badge />);
-    const region = within(
-      getByRole("region", { name: "A count that changes" }),
-    );
-    const status = region.getByRole("status");
+    const element = getByRole("region", { name: "A count that changes" });
+    const region = within(element);
+    const [status] = exampleStatuses(element);
+    expect(exampleStatuses(element)).toHaveLength(1);
     expect(status).toHaveTextContent("2 unread messages");
     fireEvent.click(region.getByRole("button", { name: "Receive a message" }));
     flush();
     // The same element, so a screen reader announces its new text.
-    expect(region.getByRole("status")).toBe(status);
+    expect(exampleStatuses(element)).toEqual([status]);
     expect(status).toHaveTextContent("3 unread messages");
   });
 
   test("makes a count on an icon button part of the button's name", () => {
     const { getByRole } = render(() => <Badge />);
-    const region = within(
-      getByRole("region", { name: "A count on an icon button" }),
-    );
+    const element = getByRole("region", { name: "A count on an icon button" });
     expect(
-      region.getByRole("button", { name: "Messages, 3 unread" }),
+      within(element).getByRole("button", { name: "Messages, 3 unread" }),
     ).toBeInTheDocument();
-    expect(region.queryByRole("status")).toBeNull();
+    expect(exampleStatuses(element)).toEqual([]);
   });
 
   test("says a badge needs text, not colour alone, and that a multi combobox's chips are not badges", () => {

@@ -2,6 +2,8 @@ import { tryFirstSection } from "./componentDocs/tryFirst";
 import type { CodeFile, ComponentDoc } from "./componentDocs/types";
 import { formatSize } from "./formatSize";
 import { codeOf } from "./highlight";
+import { looks } from "./looks";
+import { lookComponents, lookMarkdownPath, lookPath } from "./looks/components";
 
 /** Where a component page's Markdown version is served, for agents to read. */
 export const markdownPath = (slug: string) => `/docs/components/${slug}.md`;
@@ -99,6 +101,7 @@ export function llmsTxt(docs: ComponentDoc[]): string {
     "## Utilities",
     "- [Color Scheme](/docs/utilities/color-scheme): `menhir/color-scheme/local-storage` and `menhir/color-scheme/cookie` keep the reader's light, dark or system choice, saved and applied to `<html>`, with a head script that applies it before the first paint.",
     "- [Theme](/docs/utilities/theme): `menhir/theme/local-storage` and `menhir/theme/cookie` keep the reader's choice out of the app's themes, saved and applied to `<html>`, with a head script that applies it before the first paint.",
+    ...looksSection(),
     "## Skills",
     [
       `- \`${wiringSkill}\`: what every component shares when you wire it into an app: entry points and parts, controlled and uncontrolled state, forms and Field. It comes with the package, so it matches the installed version.`,
@@ -115,6 +118,34 @@ export function llmsTxt(docs: ComponentDoc[]): string {
     ].join("\n"),
   ];
   return `${blocks.join("\n\n")}\n`;
+}
+
+/** What each look is, in llms.txt. */
+const lookBlurbs: Record<string, string> = {
+  shadcn: "shadcn/ui's default theme, styled with Tailwind CSS v4",
+  bootstrap: "Bootstrap 5.3's default theme, in CSS modules",
+};
+
+/**
+ * The looks' components in llms.txt: a look's page, then each component's
+ * Markdown, for each look that has components.
+ */
+function looksSection(): string[] {
+  const shown = looks.filter((look) => lookComponents[look.name].length > 0);
+  if (shown.length === 0) return [];
+  return [
+    "## Looks",
+    "Menhir's components styled in a look, as files an app owns: each page has the component's source, and the command that installs it with the shadcn CLI from the site's registry.",
+    shown
+      .flatMap((look) => [
+        `- [${look.label} look](${lookPath(look.name)}): ${lookBlurbs[look.name]}, and its setup.`,
+        ...lookComponents[look.name].map(
+          (component) =>
+            `- [${component.name}, ${look.label} look](${lookMarkdownPath(look.name, component.slug)}): ${firstSentence(component.summary)}`,
+        ),
+      ])
+      .join("\n"),
+  ];
 }
 
 function firstSentence(text: string) {

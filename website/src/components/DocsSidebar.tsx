@@ -4,7 +4,7 @@ import { componentGroups } from "virtual:component-list";
 import { categoryId } from "../componentDocs/categories";
 import { utilities } from "../utilities";
 
-type DocsLink = { href: string; title: string };
+export type DocsLink = { href: string; title: string };
 type DocsGroup = { title: string; links: DocsLink[] };
 type DocsSection = { title?: string; links: DocsLink[]; groups?: DocsGroup[] };
 
@@ -56,7 +56,7 @@ const link =
  * nested list, a group's, is indented behind a rule, so that its links read
  * as under its heading.
  */
-function LinkList(props: {
+export function LinkList(props: {
   links: DocsLink[];
   labelledBy?: string;
   nested?: boolean;

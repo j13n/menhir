@@ -6,6 +6,15 @@
 /docs/components/*.md
   X-Robots-Tag: noindex
 
+# Each look component's page as Markdown, and the registry the shadcn CLI
+# installs from: files for tools, not pages.
+/shadcn/*.md
+  X-Robots-Tag: noindex
+/bootstrap/*.md
+  X-Robots-Tag: noindex
+/r/*
+  X-Robots-Tag: noindex
+
 # Vite's build output, named by a hash of its contents, so it never changes.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

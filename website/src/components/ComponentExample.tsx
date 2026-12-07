@@ -1,6 +1,12 @@
 import type { JSX } from "@solidjs/web";
 import { Tabs } from "menhir/tabs";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import {
+  createMemo,
+  createSignal,
+  For,
+  type ParentProps,
+  Show,
+} from "solid-js";
 
 import type { Highlighted } from "../highlight";
 import { type LookName, looks, type Styling } from "../looks";
@@ -15,6 +21,8 @@ export type ExampleVariant = {
   render: () => JSX.Element;
   /** The example's source, imported with `?highlight` so the code shown is the code that runs. */
   files: ExampleFile[];
+  /** For a look's example built on a look component: that component's page, such as `/shadcn/switch`. */
+  page?: string;
 };
 
 /** A component's example, styled with Tailwind CSS and with plain CSS, and in each look that has one. */
@@ -38,6 +46,28 @@ type StylingOption = {
   /** Set for a look, as the value of data-look around its example. */
   look?: LookName;
 };
+
+/**
+ * A live example in its box: with the site's Tailwind preflight, or for
+ * plain CSS without the site's styles, and inside a look's data-look.
+ */
+export function LiveExample(
+  props: ParentProps<{ styling: Styling; look?: LookName }>,
+) {
+  return (
+    <div class="flex justify-center rounded-lg border border-stone-200 p-10 dark:border-stone-800">
+      <div
+        class={[
+          "live-example",
+          { "unstyled-example": props.styling === "css" },
+        ]}
+        data-look={props.look}
+      >
+        {props.children}
+      </div>
+    </div>
+  );
+}
 
 /** A look's option is chosen by the look's name, the other two by their styling. */
 const choiceOf = (option: StylingOption): StylingChoice =>
@@ -103,17 +133,17 @@ export default function ComponentExample(props: ComponentExampleProps) {
               class="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500"
             >
               <Show when={chosen() === choiceOf(item)}>
-                <div class="flex justify-center rounded-lg border border-stone-200 p-10 dark:border-stone-800">
-                  <div
-                    class={[
-                      "live-example",
-                      { "unstyled-example": item.styling === "css" },
-                    ]}
-                    data-look={item.look}
-                  >
-                    {item.variant.render()}
-                  </div>
-                </div>
+                <LiveExample styling={item.styling} look={item.look}>
+                  {item.variant.render()}
+                </LiveExample>
+                <Show when={item.variant.page}>
+                  {(page) => (
+                    <p class="mt-4 mb-0 text-sm">
+                      Get it: <a href={page()}>{item.label} look's component</a>
+                      , to copy or to install with the shadcn CLI.
+                    </p>
+                  )}
+                </Show>
                 <For each={item.variant.files}>
                   {(file) => (
                     <figure class="m-0 mt-4">

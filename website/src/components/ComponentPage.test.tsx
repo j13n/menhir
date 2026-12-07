@@ -371,7 +371,9 @@ describe("<ComponentPage />", () => {
       expect(writeText).toHaveBeenCalledWith(
         `Add the Menhir Switch from ${location.origin}/docs/components/switch.md`,
       );
-      expect(getByRole("status")).toHaveTextContent("Copied");
+      // The button's own status, beside it.
+      expect(button.nextElementSibling).toHaveAttribute("role", "status");
+      expect(button.nextElementSibling).toHaveTextContent("Copied");
     } finally {
       Reflect.deleteProperty(navigator, "clipboard");
     }

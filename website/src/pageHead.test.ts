@@ -1,11 +1,17 @@
 import { describe, expect, test } from "vitest";
 
 import { componentDocs } from "./componentDocs";
+import { looks } from "./looks";
+import { lookComponents } from "./looks/components";
 import {
+  breadcrumbs,
   componentBreadcrumbs,
   componentDescription,
   DESCRIPTION_LIMIT,
   homeStructuredData,
+  lookComponentDescription,
+  lookComponentTitle,
+  lookTitle,
 } from "./pageHead";
 
 describe("componentDescription", () => {
@@ -111,4 +117,56 @@ test("the home page describes the site and the library's source code", () => {
       license: "https://opensource.org/licenses/MIT",
     }),
   ]);
+});
+
+describe("look pages", () => {
+  test("a look component's title and description say what it is, in which look, for SolidJS", () => {
+    expect(lookComponentTitle("shadcn", "Switch")).toBe(
+      "Switch in the shadcn look for SolidJS · Menhir",
+    );
+    expect(lookComponentDescription("shadcn", "Switch")).toBe(
+      "A Switch for SolidJS in the shadcn look, built on Menhir: copy its source, or install it with the shadcn CLI.",
+    );
+    expect(lookTitle("shadcn")).toBe(
+      "shadcn look: styled components for SolidJS · Menhir",
+    );
+  });
+
+  test("every look component's description fits search results", () => {
+    for (const look of looks) {
+      for (const component of lookComponents[look.name]) {
+        expect(
+          lookComponentDescription(look.label, component.name).length,
+        ).toBeLessThanOrEqual(DESCRIPTION_LIMIT);
+      }
+    }
+  });
+
+  test("breadcrumbs list the site, then each crumb by its address", () => {
+    expect(
+      breadcrumbs([
+        { name: "shadcn look", path: "/shadcn" },
+        { name: "Switch", path: "/shadcn/switch" },
+      ]).itemListElement,
+    ).toEqual([
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Menhir",
+        item: "https://menhir-ui.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "shadcn look",
+        item: "https://menhir-ui.com/shadcn",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Switch",
+        item: "https://menhir-ui.com/shadcn/switch",
+      },
+    ]);
+  });
 });

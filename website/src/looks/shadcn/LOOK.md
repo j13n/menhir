@@ -54,7 +54,7 @@ Every component in the look is built from these. Extend them for a component wit
 - **Focus**: `outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50` on every focusable part, including a tab panel. Buttons aside, a part without a border of its own, such as a tab or an accordion's Trigger, also gets `border border-transparent`, for the focused border to colour.
 - **Disabled**: `data-disabled:pointer-events-none data-disabled:opacity-50` on a part that has `data-disabled` (form controls, tabs, toggles, accordion items: see the component's page); `disabled:pointer-events-none disabled:opacity-50` on a plain button, such as a popup's Trigger or Close.
 - **Controls** are `h-9` with `text-sm font-medium`. A small one is `h-8`.
-- **Buttons**, all `inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap transition-all motion-reduce:transition-none` plus the focus and disabled recipes. A popup's Trigger and a Cancel are outline, the main action is primary, and the button that carries out a deletion is destructive; a Trigger that only opens the confirmation stays outline:
+- **Buttons**: the look's Button component (`button.md`), whose `variant` and `size` give these classes; a part that opens something renders through it, `render={(p) => <Button {...p} variant="outline" />}`. All `inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap transition-all motion-reduce:transition-none` plus the focus and disabled recipes. A popup's Trigger and a Cancel are outline, the main action is primary, and the button that carries out a deletion is destructive; a Trigger that only opens the confirmation stays outline:
   - primary: `bg-primary text-primary-foreground hover:bg-primary/90`
   - outline: `border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50`
   - secondary: `bg-secondary text-secondary-foreground hover:bg-secondary/80`
@@ -117,6 +117,15 @@ Every component in the look is built from these. Extend them for a component wit
 - **Surfaces** (dialog, alert dialog, popover): a dialog is `rounded-lg border bg-background p-6 shadow-lg` with `backdrop:bg-black/50`, a positioned popup `rounded-md border bg-popover p-4 text-popover-foreground shadow-md`, a card `rounded-xl border bg-card p-6 text-card-foreground shadow-sm`. An alert dialog is the Dialog example without its corner close: the same Popup, title, description and row of buttons, which holds a Cancel and the action, as the Buttons recipe says.
 - **Text**: titles `font-semibold` (dialog, `text-lg leading-none`) or `font-medium` (popover); descriptions `text-sm text-muted-foreground`.
 - **Motion**: popups fade and grow from 95%: `transition-[opacity,scale] data-closed:scale-95 data-closed:opacity-0 starting:data-open:scale-95 starting:data-open:opacity-0`, 150ms for a positioned popup and 200ms for a dialog. A dialog's backdrop fades with it: `backdrop:transition-opacity backdrop:duration-200 data-closed:backdrop:opacity-0 starting:data-open:backdrop:opacity-0`. Every `transition-*` gets `motion-reduce:transition-none`, and every `animate-*` `motion-reduce:animate-none` or `motion-safe:`.
+
+## Look components
+
+The look's components are files an app owns, on the website (`https://menhir-ui.com/shadcn`) and in the registry the shadcn CLI installs from. Each one's worked example says how to install it. In an app, use the component and do not restyle it; a class passed to a part is added to its own, and its size is set in `[:where(&)]`, which a passed class overrides. Each file opens, after its imports, with the look's licence notice: the shadcn CLI drops comments above the imports.
+
+| Component | Styled after       | Checked                                                                                       | Kept different                                                                               |
+| --------- | ------------------ | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Button    | shadcn/ui's Button | Chromium, light and dark, beside ui.shadcn.com, and installed in a shadcn/ui app (2026-12-07) | the main variant is `primary`, as in the Buttons recipe, where shadcn/ui calls it `default`  |
+| Switch    | shadcn/ui's Switch | Chromium, light and dark, beside ui.shadcn.com, and installed in a shadcn/ui app (2026-12-07) | Menhir's parts: `Switch.Root` holds a `Switch.Thumb`, where shadcn/ui's Switch draws its own |
 
 ## From shadcn/ui's source
 

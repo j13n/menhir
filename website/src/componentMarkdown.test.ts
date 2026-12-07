@@ -225,6 +225,12 @@ describe("llmsTxt", () => {
     );
   });
 
+  test("links each look's page and its components' Markdown, before the skills", () => {
+    expect(llmsTxt([doc])).toMatch(
+      /## Looks\n\n.+\n\n- \[shadcn look\]\(\/shadcn\): .+\n- \[Button, shadcn look\]\(\/shadcn\/button\.md\): .+\n- \[Switch, shadcn look\]\(\/shadcn\/switch\.md\): A control that turns a setting on or off\.\n\n## Skills\n/,
+    );
+  });
+
   test("names the skills that come with the package, as installed, before the docs pages", () => {
     expect(llmsTxt([doc])).toMatch(
       /## Skills\n\n- `node_modules\/menhir\/skills\/menhir\/SKILL\.md`: .+\n- `node_modules\/menhir\/skills\/menhir-styling\/SKILL\.md`: .+\n\n## Docs\n/,

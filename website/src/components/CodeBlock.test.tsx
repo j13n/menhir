@@ -1,5 +1,6 @@
-import { render } from "@solidjs/testing-library";
-import { describe, expect, test } from "vitest";
+import { fireEvent, render } from "@solidjs/testing-library";
+import { flush } from "solid-js";
+import { describe, expect, test, vi } from "vitest";
 
 import { tsx } from "../highlight";
 import CodeBlock from "./CodeBlock";
@@ -42,5 +43,25 @@ describe("CodeBlock", () => {
     expect(box).toHaveClass("m-0");
     expect(box).not.toHaveClass("my-3");
     expect(box.querySelector("pre")).toHaveClass("m-0");
+  });
+
+  test("copies its code with a button named after what it shows", async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    try {
+      const { getByRole } = render(() => (
+        <CodeBlock code={tsx`const label = "<b>";`} label="Switch.tsx" />
+      ));
+      fireEvent.click(getByRole("button", { name: "Copy Switch.tsx" }));
+      await Promise.resolve();
+      flush();
+      expect(writeText).toHaveBeenCalledWith('const label = "<b>";');
+      expect(getByRole("status")).toHaveTextContent("Copied");
+    } finally {
+      Reflect.deleteProperty(navigator, "clipboard");
+    }
   });
 });

@@ -3,6 +3,7 @@
 // `pnpm --filter website skill` after changing a look or one of its examples;
 // styling-skill.test.ts fails while the committed files differ.
 import {
+  existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -11,6 +12,8 @@ import {
 } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { appImports } from "./src/looks/appImports.ts";
 
 /** Where a look's sources and the examples live, and the root that paths in the headers are relative to. */
 export type StylingSkillSources = {
@@ -90,29 +93,60 @@ export function stylingSkillLooks(
   return files;
 }
 
-/** One component's example in a look, as Markdown: its files, TSX first. */
+/**
+ * One component in a look, as Markdown: its look component's files, if it
+ * has one (`src/looks/<look>/components/<slug>.*`), then its example's
+ * files, TSX first, with imports of look components as an app has them.
+ */
 function exampleMarkdown(
   sources: StylingSkillSources,
   slug: string,
   look: string,
 ) {
   const dir = join(sources.examples, slug, look);
+  const componentDir = join(sources.looks, look, "components");
+  const componentFiles = existsSync(componentDir)
+    ? readdirSync(componentDir)
+        .filter((file) => file.replace(/\..*$/, "") === slug)
+        .toSorted(byTsxFirst)
+    : [];
   const name = componentName(slug);
-  const isTsx = (file: string) => file.endsWith(".tsx");
+  const fileBlocks = (folder: string, files: string[]) =>
+    files.flatMap((file) => [
+      `## ${file}`,
+      `\`\`\`${extname(file).slice(1)}\n${appImports(readFileSync(join(folder, file), "utf8")).trimEnd()}\n\`\`\``,
+    ]);
+  const generatedFrom = [
+    ...(componentFiles.length > 0
+      ? [`${relative(sources.root, componentDir)}/${slug}.*`]
+      : []),
+    `${relative(sources.root, dir)}/`,
+  ].join(" and ");
   const blocks = [
-    generatedComment(`${relative(sources.root, dir)}/`, "those files"),
+    generatedComment(generatedFrom, "those files"),
     `# ${name} in the ${look} look`,
-    `Its parts, props and data attributes: [${name}](https://menhir-ui.com/docs/components/${slug}.md).`,
-    ...readdirSync(dir)
-      .toSorted(
-        (a, b) => Number(isTsx(b)) - Number(isTsx(a)) || a.localeCompare(b),
-      )
-      .flatMap((file) => [
-        `## ${file}`,
-        `\`\`\`${extname(file).slice(1)}\n${readFileSync(join(dir, file), "utf8").trimEnd()}\n\`\`\``,
-      ]),
+    // A Menhir component has a Tailwind CSS example; Button, which is only
+    // a look's, has no page to link to.
+    ...(existsSync(join(sources.examples, slug, "tailwind"))
+      ? [
+          `Its parts, props and data attributes: [${name}](https://menhir-ui.com/docs/components/${slug}.md).`,
+        ]
+      : []),
+    ...(componentFiles.length > 0
+      ? [
+          `The look has it as a component: install it with \`npx shadcn@latest add https://menhir-ui.com/r/${look}/${slug}.json\`, or copy ${componentFiles.map((file) => `\`${file}\``).join(" and ")} below into the app's components folder. Then use it as the example below does, and change only the content.`,
+        ]
+      : []),
+    ...fileBlocks(componentDir, componentFiles),
+    ...fileBlocks(dir, readdirSync(dir).toSorted(byTsxFirst)),
   ];
   return `${blocks.join("\n\n")}\n`;
+}
+
+/** Sorts TSX files first, then the rest by name. */
+function byTsxFirst(a: string, b: string) {
+  const isTsx = (file: string) => file.endsWith(".tsx");
+  return Number(isTsx(b)) - Number(isTsx(a)) || a.localeCompare(b);
 }
 
 function generatedNote(source: string, editTarget: string) {
