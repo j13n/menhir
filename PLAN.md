@@ -21,7 +21,7 @@ Status: first release (2026-11-21). Phases 0 and 1 are done and released as 0.1.
 
 **Non-goals**
 
-- Styling, themes, or a copy-paste component registry. Those can be built on top later. Two exceptions: the color-scheme utility (`menhir/color-scheme/local-storage` and `menhir/color-scheme/cookie`) keeps the reader's light, dark or system choice, and the theme utility (`menhir/theme/local-storage` and `menhir/theme/cookie`) keeps their choice out of the app's themes, since the state and its pre-paint script are the same in every app; how each color scheme or theme looks stays the app's (`docs/adr/0001-color-scheme-utility.md`, `docs/adr/0003-theme-utility.md`). The styling skill (`packages/menhir/skills/menhir-styling`) is not an exception: it ships no CSS in any entry point, only tokens and worked examples for a coding agent to style the app's own components with (`docs/adr/0007-styling-skill.md`).
+- Styling or themes in the package. No entry point ships styles. Two exceptions: the color-scheme utility (`menhir/color-scheme/local-storage` and `menhir/color-scheme/cookie`) keeps the reader's light, dark or system choice, and the theme utility (`menhir/theme/local-storage` and `menhir/theme/cookie`) keeps their choice out of the app's themes, since the state and its pre-paint script are the same in every app; how each color scheme or theme looks stays the app's (`docs/adr/0001-color-scheme-utility.md`, `docs/adr/0003-theme-utility.md`). The styling skill (`packages/menhir/skills/menhir-styling`) is not an exception: it ships no CSS in any entry point, only tokens and worked examples for a coding agent to style the app's own components with (`docs/adr/0007-styling-skill.md`). Nor are the looks on the website: their look components, copied or installed with the shadcn CLI from the site's registry, become the app's own code, and no entry point of the package imports them (`docs/adr/0009-looks-on-the-website.md`).
 - Support for Solid 1.x.
 - Being a port of, or modelled on, any library. Other libraries may be read for ideas; none sets Menhir's source structure, API, tests or release schedule (section 8).
 - Covering every component other libraries have before the first release.
@@ -809,6 +809,16 @@ Components asked for after Phase 5 closed (tracking issue #290, opened on 2026-1
 - ~~Drawer (#293).~~ Done: section 8, "API conventions", "Drawers". A Dialog whose Popup takes a side and is swiped away toward it, built on Dialog, which did not change; the swipe moved from Toast to `floating/dismissal/swipe.ts`, which both share. Not yet tried on a phone: #301 (`src/drawer/README.md`, "Browsers and devices"). Toast's swipe taking Drawer's `ignore` filter: #302.
 - ~~Command Palette (#294), a dialog with a search field over a list of commands.~~ Done: section 8, "API conventions", "Command palettes". Built on Dialog, which did not change, with `floating`'s active-descendant list; usable inline, without its Popup. `includesText` moved to `core`. VoiceOver with Chrome not yet tried: #307 (`src/command-palette/README.md`, "Browsers and screen readers").
 
+**Looks on the website**
+
+Each look of the styling skill also ships as look components on the website, in a section of its own (`/shadcn`, `/bootstrap`) and a registry for the shadcn CLI (tracking issue #327, opened on 2026-12-07; `docs/adr/0009-looks-on-the-website.md`). Each look component follows section 10, "Definition of done, per look component".
+
+- ADR 0009, and this plan's sections 2, 9 and 10 (#328).
+- Switch and Button in the shadcn look, end to end: the components, the section, the registry, the Markdown pages, the header's "Looks" menu, the skill reading the components, and one install into a stock shadcn app (#329).
+- The same in the Bootstrap look, with its tokens as a registry item (#330).
+- Both looks: Dialog (#331), Field (#332), Menu (#333), Popover (#334), Select (#335), Tabs (#336), and Badge (#337).
+- Later: a look component for each of the components that have a recipe and no worked example, an issue each, opened at triage.
+
 ## 10. Definition of done, per component
 
 - Its test suite, assembled as section 8 describes, passes in jsdom and Chromium. Cases left out are listed with a reason.
@@ -831,6 +841,19 @@ A module of the `floating` layer has no entry point, so no budget and no docs pa
 - A popup that does not use it does not bundle it, and its measured size is in its README (#95 decides how it is measured).
 - It imports only what the `floating` layer may (section 6, rule 4).
 - Its sources are recorded, and the decisions made on it are in this plan.
+
+A look component (`docs/adr/0009-looks-on-the-website.md`) is a styled copy of a component's parts, not a component, so the list above does not apply: its component already has its tests, its WAI-ARIA pattern and its size. It is done when:
+
+- It is rendered on its look page and in its component page's look tab.
+- It was checked in Chromium, in light and dark, beside the original it is styled after (the component in shadcn/ui's "new-york" neutral theme, or in Bootstrap 5.3's documentation): its states, keyboard focus, and animations. A difference kept on purpose is written in its look's `LOOK.md`, with what it was styled after and the browsers it was checked in.
+- The colour check of `website/styling-skill.test.ts` passes for it, and `website/src/examples/looks.test.tsx` renders it.
+- Its registry item and its page's Markdown match its source, by a test.
+- Its page is ready for search results and link previews: `LookComponentPage` sets the title, the description, within 160 characters (`website/src/pageHead.test.ts`), and the breadcrumbs.
+- Its page prerenders and hydrates, and no Solid dev diagnostics are reported while its tests run.
+- Its file, and its CSS module, opens with the look's licence notice.
+- `pnpm --filter website skill` was run, and the skill's change has a changeset.
+
+It is not measured, since the bundle-size page compares components, not looks, and it has no contrast audit, since it copies the original's colours.
 
 ## 11. Risks
 
