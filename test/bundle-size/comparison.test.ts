@@ -1,12 +1,20 @@
 // Checks the comparison of comparison.ts by measuring it, as the docs site's
 // build does.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import { libraries } from "./comparison.ts";
 import { entryPoints } from "./entryPoints.ts";
-import { measureComparison } from "./measureComparison.ts";
+import { type Comparison, measureComparison } from "./measureComparison.ts";
 
 describe("comparison with other libraries", () => {
+  // One size-limit run over every library, shared by the tests: it takes
+  // seconds, more than a test's timeout on a slow runner.
+  let comparison: Comparison;
+
+  beforeAll(() => {
+    comparison = measureComparison();
+  });
+
   it("compares only components menhir has", () => {
     for (const library of libraries) {
       for (const component of Object.keys(library.components)) {
@@ -16,7 +24,7 @@ describe("comparison with other libraries", () => {
   });
 
   it("measures each library's version of a component, with the package version", () => {
-    const { libraries: measured } = measureComparison();
+    const { libraries: measured } = comparison;
     expect(measured.map((library) => library.name)).toEqual(
       libraries.map((library) => library.name),
     );
@@ -36,7 +44,7 @@ describe("comparison with other libraries", () => {
   });
 
   it("measures each library's components together, and menhir's same components", () => {
-    const { menhirTotal, libraries: measured } = measureComparison();
+    const { menhirTotal, libraries: measured } = comparison;
     for (const library of measured) {
       const sizes = Object.values(library.components).map(
         (component) => component.size,
