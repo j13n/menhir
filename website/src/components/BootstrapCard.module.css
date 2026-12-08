@@ -1,0 +1,56 @@
+/* A card of settings in the Bootstrap look, for the site's demos of the
+   look's components: Bootstrap's .card, .card-body, .card-title and a
+   flush .list-group, in the look's tokens. The site's own; not a look
+   component. */
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 28rem;
+  border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+.body {
+  padding: var(--spacer-3);
+}
+
+.title {
+  margin: 0 0 var(--spacer-2);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.text {
+  margin: 0;
+  color: var(--bs-secondary-color);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacer-4);
+  padding: var(--spacer-2) var(--spacer-3);
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.card > .row:first-child {
+  border-top: 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacer-2);
+  padding: var(--spacer-3);
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+}

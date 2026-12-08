@@ -23,6 +23,7 @@ export const shadcnAdd = (url: string) => `npx shadcn@latest add ${url}`;
 /** The look's setup, once per app, as its page says it. */
 const setup: Record<string, string> = {
   shadcn: `The components use the token names of shadcn/ui's theme (\`bg-primary\`, \`ring-ring/50\`), so an app that has that theme needs nothing more. Without one, install the look's tokens with \`${shadcnAdd(`${siteUrl}${registryPath("shadcn", "tokens")}`)}\`, import \`tokens.css\` after Tailwind, put \`data-look="shadcn"\` on \`<html>\` and \`class="bg-background text-foreground"\` on \`<body>\`. The tokens follow the CSS \`color-scheme\`, and its \`dark:\` classes need Tailwind's \`dark\` variant on the same condition: with Menhir's color-scheme utility, \`@custom-variant dark (&:where([data-color-scheme="dark"], [data-color-scheme="dark"] *)); :root { color-scheme: light; } :root[data-color-scheme="dark"] { color-scheme: dark; }\`, light included, which a build for browsers without \`light-dark()\` needs.`,
+  bootstrap: `The components read Bootstrap's variables (\`--bs-primary\`, \`--bs-border-radius\`) from the look's tokens, which installing a component brings as \`tokens.css\`; to install them alone, \`${shadcnAdd(`${siteUrl}${registryPath("bootstrap", "tokens")}`)}\`. Import \`tokens.css\` from the app's main stylesheet and put \`data-look="bootstrap"\` on \`<html>\`. Each component imports its CSS module, which Vite supports with no setup. The tokens follow the CSS \`color-scheme\`: with Menhir's color-scheme utility, \`:root { color-scheme: light; } :root[data-color-scheme="dark"] { color-scheme: dark; }\`, light included, which a build for browsers without \`light-dark()\` needs; without the utility, \`:root { color-scheme: light dark; }\`.`,
 };
 
 /** The look components a component's source imports, such as `./button`. */
@@ -80,7 +81,8 @@ const itemSchema = "https://ui.shadcn.com/schema/registry-item.json";
 
 /**
  * A look component's registry item: its files, `menhir` at the version the
- * site was built with, and the look components it imports.
+ * site was built with, the look components it imports, and the look's
+ * tokens when its components need them.
  */
 export function lookComponentItem(
   look: Look,
@@ -90,6 +92,7 @@ export function lookComponentItem(
 ): RegistryItem {
   const imports = [
     ...new Set(files.flatMap((file) => lookComponentImports(file.code))),
+    ...(look.requiresTokens ? ["tokens"] : []),
   ];
   return {
     name: component.slug,

@@ -1,6 +1,6 @@
 # Menhir
 
-Unstyled, accessible UI primitives for SolidJS 2.0, and the few utilities that keep a reader's display choices.
+Unstyled and styled UI components for SolidJS 2.0: accessible primitives, the looks that style them, and the few utilities that keep a reader's display choices.
 
 ## Language
 

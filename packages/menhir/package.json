@@ -1,7 +1,7 @@
 {
   "name": "menhir",
   "version": "0.1.38",
-  "description": "Unstyled, accessible UI components and primitives for SolidJS 2.0, with small and measurable bundles",
+  "description": "Unstyled and styled UI components for SolidJS 2.0: accessible, with small and measurable bundles",
   "keywords": [
     "solid",
     "solidjs",
@@ -9,6 +9,9 @@
     "ui",
     "headless",
     "unstyled",
+    "styled",
+    "shadcn",
+    "bootstrap",
     "accessible",
     "primitives",
     "components",

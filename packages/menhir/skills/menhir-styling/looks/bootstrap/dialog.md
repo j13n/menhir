@@ -9,7 +9,7 @@ Its parts, props and data attributes: [Dialog](https://menhir-ui.com/docs/compon
 ```tsx
 import { Dialog } from "menhir/dialog";
 
-import button from "../../../looks/bootstrap/button.module.css";
+import button from "@/components/ui/button.module.css";
 import styles from "./dialog.module.css";
 
 export default function DialogExample() {

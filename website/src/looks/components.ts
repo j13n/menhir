@@ -34,7 +34,21 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       styles: true,
     },
   ],
-  bootstrap: [],
+  bootstrap: [
+    {
+      slug: "button",
+      name: "Button",
+      summary:
+        "A button in four variants and three sizes, which a Menhir part that opens something, such as a Dialog's Trigger, renders through.",
+      styles: false,
+    },
+    {
+      slug: "switch",
+      name: "Switch",
+      summary: "A control that turns a setting on or off.",
+      styles: true,
+    },
+  ],
 };
 
 /** The page of a look, or of one of its components. */

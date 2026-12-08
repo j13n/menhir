@@ -17,11 +17,22 @@ export type Look = {
    * site's Tailwind preflight, "css" ones without the site's styles.
    */
   styling: Styling;
+  /**
+   * Whether its components need its tokens.css, so that each one's registry
+   * item depends on the tokens' item. The shadcn look's components take an
+   * app's own shadcn/ui theme instead.
+   */
+  requiresTokens?: boolean;
 };
 
 export const looks = [
   { name: "shadcn", label: "shadcn", styling: "tailwind" },
-  { name: "bootstrap", label: "Bootstrap", styling: "css" },
+  {
+    name: "bootstrap",
+    label: "Bootstrap",
+    styling: "css",
+    requiresTokens: true,
+  },
 ] as const satisfies readonly Look[];
 
 export type LookName = (typeof looks)[number]["name"];

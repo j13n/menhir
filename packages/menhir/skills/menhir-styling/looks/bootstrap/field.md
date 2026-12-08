@@ -9,7 +9,7 @@ Its parts, props and data attributes: [Field](https://menhir-ui.com/docs/compone
 ```tsx
 import { Field } from "menhir/field";
 
-import button from "../../../looks/bootstrap/button.module.css";
+import button from "@/components/ui/button.module.css";
 import styles from "./field.module.css";
 
 export default function FieldExample() {

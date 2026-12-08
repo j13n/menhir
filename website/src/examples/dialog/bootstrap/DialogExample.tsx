@@ -1,6 +1,6 @@
 import { Dialog } from "menhir/dialog";
 
-import button from "../../../looks/bootstrap/button.module.css";
+import button from "../../../looks/bootstrap/components/button.module.css";
 import styles from "./dialog.module.css";
 
 export default function DialogExample() {

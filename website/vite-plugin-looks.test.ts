@@ -1,5 +1,11 @@
 // @vitest-environment node
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
@@ -129,6 +135,72 @@ describe("lookFiles", () => {
   });
 });
 
+/** A look in CSS modules whose components need its tokens, as Bootstrap's do. */
+function modulesDemo() {
+  const root = writeTempFolder({
+    "looks/plain/tokens.css": "[data-look=plain] { --primary: red; }\n",
+    "looks/plain/components/button.tsx":
+      'import styles from "./button.module.css";\n',
+    "looks/plain/components/button.module.css": ".button {}\n",
+    "looks/plain/components/switch.tsx":
+      'import styles from "./switch.module.css";\n',
+    "looks/plain/components/switch.module.css": ".track {}\n",
+    "examples/button/plain/ButtonExample.tsx":
+      'import { Button } from "../../../looks/plain/components/button";\n',
+    "examples/dialog/plain/DialogExample.tsx":
+      'import button from "../../../looks/plain/components/button.module.css";\n',
+    "examples/switch/plain/SwitchExample.tsx":
+      'import { Switch } from "../../../looks/plain/components/switch";\n',
+  });
+  return lookFiles({
+    looks: join(root, "looks"),
+    examples: join(root, "examples"),
+    menhirVersion: "1.2.3",
+    lookList: [
+      { name: "plain", label: "Plain", styling: "css", requiresTokens: true },
+    ],
+    components: {
+      plain: [
+        { slug: "button", name: "Button", summary: "A button.", styles: false },
+        {
+          slug: "switch",
+          name: "Switch",
+          summary: "A switch.",
+          styles: true,
+        },
+      ],
+    },
+  });
+}
+
+describe("lookFiles, for a look whose components need its tokens", () => {
+  test("gives an item its CSS module as a file beside its TSX, and the look's tokens as a dependency", () => {
+    const item = JSON.parse(modulesDemo().get("r/plain/switch.json")!);
+    expect(item.registryDependencies).toEqual([
+      "https://menhir-ui.com/r/plain/tokens.json",
+    ]);
+    expect(item.files).toEqual([
+      {
+        path: "registry/plain/switch.tsx",
+        type: "registry:ui",
+        content: 'import styles from "./switch.module.css";\n',
+      },
+      {
+        path: "registry/plain/switch.module.css",
+        type: "registry:ui",
+        content: ".track {}\n",
+      },
+    ]);
+  });
+
+  test("gives the Markdown both files", () => {
+    const markdown = modulesDemo().get("plain/switch.md")!;
+    expect(markdown).toContain(
+      "`switch.module.css`:\n\n```css\n.track {}\n```",
+    );
+  });
+});
+
 describe("the site's look files", () => {
   const files = lookFiles(defaultLookSources());
 
@@ -173,4 +245,49 @@ describe("the site's look files", () => {
       }
     },
   );
+
+  test.each(
+    looks.flatMap((look) =>
+      lookComponents[look.name].map((component) => ({ look, component })),
+    ),
+  )(
+    "$look.name's $component.name CSS module, if it has one, is a file of its item, with the look's notice after its first rule",
+    ({ look, component }) => {
+      const path = join(
+        defaultLookSources().looks,
+        look.name,
+        "components",
+        `${component.slug}.module.css`,
+      );
+      if (!existsSync(path)) return;
+      const css = readFileSync(path, "utf8");
+      // The shadcn CLI drops every comment above a CSS file's first rule.
+      const notice = css.indexOf(`/* Menhir · ${look.label} look · MIT.`);
+      const firstRuleEnd = css.indexOf("}");
+      expect(notice).toBeGreaterThan(firstRuleEnd);
+      expect(css.slice(firstRuleEnd + 1, notice).trim()).toBe("");
+      const item = JSON.parse(
+        files.get(`r/${look.name}/${component.slug}.json`)!,
+      );
+      expect(item.files[1]).toEqual({
+        path: `registry/${look.name}/${component.slug}.module.css`,
+        type: "registry:ui",
+        content: css,
+      });
+    },
+  );
+
+  test("asks for the look's tokens from each component of a look that needs them", () => {
+    for (const look of looks.filter((look) => "requiresTokens" in look)) {
+      expect(lookComponents[look.name]).not.toEqual([]);
+      for (const component of lookComponents[look.name]) {
+        const item = JSON.parse(
+          files.get(`r/${look.name}/${component.slug}.json`)!,
+        );
+        expect(item.registryDependencies).toContain(
+          `https://menhir-ui.com/r/${look.name}/tokens.json`,
+        );
+      }
+    }
+  });
 });

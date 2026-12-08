@@ -1,26 +1,29 @@
-/* Bootstrap's .form-switch: a track two ems wide with a round thumb, sized
-   by the label's text. Bootstrap draws the thumb as a background image; here
-   it is the Thumb, in the same colours. */
-.field {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  cursor: pointer;
+:where(.track) {
+  width: 2em;
+  height: 1em;
+  font: inherit;
 }
 
+/* Menhir · Bootstrap look · MIT. Styled after Bootstrap (MIT, © The
+   Bootstrap Authors). https://menhir-ui.com/bootstrap/switch
+
+   Bootstrap's .form-switch: a track two ems wide with a round thumb, sized
+   by the text around it. Bootstrap draws the thumb as a background image;
+   here it is the Thumb, in the same colours. The track's size and font are
+   set in :where(), above, which a class passed to it overrides.
+
+   This notice follows the first rule, since the shadcn CLI drops comments
+   above it. */
 .track {
   --inner: calc(1em - 2 * var(--bs-border-width));
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   box-sizing: border-box;
-  width: 2em;
-  height: 1em;
   padding: 0 calc(var(--inner) * 0.125);
   border: var(--bs-border-width) solid var(--bs-border-color);
   border-radius: 2em;
   background-color: var(--bs-body-bg);
-  font: inherit;
   cursor: pointer;
   transition:
     background-color 0.15s ease-in-out,

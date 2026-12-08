@@ -1,6 +1,6 @@
 import { Popover } from "menhir/popover";
 
-import button from "../../../looks/bootstrap/button.module.css";
+import button from "../../../looks/bootstrap/components/button.module.css";
 import styles from "./popover.module.css";
 
 export default function PopoverExample() {

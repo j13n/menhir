@@ -1,5 +1,5 @@
 import type { ComponentExampleProps } from "../../components/ComponentExample";
-import bootstrapButtonCode from "../../looks/bootstrap/button.module.css?highlight";
+import bootstrapButtonCode from "../../looks/bootstrap/components/button.module.css?highlight";
 
 import BootstrapExample from "./bootstrap/MenuExample";
 import bootstrapExampleCode from "./bootstrap/MenuExample.tsx?highlight";

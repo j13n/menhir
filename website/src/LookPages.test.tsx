@@ -243,3 +243,51 @@ describe("the shadcn look's page", () => {
     );
   });
 });
+
+describe("the Bootstrap look's page", () => {
+  const Page = () => {
+    const Route = pageOf("bootstrap", "index")!;
+    return (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    );
+  };
+
+  test("opens with a demo built from the look's components, in the look", () => {
+    const { getByRole, getAllByRole } = render(() => <Page />);
+    flush();
+    expect(getByRole("heading", { level: 1 })).toHaveTextContent(
+      "The Bootstrap look",
+    );
+    const control = getAllByRole("switch")[0]!;
+    expect(control.closest("[data-look]")).toHaveAttribute(
+      "data-look",
+      "bootstrap",
+    );
+    expect(getAllByRole("button", { name: "Save" }).length).toBeGreaterThan(0);
+  });
+
+  test("links every component's page from its grid", () => {
+    const { getByRole } = render(() => <Page />);
+    flush();
+    const grid = within(getByRole("region", { name: "Components" }));
+    for (const component of lookComponents.bootstrap) {
+      expect(grid.getByRole("link", { name: component.name })).toHaveAttribute(
+        "href",
+        `/bootstrap/${component.slug}`,
+      );
+    }
+  });
+
+  test("gives the command that installs the look's tokens, and where to put data-look", () => {
+    const { getByRole } = render(() => <Page />);
+    flush();
+    const region = getByRole("region", { name: "Setup" });
+    expect(within(region).getByText(/shadcn@latest add/)).toHaveTextContent(
+      `${siteUrl}/r/bootstrap/tokens.json`,
+    );
+    expect(region).toHaveTextContent('data-look="bootstrap"');
+    expect(region).toHaveTextContent("tokens.css");
+  });
+});

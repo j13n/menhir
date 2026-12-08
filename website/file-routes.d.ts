@@ -41,6 +41,30 @@ declare module "virtual:file-routes" {
       $$route: FileRouteEagerRef<Pick<typeof import("./src/routes/[...404]"), Extract<"route", keyof typeof import("./src/routes/[...404]")>>>;
     },
     {
+      path: "/bootstrap";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap"), Extract<"default", keyof typeof import("./src/routes/bootstrap")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/bootstrap/button";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/button"), Extract<"default", keyof typeof import("./src/routes/bootstrap/button")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/bootstrap/";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/index"), Extract<"default", keyof typeof import("./src/routes/bootstrap/index")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/bootstrap/switch";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/switch"), Extract<"default", keyof typeof import("./src/routes/bootstrap/switch")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/docs";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs"), Extract<"default", keyof typeof import("./src/routes/docs")>>>;
@@ -820,6 +844,39 @@ declare module "virtual:file-routes" {
           id: "/switch";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/switch"), Extract<"default", keyof typeof import("./src/routes/shadcn/switch")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        }
+      ];
+    },
+    {
+      path: "/bootstrap";
+      id: "/bootstrap";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap"), Extract<"default", keyof typeof import("./src/routes/bootstrap")>>>;
+      $$route?: undefined;
+      children: readonly [
+        {
+          path: "/";
+          id: "/";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/index"), Extract<"default", keyof typeof import("./src/routes/bootstrap/index")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/button";
+          id: "/button";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/button"), Extract<"default", keyof typeof import("./src/routes/bootstrap/button")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/switch";
+          id: "/switch";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/switch"), Extract<"default", keyof typeof import("./src/routes/bootstrap/switch")>>>;
           $$route?: undefined;
           children?: undefined;
         }
