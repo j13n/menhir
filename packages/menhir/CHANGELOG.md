@@ -1,5 +1,13 @@
 # menhir
 
+## 0.1.39
+
+### Patch Changes
+
+- 55e3f9a: The styling skill's Bootstrap look now has Switch and Button as components to install with the shadcn CLI from menhir-ui.com, and its shared `button.module.css` is the Button component's. The package's description and keywords now name the styled components too.
+- 04ab46a: The styling skill's shadcn look now has Switch and Button as components to install with the shadcn CLI from menhir-ui.com, and tells agents to use a look's components before its recipes.
+- 5194d71: The styling skill's looks now declare the light `color-scheme` in their setup, beside the dark one. Without it, a production build for browsers that lack `light-dark()`, Vite's default, lost the look's light colours.
+
 ## 0.1.38
 
 ### Patch Changes
