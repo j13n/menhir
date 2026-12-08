@@ -21,12 +21,16 @@ Once per app. Check before adding: the app may already have it.
    ```css
    @custom-variant dark (&:where([data-color-scheme="dark"], [data-color-scheme="dark"] *));
 
+   :root {
+     color-scheme: light;
+   }
+
    :root[data-color-scheme="dark"] {
      color-scheme: dark;
    }
    ```
 
-   Without the utility, `:root { color-scheme: light dark; }` follows the system, and the `dark` variant stays Tailwind's default, `prefers-color-scheme`. Use the first when the app already has the utility, and the second otherwise.
+   Without the utility, `:root { color-scheme: light dark; }` follows the system, and the `dark` variant stays Tailwind's default, `prefers-color-scheme`. Use the first when the app already has the utility, and the second otherwise. Keep the light declaration: a production build for browsers without `light-dark()`, Vite's default, rewrites it into variables that only a `color-scheme` declaration sets, so without one the light colours are lost, though the dev server shows them.
 
 ## Tokens
 

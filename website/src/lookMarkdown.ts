@@ -22,7 +22,7 @@ export const shadcnAdd = (url: string) => `npx shadcn@latest add ${url}`;
 
 /** The look's setup, once per app, as its page says it. */
 const setup: Record<string, string> = {
-  shadcn: `The components use the token names of shadcn/ui's theme (\`bg-primary\`, \`ring-ring/50\`), so an app that has that theme needs nothing more. Without one, install the look's tokens with \`${shadcnAdd(`${siteUrl}${registryPath("shadcn", "tokens")}`)}\`, import \`tokens.css\` after Tailwind, put \`data-look="shadcn"\` on \`<html>\` and \`class="bg-background text-foreground"\` on \`<body>\`. Its \`dark:\` classes need Tailwind's \`dark\` variant on the CSS \`color-scheme\`: with Menhir's color-scheme utility, \`@custom-variant dark (&:where([data-color-scheme="dark"], [data-color-scheme="dark"] *));\`.`,
+  shadcn: `The components use the token names of shadcn/ui's theme (\`bg-primary\`, \`ring-ring/50\`), so an app that has that theme needs nothing more. Without one, install the look's tokens with \`${shadcnAdd(`${siteUrl}${registryPath("shadcn", "tokens")}`)}\`, import \`tokens.css\` after Tailwind, put \`data-look="shadcn"\` on \`<html>\` and \`class="bg-background text-foreground"\` on \`<body>\`. The tokens follow the CSS \`color-scheme\`, and its \`dark:\` classes need Tailwind's \`dark\` variant on the same condition: with Menhir's color-scheme utility, \`@custom-variant dark (&:where([data-color-scheme="dark"], [data-color-scheme="dark"] *)); :root { color-scheme: light; } :root[data-color-scheme="dark"] { color-scheme: dark; }\`, light included, which a build for browsers without \`light-dark()\` needs.`,
 };
 
 /** The look components a component's source imports, such as `./button`. */

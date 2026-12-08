@@ -223,6 +223,16 @@ describe("the shadcn look's page", () => {
     );
   });
 
+  test("declares the light color-scheme beside the dark one, which a build without light-dark() needs", () => {
+    const { getByRole } = render(() => <Page />);
+    flush();
+    const setup = getByRole("region", { name: "Setup" }).textContent;
+    expect(setup).toMatch(/:root \{\s*color-scheme: light;\s*\}/);
+    expect(setup).toMatch(
+      /:root\[data-color-scheme="dark"\] \{\s*color-scheme: dark;\s*\}/,
+    );
+  });
+
   test("maps shadcn/ui's names to Menhir's pages", () => {
     const { getByRole } = render(() => <Page />);
     flush();

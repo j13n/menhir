@@ -17,6 +17,10 @@ import { siteUrl } from "../../site";
 
 const darkVariant = css`@custom-variant dark (&:where([data-color-scheme="dark"], [data-color-scheme="dark"] *));
 
+:root {
+  color-scheme: light;
+}
+
 :root[data-color-scheme="dark"] {
   color-scheme: dark;
 }`;
@@ -113,8 +117,11 @@ export default function ShadcnLook() {
           <code>class="bg-background text-foreground"</code> on{" "}
           <code>&lt;body&gt;</code>. The tokens follow the CSS{" "}
           <code>color-scheme</code>. With Menhir's{" "}
-          <a href="/docs/utilities/color-scheme">color-scheme utility</a>, give
-          Tailwind's <code>dark</code> variant the same condition:
+          <a href="/docs/utilities/color-scheme">color-scheme utility</a>, set
+          it from the scheme the reader chose, and give Tailwind's{" "}
+          <code>dark</code> variant the same condition. Declare the light scheme
+          too: a production build for browsers without <code>light-dark()</code>
+          , Vite's default, needs it.
         </p>
         <CodeBlock code={darkVariant} />
       </Section>
