@@ -8,9 +8,12 @@ import PickerExamples from "../home/PickerExamples";
 import InstallCommand from "../components/InstallCommand";
 import MenhirScene from "../components/MenhirScene";
 import PageHead from "../components/PageHead";
+import bootstrapCard from "../components/BootstrapCard.module.css";
 import bootstrapBadge from "../looks/bootstrap/badge.module.css";
-import { Button } from "../looks/shadcn/components/button";
-import { Switch } from "../looks/shadcn/components/switch";
+import { Button as BootstrapButton } from "../looks/bootstrap/components/button";
+import { Switch as BootstrapSwitch } from "../looks/bootstrap/components/switch";
+import { Button as ShadcnButton } from "../looks/shadcn/components/button";
+import { Switch as ShadcnSwitch } from "../looks/shadcn/components/switch";
 import { homeStructuredData } from "../pageHead";
 import { siteDescription, tagline } from "../site";
 
@@ -47,7 +50,9 @@ export default function Home() {
         <p class="mx-auto mt-14 mb-0 max-w-2xl text-center text-stone-600 dark:text-stone-400">
           Menhir is a library of UI components for SolidJS: unstyled, accessible
           primitives such as Dialog, Menu, Select, Combobox and Tabs, each its
-          own entry point, for you to style with your own CSS.{" "}
+          own entry point. Style them with your own CSS, or copy them styled
+          from the <a href="/shadcn">shadcn</a> or{" "}
+          <a href="/bootstrap">Bootstrap</a> look.{" "}
           <a href="/docs/components">See every component</a>.
         </p>
 
@@ -90,7 +95,7 @@ export default function Home() {
             <span class={approachNumber}>4</span>
             <h2 class="mt-1 mb-2 text-lg">Styling skill</h2>
             <p class="m-0">
-              Menhir ships no styles. Its{" "}
+              The package ships no styles. Its{" "}
               <a href="/docs/styling">styling skill</a> has your coding agent
               style every component in one look:{" "}
               <span
@@ -121,29 +126,55 @@ export default function Home() {
               Styled and ready to copy
             </h2>
             <p class="mt-3 mb-0 text-stone-600 dark:text-stone-400">
-              Want a look now? The components come styled in the shadcn look,
-              built on Menhir's parts: copy one into your app, or install it
-              with the shadcn CLI. It is then your code to change.
+              Want a look now? The components come styled in the shadcn and
+              Bootstrap looks, built on Menhir's parts: copy one into your app,
+              or install it with the shadcn CLI. It is then your code to change.
             </p>
-            <p class="mt-3 mb-0">
-              <a href="/shadcn" class="font-medium">
-                See the shadcn look →
-              </a>
-            </p>
+            <ul class="mt-3 mb-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+              <li>
+                <a href="/shadcn" class="font-medium">
+                  See the shadcn look →
+                </a>
+              </li>
+              <li>
+                <a href="/bootstrap" class="font-medium">
+                  See the Bootstrap look →
+                </a>
+              </li>
+            </ul>
           </div>
-          <div
-            class="live-example flex flex-col gap-4 rounded-xl border border-stone-200 p-6 dark:border-stone-800"
-            data-look="shadcn"
-          >
-            <label class="flex items-center justify-between gap-6 text-sm font-medium">
-              Comments on your posts
-              <Switch.Root name="home-comments" defaultChecked>
-                <Switch.Thumb />
-              </Switch.Root>
-            </label>
-            <div class="flex justify-end gap-2">
-              <Button variant="outline">Undo</Button>
-              <Button>Save settings</Button>
+          <div class="flex flex-col gap-4">
+            <div
+              class="live-example flex flex-col gap-4 rounded-xl border border-stone-200 p-6 dark:border-stone-800"
+              data-look="shadcn"
+            >
+              <label class="flex items-center justify-between gap-6 text-sm font-medium">
+                Comments on your posts
+                <ShadcnSwitch.Root name="home-comments" defaultChecked>
+                  <ShadcnSwitch.Thumb />
+                </ShadcnSwitch.Root>
+              </label>
+              <div class="flex justify-end gap-2">
+                <ShadcnButton variant="outline">Undo</ShadcnButton>
+                <ShadcnButton>Save settings</ShadcnButton>
+              </div>
+            </div>
+            <div
+              class="live-example unstyled-example rounded-xl!"
+              data-look="bootstrap"
+            >
+              <div class={bootstrapCard.card}>
+                <label class={bootstrapCard.row}>
+                  Weekly summary
+                  <BootstrapSwitch.Root name="home-summary">
+                    <BootstrapSwitch.Thumb />
+                  </BootstrapSwitch.Root>
+                </label>
+                <div class={bootstrapCard.footer}>
+                  <BootstrapButton variant="secondary">Undo</BootstrapButton>
+                  <BootstrapButton>Save changes</BootstrapButton>
+                </div>
+              </div>
             </div>
           </div>
         </section>

@@ -47,13 +47,15 @@ export default function Styling() {
     <main>
       <PageHead
         title="Styling · Menhir for SolidJS"
-        description="Style Menhir's SolidJS components through their data attributes, with Tailwind CSS or plain CSS, or have a coding agent apply one look with the styling skill."
+        description="Style Menhir's SolidJS components through their data attributes, copy them styled from a look, or have a coding agent apply one look with the styling skill."
       />
       <h1>Styling</h1>
       <p>
-        Menhir ships no styles. You can write each component's CSS yourself, or
-        have a coding agent style them in one consistent look with the styling
-        skill that comes in the package.
+        The package ships no styles. You can write each component's CSS
+        yourself, copy a component already styled from the{" "}
+        <a href="/shadcn">shadcn</a> or <a href="/bootstrap">Bootstrap</a> look,
+        or have a coding agent style them in one consistent look with the
+        styling skill that comes in the package.
       </p>
       <Section id="by-hand" title="Styling a component yourself">
         <p>

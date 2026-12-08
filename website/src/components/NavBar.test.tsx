@@ -51,6 +51,9 @@ describe("<NavBar />", () => {
     expect(
       within(panel).getByRole("link", { name: /^shadcn/ }),
     ).toHaveAttribute("href", "/shadcn");
+    expect(
+      within(panel).getByRole("link", { name: /^Bootstrap/ }),
+    ).toHaveAttribute("href", "/bootstrap");
   });
 
   test("links to the GitHub repository in a new tab", () => {

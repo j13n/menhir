@@ -9,7 +9,7 @@ Its parts, props and data attributes: [Popover](https://menhir-ui.com/docs/compo
 ```tsx
 import { Popover } from "menhir/popover";
 
-import button from "../../../looks/bootstrap/button.module.css";
+import button from "@/components/ui/button.module.css";
 import styles from "./popover.module.css";
 
 export default function PopoverExample() {

@@ -12,7 +12,7 @@ Menhir's components are unstyled: each part exposes its state as data attributes
 | Look                                 | Styling         | Worked examples                                                    |
 | ------------------------------------ | --------------- | ------------------------------------------------------------------ |
 | [shadcn](looks/shadcn/LOOK.md)       | Tailwind CSS v4 | Switch, Field, Slider, Dialog, Tabs, Popover, Menu, Select, Button |
-| [Bootstrap](looks/bootstrap/LOOK.md) | CSS modules     | Switch, Field, Slider, Dialog, Tabs, Popover, Menu, Select         |
+| [Bootstrap](looks/bootstrap/LOOK.md) | CSS modules     | Switch, Field, Slider, Dialog, Tabs, Popover, Menu, Select, Button |
 
 Each look's `LOOK.md` has its setup, what each token is for, its recipes, and the list of worked examples. When the app is styled with the other technology, translate the look into it, token for token: a class into the declarations it stands for, or a declaration into its class. The Bootstrap look's setup gives its tokens their Tailwind names.
 

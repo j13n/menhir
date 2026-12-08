@@ -34,13 +34,15 @@ export default function GettingStarted() {
     <main>
       <PageHead
         title="Getting started · Menhir for SolidJS"
-        description="Install Menhir, unstyled and accessible UI primitives for SolidJS 2.0, and build your first component: a Switch styled with your own CSS."
+        description="Install Menhir, accessible UI components for SolidJS 2.0, and build your first component: a Switch styled with your own CSS, or copied from a look."
       />
       <h1>Getting started</h1>
       <p>
         Menhir is a set of unstyled, accessible UI primitives for SolidJS 2.0,
         written <a href="/docs/solid-2">the Solid 2.0 way</a>. Each component is
-        its own entry point, so an app ships only what it imports.
+        its own entry point, so an app ships only what it imports. For
+        components that come styled, copy them from the{" "}
+        <a href="/shadcn">shadcn</a> or <a href="/bootstrap">Bootstrap</a> look.
       </p>
       <Section id="status" title="Status">
         <p>

@@ -9,7 +9,7 @@ Its parts, props and data attributes: [Menu](https://menhir-ui.com/docs/componen
 ```tsx
 import { Menu } from "menhir/menu";
 
-import button from "../../../looks/bootstrap/button.module.css";
+import button from "@/components/ui/button.module.css";
 import styles from "./menu.module.css";
 
 function CheckIcon() {

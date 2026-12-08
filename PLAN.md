@@ -1,6 +1,6 @@
 # Menhir
 
-Unstyled, accessible UI primitives for SolidJS 2.0, with small and measurable bundles.
+Unstyled and styled UI components for SolidJS 2.0: accessible, with small and measurable bundles.
 
 Status: first release (2026-11-21). Phases 0 and 1 are done and released as 0.1.0, and 0.1.1 is current; phase 2 is under way, with the `floating` layer, Dialog, Alert Dialog, Popover and Tooltip built, and phase 3 has begun with list navigation, typeahead, Navigation Menu, Menu, Context Menu, Menubar, Select and Combobox, and phase 4 with Field (section 9). The tickets of phases 2 and 3 were written out on 2026-11-22, and those of phase 4 on 2026-11-23. What is built is what `packages/menhir/package.json` exports; the READMEs name it, and `test/workspace/readme.test.ts` keeps their lists in step with `exports`. Versions were checked on 2026-11-18 and name availability on 2026-11-19.
 
@@ -850,7 +850,7 @@ A look component (`docs/adr/0009-looks-on-the-website.md`) is a styled copy of a
 - Its registry item and its page's Markdown match its source, by a test.
 - Its page is ready for search results and link previews: `LookComponentPage` sets the title, the description, within 160 characters (`website/src/pageHead.test.ts`), and the breadcrumbs.
 - Its page prerenders and hydrates, and no Solid dev diagnostics are reported while its tests run.
-- Its file, and its CSS module, opens with the look's licence notice.
+- Its file, and its CSS module, has the look's licence notice as near the top as the shadcn CLI keeps comments: after the TSX file's imports, and after the CSS module's first rule.
 - `pnpm --filter website skill` was run, and the skill's change has a changeset.
 
 It is not measured, since the bundle-size page compares components, not looks, and it has no contrast audit, since it copies the original's colours.

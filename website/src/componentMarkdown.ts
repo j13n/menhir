@@ -89,8 +89,8 @@ export function componentMarkdown(
 export function llmsTxt(docs: ComponentDoc[]): string {
   const blocks = [
     "# Menhir",
-    "> Unstyled, accessible UI primitives for SolidJS 2.0. Each component is its own entry point, `menhir/<name>`, so an app ships only what it imports.",
-    "Install with `pnpm add menhir solid-js @solidjs/web`. Nothing is styled: every part exposes its state as data attributes, such as `data-checked`, for your CSS to select. Each component's page below has its anatomy, an example styled with Tailwind CSS and with plain CSS, its props and its keyboard behaviour.",
+    "> Unstyled and styled UI components for SolidJS 2.0: accessible primitives, and looks that style them. Each component is its own entry point, `menhir/<name>`, so an app ships only what it imports.",
+    "Install with `pnpm add menhir solid-js @solidjs/web`. Nothing in the package is styled: every part exposes its state as data attributes, such as `data-checked`, for your CSS to select. The looks below have components already styled, as files to copy. Each component's page below has its anatomy, an example styled with Tailwind CSS and with plain CSS, its props and its keyboard behaviour.",
     "## Components",
     docs
       .map(

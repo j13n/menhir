@@ -1,0 +1,194 @@
+import type { JSX } from "@solidjs/web";
+import { For } from "solid-js";
+
+import card from "../../components/BootstrapCard.module.css";
+import CodeBlock from "../../components/CodeBlock";
+import { LiveExample } from "../../components/ComponentExample";
+import InstallCommand from "../../components/InstallCommand";
+import PageHead from "../../components/PageHead";
+import Section from "../../components/Section";
+import ButtonExample from "../../examples/button/bootstrap/ButtonExample";
+import SwitchExample from "../../examples/switch/bootstrap/SwitchExample";
+import { css } from "../../highlight";
+import { Button } from "../../looks/bootstrap/components/button";
+import { Switch } from "../../looks/bootstrap/components/switch";
+import { lookComponents, lookPath, registryPath } from "../../looks/components";
+import { breadcrumbs, lookTitle } from "../../pageHead";
+import { siteUrl } from "../../site";
+
+const colorScheme = css`:root {
+  color-scheme: light;
+}
+
+:root[data-color-scheme="dark"] {
+  color-scheme: dark;
+}`;
+
+/** Each look component's live example, for the grid. */
+const examples: Record<string, () => JSX.Element> = {
+  button: ButtonExample,
+  switch: SwitchExample,
+};
+
+/** What Bootstrap calls a component, where Menhir's name differs. */
+const names = [
+  ["Collapse", "collapsible"],
+  ["Dropdowns", "menu"],
+  ["Modal", "dialog"],
+  ["Navs and tabs", "tabs"],
+  ["Offcanvas", "drawer"],
+  ["Range", "slider"],
+];
+
+/** The demo at the top: a card of settings, built only from the look's components. */
+function SettingsCard() {
+  return (
+    <div class={card.card}>
+      <div class={card.body}>
+        <h2 class={card.title}>Notifications</h2>
+        <p class={card.text}>Choose what reaches you, and how.</p>
+      </div>
+      <ul class={card.list}>
+        <li>
+          <label class={card.row}>
+            Comments on your posts
+            <Switch.Root name="comments" defaultChecked>
+              <Switch.Thumb />
+            </Switch.Root>
+          </label>
+        </li>
+        <li>
+          <label class={card.row}>
+            Weekly summary
+            <Switch.Root name="summary">
+              <Switch.Thumb />
+            </Switch.Root>
+          </label>
+        </li>
+        <li>
+          <label class={card.row}>
+            Product news
+            <Switch.Root name="news" disabled>
+              <Switch.Thumb />
+            </Switch.Root>
+          </label>
+        </li>
+      </ul>
+      <div class={card.footer}>
+        <Button variant="secondary">Cancel</Button>
+        <Button>Save</Button>
+      </div>
+    </div>
+  );
+}
+
+export default function BootstrapLook() {
+  const components = lookComponents.bootstrap;
+  return (
+    <main>
+      <PageHead
+        title={lookTitle("Bootstrap")}
+        description="Menhir's SolidJS components in the Bootstrap look, styled with CSS modules: copy each one's source, or install it with the shadcn CLI."
+        structuredData={breadcrumbs([
+          { name: "Bootstrap look", path: "/bootstrap" },
+        ])}
+      />
+      <h1>The Bootstrap look</h1>
+      <p>
+        Menhir's components in the look of Bootstrap 5.3's default theme, each
+        styled with a CSS module and without <code>bootstrap.css</code>. Each
+        one is a file for your app: copy its source, or install it with the
+        shadcn CLI. It then is your code, built on Menhir's unstyled parts,
+        which keep the behaviour and accessibility.
+      </p>
+      <LiveExample styling="css" look="bootstrap">
+        <SettingsCard />
+      </LiveExample>
+
+      <Section id="setup" title="Setup">
+        <p>
+          The components read Bootstrap's variables, such as{" "}
+          <code>--bs-primary</code> and <code>--bs-border-radius</code>, from
+          the look's tokens, light and dark. Installing a component brings them,
+          as <code>tokens.css</code>; to install them alone:
+        </p>
+        <InstallCommand
+          run={`shadcn@latest add ${siteUrl}${registryPath("bootstrap", "tokens")}`}
+          fullWidth
+        />
+        <p>
+          Import <code>tokens.css</code> from the app's main stylesheet, and put{" "}
+          <code>data-look="bootstrap"</code> on <code>&lt;html&gt;</code>: the
+          element that has it gets the tokens, and Bootstrap's font, text colour
+          and background. Each component imports its CSS module, which Vite
+          supports with no setup. The tokens follow the CSS{" "}
+          <code>color-scheme</code>. With Menhir's{" "}
+          <a href="/docs/utilities/color-scheme">color-scheme utility</a>, set
+          it from the scheme the reader chose, and declare the light one too: a
+          production build for browsers without <code>light-dark()</code>,
+          Vite's default, needs it.
+        </p>
+        <CodeBlock code={colorScheme} />
+      </Section>
+
+      <Section id="components" title="Components">
+        <ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
+          <For each={components}>
+            {(component) => (
+              <li class="flex flex-col rounded-lg border border-stone-200 dark:border-stone-800">
+                <div class="flex min-h-32 flex-1 items-center justify-center p-6">
+                  <div
+                    class="live-example unstyled-example"
+                    data-look="bootstrap"
+                  >
+                    {examples[component.slug]!()}
+                  </div>
+                </div>
+                <a
+                  href={lookPath("bootstrap", component.slug)}
+                  class="border-t border-stone-200 px-4 py-3 font-medium dark:border-stone-800"
+                >
+                  {component.name}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+        <p>
+          Every other Menhir component has a recipe in the look, in the{" "}
+          <a href="/docs/styling">styling skill</a>, until it gets a component
+          here.
+        </p>
+      </Section>
+
+      <Section id="names" title="Bootstrap's names">
+        <p>
+          Each component keeps Menhir's name and parts, so its page in the docs
+          describes it as it is. Where Bootstrap names one differently:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Bootstrap</th>
+              <th scope="col">Menhir</th>
+            </tr>
+          </thead>
+          <tbody>
+            <For each={names}>
+              {([theirs, ours]) => (
+                <tr>
+                  <td>{theirs}</td>
+                  <td>
+                    <a href={`/docs/components/${ours}`}>
+                      <code>{ours}</code>
+                    </a>
+                  </td>
+                </tr>
+              )}
+            </For>
+          </tbody>
+        </table>
+      </Section>
+    </main>
+  );
+}

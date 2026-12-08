@@ -50,8 +50,8 @@ The package ships a skill for coding agents, `packages/menhir/skills/menhir-styl
 
 A look is written in one technology. One in plain CSS, such as the Bootstrap look, differs in three ways:
 
-- Each worked example is a `.tsx` and a `<component>.module.css` beside it. `tokens.css` is the look's only global stylesheet: nothing else has a class that is not a module's.
-- What several examples share, such as buttons, is a `*.module.css` in the look's folder, which the examples import and the skill gets a copy of.
+- Each worked example is a `.tsx` and a `<component>.module.css` beside it, or, once the component is a look component, the `.tsx` alone, which uses `website/src/looks/<look>/components/<component>.tsx` and its `.module.css`. `tokens.css` is the look's only global stylesheet: nothing else has a class that is not a module's.
+- What several examples share is a look component's module, such as the Button's `components/button.module.css`, or until it is one a `*.module.css` in the look's folder, which the examples import and the skill gets a copy of.
 - `tokens.tailwind.css`, in the look's folder, gives each token a Tailwind name, as a `var()` of the token, for an agent that translates the look in an app styled with Tailwind. A token Tailwind has no theme key for is listed in `withoutTailwindName` in `website/styling-skill.test.ts`, and `LOOK.md` gives its class.
 
 The skill's `looks/` folder is generated from these. After changing any of them, run `pnpm --filter website skill`; `website/styling-skill.test.ts` fails while the committed copies differ.

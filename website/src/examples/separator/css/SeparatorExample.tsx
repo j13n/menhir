@@ -5,7 +5,7 @@ import "./separator.css";
 export default function SeparatorExample() {
   return (
     <div class="separator-example">
-      <p>Unstyled, accessible UI primitives for SolidJS.</p>
+      <p>Unstyled and styled UI components for SolidJS.</p>
       <Separator.Root class="separator" />
       <div class="separator-row">
         <span>Docs</span>

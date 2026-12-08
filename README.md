@@ -1,8 +1,8 @@
 # Menhir
 
-Unstyled, accessible UI components and primitives for SolidJS 2.0, with small and measurable bundles.
+Unstyled and styled UI components for SolidJS 2.0: accessible, with small and measurable bundles.
 
-**Website: [menhir-ui.com](https://menhir-ui.com)**, with every component's parts, props, keyboard behaviour, a live example and its measured size.
+**Website: [menhir-ui.com](https://menhir-ui.com)**, with every component's parts, props, keyboard behaviour, a live example and its measured size, and the [shadcn](https://menhir-ui.com/shadcn) and [Bootstrap](https://menhir-ui.com/bootstrap) looks' styled components to copy.
 
 ## Status
 

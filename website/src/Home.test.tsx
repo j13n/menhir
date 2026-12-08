@@ -111,7 +111,7 @@ describe("home page", () => {
     const { getByRole, getByText, stone } = setup();
     const title = getByRole("heading", { level: 1 });
     expect(title).toHaveTextContent("Menhir");
-    const tagline = getByText("Unstyled, accessible UI primitives for SolidJS");
+    const tagline = getByText("Unstyled and styled UI components for SolidJS");
     expect(title.compareDocumentPosition(stone)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
@@ -246,11 +246,49 @@ describe("home page", () => {
     ).toBeInTheDocument();
   });
 
+  test("shows the Bootstrap look's components, working, and links to the look", async () => {
+    const { getByRole } = setup();
+    const section = within(
+      getByRole("region", { name: "Styled and ready to copy" }),
+    );
+    expect(
+      section.getByRole("link", { name: "See the Bootstrap look →" }),
+    ).toHaveAttribute("href", "/bootstrap");
+    const control = section.getByRole("switch", { name: "Weekly summary" });
+    expect(control.closest("[data-look]")).toHaveAttribute(
+      "data-look",
+      "bootstrap",
+    );
+    expect(control).toHaveAttribute("data-unchecked");
+    fireEvent.click(control);
+    await Promise.resolve();
+    flush();
+    expect(control).toHaveAttribute("data-checked");
+    expect(
+      section.getByRole("button", { name: "Save changes" }),
+    ).toBeInTheDocument();
+  });
+
+  test("links to both looks from the introduction", () => {
+    const { getByText } = setup();
+    const intro = within(
+      getByText(/Menhir is a library of UI components for SolidJS/),
+    );
+    expect(intro.getByRole("link", { name: "shadcn" })).toHaveAttribute(
+      "href",
+      "/shadcn",
+    );
+    expect(intro.getByRole("link", { name: "Bootstrap" })).toHaveAttribute(
+      "href",
+      "/bootstrap",
+    );
+  });
+
   test("links to getting started from under the tagline, before the install command", () => {
     const { getByRole, getByText } = setup();
     const link = getByRole("link", { name: /Get started/ });
     expect(link).toHaveAttribute("href", "/docs/getting-started");
-    const tagline = getByText("Unstyled, accessible UI primitives for SolidJS");
+    const tagline = getByText("Unstyled and styled UI components for SolidJS");
     expect(tagline.compareDocumentPosition(link)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );

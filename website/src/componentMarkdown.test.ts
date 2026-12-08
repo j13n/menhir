@@ -204,7 +204,7 @@ describe("llmsTxt", () => {
 
   test("names the project, sums it up, and says how to install it", () => {
     expect(llmsTxt([doc])).toMatch(
-      /^# Menhir\n\n> Unstyled, accessible UI primitives for SolidJS 2\.0\..*\n\n.*`pnpm add menhir solid-js @solidjs\/web`/s,
+      /^# Menhir\n\n> Unstyled and styled UI components for SolidJS 2\.0: .*\n\n.*`pnpm add menhir solid-js @solidjs\/web`/s,
     );
   });
 
@@ -227,7 +227,7 @@ describe("llmsTxt", () => {
 
   test("links each look's page and its components' Markdown, before the skills", () => {
     expect(llmsTxt([doc])).toMatch(
-      /## Looks\n\n.+\n\n- \[shadcn look\]\(\/shadcn\): .+\n- \[Button, shadcn look\]\(\/shadcn\/button\.md\): .+\n- \[Switch, shadcn look\]\(\/shadcn\/switch\.md\): A control that turns a setting on or off\.\n\n## Skills\n/,
+      /## Looks\n\n.+\n\n- \[shadcn look\]\(\/shadcn\): .+\n- \[Button, shadcn look\]\(\/shadcn\/button\.md\): .+\n- \[Switch, shadcn look\]\(\/shadcn\/switch\.md\): A control that turns a setting on or off\.\n- \[Bootstrap look\]\(\/bootstrap\): .+\n- \[Button, Bootstrap look\]\(\/bootstrap\/button\.md\): .+\n- \[Switch, Bootstrap look\]\(\/bootstrap\/switch\.md\): A control that turns a setting on or off\.\n\n## Skills\n/,
     );
   });
 

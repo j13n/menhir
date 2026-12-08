@@ -93,6 +93,19 @@ Its parts, props and data attributes: [Switch](https://menhir-ui.com/docs/compon
     expect(markdown).toContain('from "@/components/ui/switch"');
   });
 
+  test("shows an example's import of a look component's CSS module as an app has it", () => {
+    const markdown = generate({
+      ...demo,
+      "looks/demo/components/button.tsx": "export function Button() {}\n",
+      "looks/demo/components/button.module.css": ".button {}\n",
+      "examples/dialog/demo/DialogExample.tsx":
+        'import button from "../../../looks/demo/components/button.module.css";\n',
+    }).get("demo/dialog.md")!;
+    expect(markdown).toContain(
+      'import button from "@/components/ui/button.module.css";',
+    );
+  });
+
   test("links no docs page for a look component Menhir has no component for", () => {
     const markdown = generate({
       ...demo,

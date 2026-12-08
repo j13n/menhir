@@ -1,6 +1,6 @@
 import { Menu } from "menhir/menu";
 
-import button from "../../../looks/bootstrap/button.module.css";
+import button from "../../../looks/bootstrap/components/button.module.css";
 import styles from "./menu.module.css";
 
 function CheckIcon() {

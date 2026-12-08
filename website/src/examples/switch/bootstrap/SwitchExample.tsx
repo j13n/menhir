@@ -1,12 +1,16 @@
-import { Switch } from "menhir/switch";
-
-import styles from "./switch.module.css";
+import { Switch } from "../../../looks/bootstrap/components/switch";
 
 export default function SwitchExample() {
   return (
-    <label class={styles.field}>
-      <Switch.Root name="wifi" defaultChecked class={styles.track}>
-        <Switch.Thumb class={styles.thumb} />
+    <label
+      style={{
+        display: "inline-flex",
+        "align-items": "center",
+        gap: "0.5em",
+      }}
+    >
+      <Switch.Root name="wifi" defaultChecked>
+        <Switch.Thumb />
       </Switch.Root>
       Wi-Fi
     </label>
