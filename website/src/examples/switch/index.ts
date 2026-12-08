@@ -9,6 +9,7 @@ import cssCode from "./css/switch.css?highlight";
 import inAFieldCode from "./in-a-field/SwitchInField.tsx?highlight";
 import ShadcnExample from "./shadcn/SwitchExample";
 import shadcnExampleCode from "./shadcn/SwitchExample.tsx?highlight";
+import shadcnSwitchCode from "../../looks/shadcn/components/switch.tsx?highlight";
 import TailwindExample from "./tailwind/SwitchExample";
 import tailwindExampleCode from "./tailwind/SwitchExample.tsx?highlight";
 
@@ -35,7 +36,11 @@ export const switchExample: ComponentExampleProps = {
     },
     shadcn: {
       render: ShadcnExample,
-      files: [{ name: "SwitchExample.tsx", code: shadcnExampleCode }],
+      files: [
+        { name: "SwitchExample.tsx", code: shadcnExampleCode },
+        { name: "switch.tsx", code: shadcnSwitchCode },
+      ],
+      page: "/shadcn/switch",
     },
   },
 };

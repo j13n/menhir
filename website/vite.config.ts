@@ -8,6 +8,7 @@ import solid from "@solidjs/vite-plugin";
 import componentList from "./vite-plugin-component-list.ts";
 import componentMarkdown from "./vite-plugin-component-markdown.ts";
 import highlight from "./vite-plugin-highlight.ts";
+import looks from "./vite-plugin-looks.ts";
 import menhirSizes from "./vite-plugin-sizes.ts";
 import { lastModified } from "./sitemap-lastmod.ts";
 import { siteUrl } from "./src/site.ts";
@@ -57,6 +58,8 @@ export default defineConfig({
     componentMarkdown(),
     // `virtual:component-list`, the components' slugs and names for the sidebar.
     componentList(),
+    // /<look>/<slug>.md and the registry, /r/…, from the look components.
+    looks(),
   ],
   server: {
     port: 3000,

@@ -2,12 +2,12 @@ import { createContext, createSignal, type ParentProps } from "solid-js";
 
 /** The package managers, in the order listed, and how each adds packages. */
 export const packageManagers = [
-  { name: "npm", add: "npm install", prefix: "" },
-  { name: "pnpm", add: "pnpm add", prefix: "" },
-  { name: "yarn", add: "yarn add", prefix: "" },
-  { name: "bun", add: "bun add", prefix: "" },
-  // Deno adds a package from npm with `npm:` before its name.
-  { name: "deno", add: "deno add", prefix: "npm:" },
+  { name: "npm", add: "npm install", prefix: "", run: "npx " },
+  { name: "pnpm", add: "pnpm add", prefix: "", run: "pnpm dlx " },
+  { name: "yarn", add: "yarn add", prefix: "", run: "yarn dlx " },
+  { name: "bun", add: "bun add", prefix: "", run: "bunx --bun " },
+  // Deno adds and runs a package from npm with `npm:` before its name.
+  { name: "deno", add: "deno add", prefix: "npm:", run: "deno run -A npm:" },
 ] as const;
 
 export type PackageManager = (typeof packageManagers)[number]["name"];
@@ -19,6 +19,15 @@ export function installCommand(
 ) {
   const pm = packageManagers.find((pm) => pm.name === manager)!;
   return [pm.add, ...packages.map((pkg) => pm.prefix + pkg)].join(" ");
+}
+
+/**
+ * The command with which a package manager runs a package without adding
+ * it: `run` is the package and its arguments, such as
+ * `shadcn@latest add <url>`.
+ */
+export function runCommand(manager: PackageManager, run: string) {
+  return packageManagers.find((pm) => pm.name === manager)!.run + run;
 }
 
 export const isPackageManager = (name: unknown): name is PackageManager =>

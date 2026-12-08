@@ -3,11 +3,14 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { looks } from "./src/looks/index.ts";
+
 const website = fileURLToPath(new URL(".", import.meta.url));
 
 /**
  * The files a page's content comes from, relative to website/: its route
- * file and, for a component or utility page, its ComponentDoc and examples.
+ * file and, for a component or utility page, its ComponentDoc and examples,
+ * and for a look component's page, its files and its example.
  * Shared files such as the nav bar are left out: a change there is not a
  * change to the page's content.
  */
@@ -20,6 +23,14 @@ export function pageSources(
   const slug = path.match(/^\/docs\/(?:components|utilities)\/([a-z-]+)$/)?.[1];
   if (slug) {
     sources.push(`src/componentDocs/${slug}.ts`, `src/examples/${slug}`);
+  }
+  const [, look, component] = path.match(/^\/([a-z-]+)\/([a-z-]+)$/) ?? [];
+  if (look && looks.some((known) => known.name === look)) {
+    sources.push(
+      `src/looks/${look}/components/${component}.tsx`,
+      `src/looks/${look}/components/${component}.module.css`,
+      `src/examples/${component}/${look}`,
+    );
   }
   return sources.filter(exists);
 }

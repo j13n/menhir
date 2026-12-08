@@ -1,0 +1,245 @@
+import { render, within } from "@solidjs/testing-library";
+import { captureArtifact, expectNoDiagnostics } from "@solidjs/diagnostics";
+import type { Component } from "solid-js";
+import { flush } from "solid-js";
+import { afterEach, describe, expect, test } from "vitest";
+import { cleanup } from "@solidjs/testing-library";
+
+import LookSidebar from "./components/LookSidebar";
+import { PackageManagerProvider } from "./components/PackageManager";
+import { looks } from "./looks";
+import { lookComponents, registryPath } from "./looks/components";
+import { siteUrl } from "./site";
+import { untimedAttribution } from "./untimedAttribution";
+
+// Each look's pages render the same examples, with the same ids.
+afterEach(cleanup);
+
+// The look components' files and the look pages' route files, from the
+// folders themselves, so that a component cannot be added without a page,
+// or a page without being listed.
+const componentFiles = Object.keys(
+  import.meta.glob("./looks/*/components/*.tsx"),
+).map((path) => {
+  const [, look, slug] = path.match(
+    /^\.\/looks\/([^/]+)\/components\/([^/]+)\.tsx$/,
+  )!;
+  return `${look}/${slug}`;
+});
+const routes = import.meta.glob<{ default: Component }>(
+  "./routes/{shadcn,bootstrap}/*.tsx",
+  { eager: true },
+);
+const pageOf = (look: string, slug: string) =>
+  routes[`./routes/${look}/${slug}.tsx`]?.default;
+
+const listed = looks.flatMap((look) =>
+  lookComponents[look.name].map((component) => ({ look, component })),
+);
+
+describe("the look components", () => {
+  test("are each a file of src/looks/<look>/components/, and every such file is listed", () => {
+    expect(listed).not.toEqual([]);
+    expect(
+      listed
+        .map(({ look, component }) => `${look.name}/${component.slug}`)
+        .sort(),
+    ).toEqual(componentFiles.sort());
+  });
+
+  test("are listed by name within each look", () => {
+    for (const look of looks) {
+      const names = lookComponents[look.name].map(
+        (component) => component.name,
+      );
+      expect(names).toEqual(names.toSorted());
+    }
+  });
+
+  test.each(listed)(
+    "$look.name's $component.name has a page, linked from the look's sidebar",
+    ({ look, component }) => {
+      expect(pageOf(look.name, component.slug)).toBeDefined();
+      const { getByRole } = render(() => <LookSidebar look={look.name} />);
+      const nav = within(
+        getByRole("navigation", { name: `${look.label} look` }),
+      );
+      expect(nav.getByRole("link", { name: component.name })).toHaveAttribute(
+        "href",
+        `/${look.name}/${component.slug}`,
+      );
+    },
+  );
+
+  test("each look with components has an index page, and the sidebar links it first", () => {
+    for (const look of looks.filter(
+      (look) => lookComponents[look.name].length > 0,
+    )) {
+      expect(pageOf(look.name, "index")).toBeDefined();
+      const { getByRole, unmount } = render(() => (
+        <LookSidebar look={look.name} />
+      ));
+      const nav = getByRole("navigation", { name: `${look.label} look` });
+      expect(within(nav).getAllByRole("link")[0]).toHaveAttribute(
+        "href",
+        `/${look.name}`,
+      );
+      unmount();
+    }
+  });
+
+  test("have no page without a listed component", () => {
+    const pages = Object.keys(routes)
+      .map((path) => path.match(/^\.\/routes\/([^/]+)\/([^/]+)\.tsx$/)!)
+      .filter(([, , slug]) => slug !== "index")
+      .map(([, look, slug]) => `${look}/${slug}`);
+    expect(pages.sort()).toEqual(
+      listed
+        .map(({ look, component }) => `${look.name}/${component.slug}`)
+        .sort(),
+    );
+  });
+});
+
+describe.each(listed)(
+  "the page of $look.name's $component.name",
+  ({ look, component }) => {
+    const Page = () => {
+      const Route = pageOf(look.name, component.slug)!;
+      return (
+        <PackageManagerProvider>
+          <Route />
+        </PackageManagerProvider>
+      );
+    };
+
+    test("names it, shows it live in the look, and links its Markdown", () => {
+      const { getByRole, container } = render(() => <Page />);
+      flush();
+      expect(getByRole("heading", { level: 1 })).toHaveTextContent(
+        component.name,
+      );
+      expect(
+        container.querySelector(`.live-example[data-look="${look.name}"]`),
+      ).not.toBeNull();
+      expect(getByRole("link", { name: "View as Markdown" })).toHaveAttribute(
+        "href",
+        `/${look.name}/${component.slug}.md`,
+      );
+    });
+
+    test("gives the command that installs it with the shadcn CLI from the registry", () => {
+      const { getByRole } = render(() => <Page />);
+      flush();
+      const install = within(getByRole("region", { name: "Install" }));
+      expect(install.getByText(/shadcn@latest add/)).toHaveTextContent(
+        `${siteUrl}${registryPath(look.name, component.slug)}`,
+      );
+      expect(
+        install.getByRole("link", { name: `${look.label} look's page` }),
+      ).toHaveAttribute("href", `/${look.name}`);
+    });
+
+    test("shows its source and its example's, imports as an app has them", () => {
+      const { getByRole } = render(() => <Page />);
+      flush();
+      const source = getByRole("region", { name: "Source" });
+      expect(
+        within(source).getByRole("group", { name: `${component.slug}.tsx` }),
+      ).toHaveTextContent("Menhir");
+      const usage = getByRole("region", { name: "Usage" });
+      expect(usage).toHaveTextContent(`@/components/ui/${component.slug}`);
+      expect(usage).not.toHaveTextContent("../looks/");
+    });
+
+    test("links the Menhir component it styles", () => {
+      const { queryByRole } = render(() => <Page />);
+      flush();
+      const link = queryByRole("link", { name: component.name });
+      if (component.styles) {
+        expect(link).toHaveAttribute(
+          "href",
+          `/docs/components/${component.slug}`,
+        );
+      } else {
+        expect(link).toBeNull();
+      }
+    });
+
+    test("reports no Solid diagnostics", async () => {
+      const { artifact } = await captureArtifact(
+        () => {
+          render(() => <Page />);
+          flush();
+        },
+        {
+          scenario: `${look.name}-${component.slug}-page`,
+          attribution: untimedAttribution,
+        },
+      );
+      expectNoDiagnostics(artifact);
+    });
+  },
+);
+
+describe("the shadcn look's page", () => {
+  const Page = () => {
+    const Route = pageOf("shadcn", "index")!;
+    return (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    );
+  };
+
+  test("opens with a demo built from the look's components", () => {
+    const { getByRole, getAllByRole } = render(() => <Page />);
+    flush();
+    expect(getByRole("heading", { level: 1 })).toHaveTextContent(
+      "The shadcn look",
+    );
+    expect(getAllByRole("switch").length).toBeGreaterThan(0);
+    expect(getAllByRole("button", { name: "Save" }).length).toBeGreaterThan(0);
+  });
+
+  test("links every component's page from its grid", () => {
+    const { getByRole } = render(() => <Page />);
+    flush();
+    const grid = within(getByRole("region", { name: "Components" }));
+    for (const component of lookComponents.shadcn) {
+      expect(grid.getByRole("link", { name: component.name })).toHaveAttribute(
+        "href",
+        `/shadcn/${component.slug}`,
+      );
+    }
+  });
+
+  test("gives the command that installs the look's tokens", () => {
+    const { getByRole } = render(() => <Page />);
+    flush();
+    const setup = within(getByRole("region", { name: "Setup" }));
+    expect(setup.getByText(/shadcn@latest add/)).toHaveTextContent(
+      `${siteUrl}/r/shadcn/tokens.json`,
+    );
+  });
+
+  test("declares the light color-scheme beside the dark one, which a build without light-dark() needs", () => {
+    const { getByRole } = render(() => <Page />);
+    flush();
+    const setup = getByRole("region", { name: "Setup" }).textContent;
+    expect(setup).toMatch(/:root \{\s*color-scheme: light;\s*\}/);
+    expect(setup).toMatch(
+      /:root\[data-color-scheme="dark"\] \{\s*color-scheme: dark;\s*\}/,
+    );
+  });
+
+  test("maps shadcn/ui's names to Menhir's pages", () => {
+    const { getByRole } = render(() => <Page />);
+    flush();
+    const names = within(getByRole("region", { name: "shadcn/ui's names" }));
+    expect(names.getByRole("link", { name: "menu" })).toHaveAttribute(
+      "href",
+      "/docs/components/menu",
+    );
+  });
+});

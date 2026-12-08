@@ -33,6 +33,26 @@ describe("<NavBar />", () => {
     ).toHaveAttribute("href", "/docs/components");
   });
 
+  test("opens the looks from a Looks button in the site navigation", async () => {
+    const { getByRole } = render(() => <NavBar />);
+    const nav = within(getByRole("navigation", { name: "Site" }));
+    const button = nav.getByRole("button", { name: "Looks" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    const panel = document.getElementById(
+      button.getAttribute("aria-controls")!,
+    )!;
+    expect(panel).toHaveAttribute("hidden");
+
+    fireEvent.click(button);
+    await Promise.resolve();
+    flush();
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(panel).not.toHaveAttribute("hidden");
+    expect(
+      within(panel).getByRole("link", { name: /^shadcn/ }),
+    ).toHaveAttribute("href", "/shadcn");
+  });
+
   test("links to the GitHub repository in a new tab", () => {
     const { getByRole } = render(() => <NavBar />);
     const github = within(getByRole("banner")).getByRole("link", {

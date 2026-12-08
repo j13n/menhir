@@ -74,6 +74,34 @@ Its parts, props and data attributes: [Switch](https://menhir-ui.com/docs/compon
     );
   });
 
+  test("puts a look component's files first, with the command that installs it, and the example's imports as an app has them", () => {
+    const markdown = generate({
+      ...demo,
+      "looks/demo/components/switch.tsx": "export const Switch = {};\n",
+      "examples/switch/demo/SwitchExample.tsx":
+        'import { Switch } from "../../../looks/demo/components/switch";\n',
+    }).get("demo/switch.md")!;
+    expect(markdown).toContain(
+      "from looks/demo/components/switch.* and examples/switch/demo/.",
+    );
+    expect(markdown).toContain(
+      "install it with `npx shadcn@latest add https://menhir-ui.com/r/demo/switch.json`",
+    );
+    expect(markdown.indexOf("## switch.tsx")).toBeLessThan(
+      markdown.indexOf("## SwitchExample.tsx"),
+    );
+    expect(markdown).toContain('from "@/components/ui/switch"');
+  });
+
+  test("links no docs page for a look component Menhir has no component for", () => {
+    const markdown = generate({
+      ...demo,
+      "looks/demo/components/button.tsx": "export function Button() {}\n",
+      "examples/button/demo/ButtonExample.tsx": "<Button />\n",
+    }).get("demo/button.md")!;
+    expect(markdown).not.toContain("/docs/components/");
+  });
+
   test("copies the look's guide, stylesheets and licence, and makes nothing for a component without an example in it", () => {
     const files = generate(demo);
     expect([...files.keys()].sort()).toEqual([
@@ -209,7 +237,7 @@ const literalColour =
 
 /** The colours each look's LOOK.md names as not being tokens, by look. */
 const allowedLiteralColours: Record<string, string[]> = {
-  shadcn: ["bg-black/50"],
+  shadcn: ["bg-black/50", "text-white"],
 };
 
 describe("worked examples", () => {

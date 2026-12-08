@@ -9,6 +9,8 @@ import InstallCommand from "../components/InstallCommand";
 import MenhirScene from "../components/MenhirScene";
 import PageHead from "../components/PageHead";
 import bootstrapBadge from "../looks/bootstrap/badge.module.css";
+import { Button } from "../looks/shadcn/components/button";
+import { Switch } from "../looks/shadcn/components/switch";
 import { homeStructuredData } from "../pageHead";
 import { siteDescription, tagline } from "../site";
 
@@ -109,6 +111,42 @@ export default function Home() {
             </p>
           </li>
         </ol>
+
+        <section
+          aria-labelledby="styled"
+          class="mt-24 grid items-center gap-8 md:grid-cols-2"
+        >
+          <div>
+            <h2 id="styled" class="m-0 text-2xl font-semibold">
+              Styled and ready to copy
+            </h2>
+            <p class="mt-3 mb-0 text-stone-600 dark:text-stone-400">
+              Want a look now? The components come styled in the shadcn look,
+              built on Menhir's parts: copy one into your app, or install it
+              with the shadcn CLI. It is then your code to change.
+            </p>
+            <p class="mt-3 mb-0">
+              <a href="/shadcn" class="font-medium">
+                See the shadcn look →
+              </a>
+            </p>
+          </div>
+          <div
+            class="live-example flex flex-col gap-4 rounded-xl border border-stone-200 p-6 dark:border-stone-800"
+            data-look="shadcn"
+          >
+            <label class="flex items-center justify-between gap-6 text-sm font-medium">
+              Comments on your posts
+              <Switch.Root name="home-comments" defaultChecked>
+                <Switch.Thumb />
+              </Switch.Root>
+            </label>
+            <div class="flex justify-end gap-2">
+              <Button variant="outline">Undo</Button>
+              <Button>Save settings</Button>
+            </div>
+          </div>
+        </section>
 
         <section aria-label="Examples" class="mt-24">
           <InputExamples />

@@ -34,21 +34,52 @@ export function componentDescription(
   return fits;
 }
 
-/** The structured data for a component page's place in the site. */
-export function componentBreadcrumbs(name: string, slug: string) {
+/** The structured data for a page's place in the site: Menhir, then each crumb, by its path. */
+export function breadcrumbs(crumbs: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { name: "Menhir", item: `${siteUrl}/` },
-      { name: "Components", item: `${siteUrl}/docs/components` },
-      { name, item: `${siteUrl}/docs/components/${slug}` },
+      ...crumbs.map((crumb) => ({
+        name: crumb.name,
+        item: `${siteUrl}${crumb.path}`,
+      })),
     ].map((crumb, index) => ({
       "@type": "ListItem",
       position: index + 1,
       ...crumb,
     })),
   };
+}
+
+/** The structured data for a component page's place in the site. */
+export function componentBreadcrumbs(name: string, slug: string) {
+  return breadcrumbs([
+    { name: "Components", path: "/docs/components" },
+    { name, path: `/docs/components/${slug}` },
+  ]);
+}
+
+/** A look's page title: what people search for, then the site. */
+export function lookTitle(lookLabel: string) {
+  return `${lookLabel} look: styled components for SolidJS · Menhir`;
+}
+
+/** A look component's page title. */
+export function lookComponentTitle(lookLabel: string, name: string) {
+  return `${name} in the ${lookLabel} look for SolidJS · Menhir`;
+}
+
+/** A look component's description for search results and link previews. */
+export function lookComponentDescription(lookLabel: string, name: string) {
+  const description = `A ${name} for SolidJS in the ${lookLabel} look, built on Menhir: copy its source, or install it with the shadcn CLI.`;
+  if (description.length > DESCRIPTION_LIMIT) {
+    throw new Error(
+      `The ${lookLabel} look's ${name} has a description too long for search results.`,
+    );
+  }
+  return description;
 }
 
 /**

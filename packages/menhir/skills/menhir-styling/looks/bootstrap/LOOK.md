@@ -18,12 +18,16 @@ Once per app. Check before adding: the app may already have it.
 3. Light and dark follow the CSS `color-scheme`: the tokens use `light-dark()`. With Menhir's color-scheme utility, which sets `data-color-scheme` on `<html>`:
 
    ```css
+   :root {
+     color-scheme: light;
+   }
+
    :root[data-color-scheme="dark"] {
      color-scheme: dark;
    }
    ```
 
-   Without the utility, `:root { color-scheme: light dark; }` follows the system. Use the first when the app already has the utility, and the second otherwise.
+   Without the utility, `:root { color-scheme: light dark; }` follows the system. Use the first when the app already has the utility, and the second otherwise. Keep the light declaration: a production build for browsers without `light-dark()`, Vite's default, rewrites it into variables that only a `color-scheme` declaration sets, so without one the light colours are lost, though the dev server shows them.
 
 4. Each component's styles are a CSS module beside it, `<component>.module.css`, which the component imports: `import styles from "./switch.module.css"`. Class names in a module are one word or camelCase (`thumb`, `cornerClose`), so that `styles.thumb` works; a dashed name would need `styles["corner-close"]`. Two modules can each have a `.thumb`.
 5. Copy `button.module.css` and `badge.module.css`, beside this file, to where the app keeps what its components share, the first time a component needs one. A component imports it beside its own module: `import button from "../button.module.css"`. A component's rule that overrides one of these modules, such as a button's radii in an input group, is scoped under one of the component's own classes, `.group > .clear`, so that it wins whatever order the bundle puts the two files in.

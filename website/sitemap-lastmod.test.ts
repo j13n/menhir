@@ -9,6 +9,35 @@ function only(...files: string[]) {
 }
 
 describe("pageSources", () => {
+  test("a look component's page adds its files and its example", () => {
+    expect(
+      pageSources(
+        "/shadcn/switch",
+        only(
+          "src/routes/shadcn/switch.tsx",
+          "src/looks/shadcn/components/switch.tsx",
+          "src/examples/switch/shadcn",
+        ),
+      ),
+    ).toEqual([
+      "src/routes/shadcn/switch.tsx",
+      "src/looks/shadcn/components/switch.tsx",
+      "src/examples/switch/shadcn",
+    ]);
+  });
+
+  test("a page in a folder that is not a look adds nothing of a look's", () => {
+    expect(
+      pageSources(
+        "/docs/forms",
+        only(
+          "src/routes/docs/forms.tsx",
+          "src/looks/docs/components/forms.tsx",
+        ),
+      ),
+    ).toEqual(["src/routes/docs/forms.tsx"]);
+  });
+
   test("the home page is the index route", () => {
     expect(pageSources("/", only("src/routes/index.tsx"))).toEqual([
       "src/routes/index.tsx",

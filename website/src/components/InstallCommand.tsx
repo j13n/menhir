@@ -14,18 +14,22 @@ import {
   isPackageManager,
   PackageManagerContext,
   packageManagers,
+  runCommand,
 } from "./PackageManager";
 
 const item =
   "flex cursor-default items-center justify-between gap-4 rounded px-2 py-1.5 select-none data-active:bg-stone-200/70 dark:data-active:bg-stone-800";
 
 /**
- * The command that installs packages, with a Select for the package
- * manager and a button that copies the command. Every picker inside one
- * PackageManagerProvider shows the same package manager.
+ * The command that installs packages, or runs one, with a Select for the
+ * package manager and a button that copies the command. Every picker inside
+ * one PackageManagerProvider shows the same package manager.
  */
 export default function InstallCommand(props: {
-  packages: readonly string[];
+  /** The packages to add. */
+  packages?: readonly string[];
+  /** In place of packages, a package to run and its arguments, such as `shadcn@latest add <url>`. */
+  run?: string;
   /** Fills the width, as a code block does, instead of fitting its command. */
   fullWidth?: boolean;
 }) {
@@ -38,7 +42,9 @@ export default function InstallCommand(props: {
     if (isPackageManager(name)) choice.choose(name);
   };
   const command = createMemo(() =>
-    installCommand(choice.manager(), props.packages),
+    props.run === undefined
+      ? installCommand(choice.manager(), props.packages ?? [])
+      : runCommand(choice.manager(), props.run),
   );
   // Tells apart the pickers and buttons of several commands on one page.
   const commandId = createUniqueId();

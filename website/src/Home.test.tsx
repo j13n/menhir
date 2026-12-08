@@ -221,6 +221,31 @@ describe("home page", () => {
     ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
+  test("shows the shadcn look's components, working, and links to the look", async () => {
+    const { getByRole } = setup();
+    const section = within(
+      getByRole("region", { name: "Styled and ready to copy" }),
+    );
+    expect(
+      section.getByRole("link", { name: "See the shadcn look →" }),
+    ).toHaveAttribute("href", "/shadcn");
+    const control = section.getByRole("switch", {
+      name: "Comments on your posts",
+    });
+    expect(control.closest("[data-look]")).toHaveAttribute(
+      "data-look",
+      "shadcn",
+    );
+    expect(control).toHaveAttribute("data-checked");
+    fireEvent.click(control);
+    await Promise.resolve();
+    flush();
+    expect(control).toHaveAttribute("data-unchecked");
+    expect(
+      section.getByRole("button", { name: "Save settings" }),
+    ).toBeInTheDocument();
+  });
+
   test("links to getting started from under the tagline, before the install command", () => {
     const { getByRole, getByText } = setup();
     const link = getByRole("link", { name: /Get started/ });

@@ -1,6 +1,10 @@
+import { NavigationMenu } from "menhir/navigation-menu";
 import { Tooltip } from "menhir/tooltip";
+import { For } from "solid-js";
 
 import ColorSchemeToggle from "../examples/color-scheme/tailwind/ColorSchemeToggle";
+import { type LookName, looks } from "../looks";
+import { lookComponents, lookPath } from "../looks/components";
 import { repositoryUrl } from "../site";
 import SiteTooltip from "./SiteTooltip";
 
@@ -9,10 +13,43 @@ const link =
 const iconButton =
   "inline-flex size-9 items-center justify-center rounded-md text-stone-700 hover:bg-stone-200/60 hover:text-stone-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:text-stone-300 dark:hover:bg-stone-900 dark:hover:text-white";
 
+/** The looks that have components, and so a section of the site. */
+const shownLooks = looks.filter((look) => lookComponents[look.name].length > 0);
+
+/** What each look is, in the Looks menu. */
+const lookBlurbs: Record<LookName, string> = {
+  shadcn: "shadcn/ui's default theme, in Tailwind CSS v4.",
+  bootstrap: "Bootstrap 5.3's default theme, in CSS modules.",
+};
+
 /**
- * The site header: the name, home, the two sections of the site, a link to
- * the GitHub repository, and the color scheme toggle, which is the Color
- * Scheme page's example.
+ * A look's switch, drawn in its tokens: a picture, since a link holds
+ * nothing interactive.
+ */
+function LookSwatch(props: { look: LookName }) {
+  return (
+    <span
+      data-look={props.look}
+      aria-hidden="true"
+      class="mt-0.5 flex shrink-0 rounded-md bg-transparent! p-0"
+    >
+      {props.look === "shadcn" ? (
+        <span class="inline-flex h-[1.15rem] w-8 items-center rounded-full bg-primary">
+          <span class="block size-4 translate-x-[calc(100%-2px)] rounded-full bg-background dark:bg-primary-foreground" />
+        </span>
+      ) : (
+        <span class="inline-flex h-4 w-8 items-center justify-end rounded-full bg-(--bs-primary) px-0.5">
+          <span class="block size-3 rounded-full bg-(--bs-white)" />
+        </span>
+      )}
+    </span>
+  );
+}
+
+/**
+ * The site header: the name, home, the sections of the site, with the looks
+ * in a Navigation Menu, a link to the GitHub repository, and the color
+ * scheme toggle, which is the Color Scheme page's example.
  */
 export default function NavBar() {
   return (
@@ -37,20 +74,62 @@ export default function NavBar() {
           Menhir
         </a>
         <div class="flex items-center gap-4">
-          <nav aria-label="Site">
-            <ul class="m-0 flex list-none gap-6 p-0">
+          <NavigationMenu.Root aria-label="Site">
+            <ul class="m-0 flex list-none items-center gap-6 p-0">
               <li>
-                <a class={link} href="/docs/getting-started">
+                <NavigationMenu.Link class={link} href="/docs/getting-started">
                   Docs
-                </a>
+                </NavigationMenu.Link>
               </li>
               <li>
-                <a class={link} href="/docs/components">
+                <NavigationMenu.Link class={link} href="/docs/components">
                   Components
-                </a>
+                </NavigationMenu.Link>
               </li>
+              <NavigationMenu.Item class="relative">
+                <NavigationMenu.Trigger
+                  class={`${link} group flex cursor-pointer items-center gap-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 data-open:text-stone-950 dark:data-open:text-white`}
+                >
+                  Looks
+                  <svg
+                    class="size-3 transition-transform group-data-open:rotate-180 motion-reduce:transition-none"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </NavigationMenu.Trigger>
+                {/* In the page's flow, under its Item, fading in with
+                    @starting-style. Tailwind's preflight hides [hidden]
+                    with !important, so it closes at once. */}
+                <NavigationMenu.Panel class="absolute top-[calc(100%+0.75rem)] right-0 z-20 w-72 rounded-lg border border-stone-200 bg-white p-2 shadow-lg transition-[opacity,translate] duration-150 motion-reduce:transition-none dark:border-stone-800 dark:bg-stone-900 starting:-translate-y-1 starting:opacity-0">
+                  <ul class="m-0 grid list-none gap-0.5 p-0">
+                    <For each={shownLooks}>
+                      {(look) => (
+                        <li>
+                          <NavigationMenu.Link
+                            href={lookPath(look.name)}
+                            class="flex items-start gap-3 rounded-md p-2 text-sm text-stone-600 no-underline hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-stone-500 aria-[current=page]:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800 dark:aria-[current=page]:bg-stone-800"
+                          >
+                            <LookSwatch look={look.name} />
+                            <span>
+                              <span class="block font-medium text-stone-950 dark:text-white">
+                                {look.label}
+                              </span>
+                              {lookBlurbs[look.name]}
+                            </span>
+                          </NavigationMenu.Link>
+                        </li>
+                      )}
+                    </For>
+                  </ul>
+                </NavigationMenu.Panel>
+              </NavigationMenu.Item>
             </ul>
-          </nav>
+          </NavigationMenu.Root>
           <div class="flex items-center gap-1">
             <Tooltip.Root>
               {/* The tooltip repeats the link's name for sighted users, so
