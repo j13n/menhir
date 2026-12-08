@@ -319,7 +319,7 @@ _Avoid_: Cell, date button
 ### Styling
 
 **Look**:
-A complete visual style for Menhir's components, such as the shadcn look: tokens, recipes and a worked example per component, shipped in the styling skill. An app has one look; a look can have several themes.
+A complete visual style for Menhir's components, such as the shadcn look: tokens, recipes and its look components, shipped in the styling skill and on the website. An app has one look; a look can have several themes.
 _Avoid_: Theme, style, skin, preset
 
 **Token**:
@@ -330,10 +330,18 @@ _Avoid_: Variable (for the named value), design token (in full)
 A look's rule for one kind of part, such as its buttons, focus ring or popup surface, written as the classes that make it.
 _Avoid_: Variant, pattern
 
+**Look component**:
+A component's parts styled in a look, or an element every look needs such as a button, in a file of the website (`website/src/looks/<look>/components/`) that an app copies or installs from the registry and then owns, such as the shadcn look's Switch. It is not an entry point of the package.
+_Avoid_: Styled component, wrapper, recipe (recipes are the look's rules)
+
+**Registry item**:
+A look component, or a look's tokens, as the JSON the shadcn CLI installs from the website's registry (`/r/<look>/<x>.json`).
+_Avoid_: Package, block
+
 **Worked example**:
-A component styled in a look, generated into the styling skill from the website's example, for an agent to start from.
+A look component with an example of its use, generated into the styling skill, for an agent to start from.
 _Avoid_: Template, snippet, recipe (recipes are the look's rules)
 
 **Badge**:
-A small label on or beside something else, such as a status or a count: a styled `<span>` from a look's recipes, not a component.
+A small label on or beside something else, such as a status or a count: a styled `<span>`, a look component in each look, not an entry point of the package.
 _Avoid_: Chip (a multi combobox's part), tag, pill

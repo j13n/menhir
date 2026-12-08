@@ -1,5 +1,7 @@
 # Styling ships as a skill for coding agents, generated from the website's looks
 
+_Amended by `docs/adr/0009-looks-on-the-website.md`: each look also ships as look components on the website, with a registry for the shadcn CLI, and a look's worked examples are its look components. The package stays unstyled._
+
 Menhir stays unstyled, but a developer should be able to give its components a consistent look without writing it from nothing (#124). The package ships a skill for coding agents, `skills/menhir-styling`, rather than styled components or a component registry. A **look** is a complete visual style: a `tokens.css`, a `LOOK.md` with its setup, tokens and recipes, its `LICENSE`, and a worked example per component that uses only those tokens. The agent writes or reuses the look's tokens before any component, styles each component from its worked example or, without one, from the recipes and the nearest example, and checks the result in the browser. The first look is the shadcn look, in Tailwind CSS, for Switch, Dialog, Tabs and Popover.
 
 A look's sources live on the website: `website/src/looks/<look>/` and `website/src/examples/<component>/<look>/`, where the component pages render them beside the Tailwind CSS and CSS examples. `website/styling-skill.ts` copies them into the skill's `looks/` folder, and a test fails while the committed copies differ, so the examples an agent reads are the ones the site renders.
