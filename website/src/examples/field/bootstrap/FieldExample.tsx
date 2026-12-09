@@ -1,32 +1,31 @@
-import { Field } from "menhir/field";
-
-import button from "../../../looks/bootstrap/components/button.module.css";
-import styles from "./field.module.css";
+import { Button } from "../../../looks/bootstrap/components/button";
+import { Field } from "../../../looks/bootstrap/components/field";
 
 export default function FieldExample() {
   return (
-    <form class={styles.form} onSubmit={(event) => event.preventDefault()}>
-      <Field.Root name="email" class={styles.field}>
-        <Field.Label class={styles.label}>Email</Field.Label>
-        <Field.Control
-          type="email"
-          required
-          placeholder="ada@example.com"
-          class={styles.control}
-        />
-        <Field.Description class={styles.description}>
-          We send the receipt here.
-        </Field.Description>
-        <Field.Error match="valueMissing" class={styles.error}>
+    <form
+      style={{
+        display: "flex",
+        "flex-direction": "column",
+        "align-items": "flex-start",
+        gap: "var(--spacer-3)",
+        width: "20rem",
+        "max-width": "100%",
+      }}
+      onSubmit={(event) => event.preventDefault()}
+    >
+      <Field.Root name="email">
+        <Field.Label>Email</Field.Label>
+        <Field.Control type="email" required placeholder="ada@example.com" />
+        <Field.Description>We send the receipt here.</Field.Description>
+        <Field.Error match="valueMissing">
           Enter your email address.
         </Field.Error>
-        <Field.Error match="typeMismatch" class={styles.error}>
+        <Field.Error match="typeMismatch">
           Enter an email address, such as ada@example.com.
         </Field.Error>
       </Field.Root>
-      <button type="submit" class={[button.button, button.primary]}>
-        Pay
-      </button>
+      <Button type="submit">Pay</Button>
     </form>
   );
 }

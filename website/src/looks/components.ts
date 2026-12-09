@@ -35,6 +35,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       styles: true,
     },
     {
+      slug: "field",
+      name: "Field",
+      summary:
+        "A form control with its label, description and error message. Its Control is Menhir's Input, styled as the look's text field; a render replaces it.",
+      styles: true,
+    },
+    {
       slug: "switch",
       name: "Switch",
       summary: "A control that turns a setting on or off.",
@@ -54,6 +61,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       name: "Dialog",
       summary:
         'A window over the page that holds the reader until it is closed. Its Popup adds a close button in its corner, named "Close".',
+      styles: true,
+    },
+    {
+      slug: "field",
+      name: "Field",
+      summary:
+        "A form control with its label, description and error message. Its Control is Menhir's Input, styled as the look's text field; a render replaces it.",
       styles: true,
     },
     {

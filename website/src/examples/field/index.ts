@@ -1,8 +1,10 @@
 import type { ComponentExampleProps } from "../../components/ComponentExample";
+import bootstrapFieldCssCode from "../../looks/bootstrap/components/field.module.css?highlight";
+import bootstrapFieldCode from "../../looks/bootstrap/components/field.tsx?highlight";
+import shadcnFieldCode from "../../looks/shadcn/components/field.tsx?highlight";
 
 import BootstrapExample from "./bootstrap/FieldExample";
 import bootstrapExampleCode from "./bootstrap/FieldExample.tsx?highlight";
-import bootstrapCssCode from "./bootstrap/field.module.css?highlight";
 import CssExample from "./css/FieldExample";
 import cssExampleCode from "./css/FieldExample.tsx?highlight";
 import cssCode from "./css/field.css?highlight";
@@ -30,12 +32,18 @@ export const fieldExample: ComponentExampleProps = {
       render: BootstrapExample,
       files: [
         { name: "FieldExample.tsx", code: bootstrapExampleCode },
-        { name: "field.module.css", code: bootstrapCssCode },
+        { name: "field.tsx", code: bootstrapFieldCode },
+        { name: "field.module.css", code: bootstrapFieldCssCode },
       ],
+      page: "/bootstrap/field",
     },
     shadcn: {
       render: ShadcnExample,
-      files: [{ name: "FieldExample.tsx", code: shadcnExampleCode }],
+      files: [
+        { name: "FieldExample.tsx", code: shadcnExampleCode },
+        { name: "field.tsx", code: shadcnFieldCode },
+      ],
+      page: "/shadcn/field",
     },
   },
 };

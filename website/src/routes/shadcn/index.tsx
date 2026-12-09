@@ -8,10 +8,12 @@ import PageHead from "../../components/PageHead";
 import Section from "../../components/Section";
 import ButtonExample from "../../examples/button/shadcn/ButtonExample";
 import DialogExample from "../../examples/dialog/shadcn/DialogExample";
+import FieldExample from "../../examples/field/shadcn/FieldExample";
 import SwitchExample from "../../examples/switch/shadcn/SwitchExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/shadcn/components/button";
 import { Dialog } from "../../looks/shadcn/components/dialog";
+import { Field } from "../../looks/shadcn/components/field";
 import { Switch } from "../../looks/shadcn/components/switch";
 import { lookComponents, lookPath, registryPath } from "../../looks/components";
 import { breadcrumbs, lookTitle } from "../../pageHead";
@@ -31,6 +33,7 @@ const darkVariant = css`@custom-variant dark (&:where([data-color-scheme="dark"]
 const examples: Record<string, () => JSX.Element> = {
   button: ButtonExample,
   dialog: DialogExample,
+  field: FieldExample,
   switch: SwitchExample,
 };
 
@@ -63,15 +66,20 @@ function EmailRow() {
               Where your notifications are sent.
             </Dialog.Description>
           </Dialog.Header>
-          <label class="grid gap-3 text-sm leading-none font-medium">
-            Email
-            <input
+          <Field.Root name="email">
+            <Field.Label>Email</Field.Label>
+            <Field.Control
               type="email"
-              name="email"
-              value="ada@example.com"
-              class="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base font-normal shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm dark:bg-input/30 motion-reduce:transition-none"
+              required
+              defaultValue="ada@example.com"
             />
-          </label>
+            <Field.Error match="valueMissing">
+              Enter your email address.
+            </Field.Error>
+            <Field.Error match="typeMismatch">
+              Enter an email address, such as ada@example.com.
+            </Field.Error>
+          </Field.Root>
           <Dialog.Footer>
             <Dialog.Close>Cancel</Dialog.Close>
             <Dialog.Close variant="primary">Update</Dialog.Close>
