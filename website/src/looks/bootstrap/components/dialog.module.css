@@ -1,13 +1,24 @@
-/* Bootstrap's modal: a header, a body and a footer, separated by borders,
-   that slides down from above the page as it fades in. The <dialog> is in
-   the top layer and ::backdrop covers the page, so there is no
-   .modal-backdrop element and no z-index. The Popup is hidden while closed,
-   so it takes no display of its own: its three parts are blocks. */
-.popup {
-  box-sizing: border-box;
+:where(.popup) {
   width: calc(100% - 2 * var(--spacer-2));
   max-width: 500px;
   margin: 1.75rem auto auto;
+}
+
+/* Menhir · Bootstrap look · MIT. Styled after Bootstrap (MIT, © The
+   Bootstrap Authors). https://menhir-ui.com/bootstrap/dialog
+
+   Bootstrap's modal: a header, a body and a footer, separated by borders,
+   that slides down from above the page as it fades in. The <dialog> is in
+   the top layer and ::backdrop covers the page, so there is no
+   .modal-backdrop element and no z-index. The Popup is hidden while closed,
+   so it takes no display of its own: its three parts are blocks. Its width
+   and margin are set in :where(), above, which a class passed to it
+   overrides.
+
+   This notice follows the first rule, since the shadcn CLI drops comments
+   above it. */
+.popup {
+  box-sizing: border-box;
   padding: 0;
   border: var(--bs-border-width) solid var(--bs-border-color-translucent);
   border-radius: var(--bs-border-radius-lg);
@@ -54,11 +65,16 @@
 
 .header {
   display: flex;
-  align-items: center;
-  /* Room for the corner close. */
-  padding: var(--spacer-3) calc(2 * var(--spacer-3) + 1.5em) var(--spacer-3)
-    var(--spacer-3);
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacer-2);
+  padding: var(--spacer-3);
   border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+/* Room for the corner close the Popup adds after its children. */
+.header:has(~ .cornerClose) {
+  padding-inline-end: calc(2 * var(--spacer-3) + 1.5em);
 }
 
 .title {
@@ -82,38 +98,8 @@
   margin: 0 0 var(--spacer-3);
 }
 
-.label {
-  display: block;
-}
-
-/* Bootstrap's .form-control, below its label. */
-.control {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  margin-top: var(--spacer-2);
-  padding: 0.375rem 0.75rem;
-  border: var(--bs-border-width) solid var(--bs-border-color);
-  border-radius: var(--bs-border-radius);
-  background-color: var(--bs-body-bg);
-  background-clip: padding-box;
-  color: var(--bs-body-color);
-  font: inherit;
-  appearance: none;
-  transition:
-    border-color 0.15s ease-in-out,
-    box-shadow 0.15s ease-in-out;
-}
-
-.control:focus-visible {
-  border-color: color-mix(in srgb, var(--bs-white) 50%, var(--bs-primary));
-  outline: 0;
-  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
-}
-
-.control::placeholder {
-  color: var(--bs-secondary-color);
-  opacity: 1;
+.description:last-child {
+  margin-bottom: 0;
 }
 
 .footer {
@@ -128,8 +114,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .popup,
-  .popup::backdrop,
-  .control {
+  .popup::backdrop {
     transition: none;
   }
 }

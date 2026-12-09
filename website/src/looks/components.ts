@@ -28,6 +28,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       styles: false,
     },
     {
+      slug: "dialog",
+      name: "Dialog",
+      summary:
+        'A window over the page that holds the reader until it is closed. Its Popup adds a close button in its corner, named "Close".',
+      styles: true,
+    },
+    {
       slug: "switch",
       name: "Switch",
       summary: "A control that turns a setting on or off.",
@@ -41,6 +48,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       summary:
         "A button in four variants and three sizes, which a Menhir part that opens something, such as a Dialog's Trigger, renders through.",
       styles: false,
+    },
+    {
+      slug: "dialog",
+      name: "Dialog",
+      summary:
+        'A window over the page that holds the reader until it is closed. Its Popup adds a close button in its corner, named "Close".',
+      styles: true,
     },
     {
       slug: "switch",

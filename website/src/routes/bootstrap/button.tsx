@@ -10,7 +10,7 @@ export default function BootstrapButtonPage() {
       look="bootstrap"
       slug="button"
       example={ButtonExample}
-      usage={{ name: "ButtonExample.tsx", code: usage }}
+      usage={[{ name: "ButtonExample.tsx", code: usage }]}
       files={[
         { name: "button.tsx", code: source },
         { name: "button.module.css", code: css },

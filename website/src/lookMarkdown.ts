@@ -5,16 +5,23 @@
 
 import type { CodeFile } from "./componentDocs/types";
 import type { Look } from "./looks";
-import { appImports } from "./looks/appImports";
-import { type LookComponent, lookPath, registryPath } from "./looks/components";
+import { appImports, lookComponentImports } from "./looks/appImports";
+import {
+  type LookComponent,
+  lookMarkdownPath,
+  lookPath,
+  registryPath,
+} from "./looks/components";
 import { siteUrl } from "./site";
 
 /** What a look component is made of, read from its files. */
 export type LookComponentFiles = {
   /** Its TSX, and its CSS module if it has one. */
   files: CodeFile[];
-  /** Its example. */
-  usage: CodeFile;
+  /** Its example's files: its TSX, then any stylesheet it has of its own. */
+  usage: CodeFile[];
+  /** The look's components its files import, such as the Button a Trigger renders through. */
+  imports: LookComponent[];
 };
 
 /** The command that installs a registry item. */
@@ -25,13 +32,6 @@ const setup: Record<string, string> = {
   shadcn: `The components use the token names of shadcn/ui's theme (\`bg-primary\`, \`ring-ring/50\`), so an app that has that theme needs nothing more. Without one, install the look's tokens with \`${shadcnAdd(`${siteUrl}${registryPath("shadcn", "tokens")}`)}\`, import \`tokens.css\` after Tailwind, put \`data-look="shadcn"\` on \`<html>\` and \`class="bg-background text-foreground"\` on \`<body>\`. The tokens follow the CSS \`color-scheme\`, and its \`dark:\` classes need Tailwind's \`dark\` variant on the same condition: with Menhir's color-scheme utility, \`@custom-variant dark (&:where([data-color-scheme="dark"], [data-color-scheme="dark"] *)); :root { color-scheme: light; } :root[data-color-scheme="dark"] { color-scheme: dark; }\`, light included, which a build for browsers without \`light-dark()\` needs.`,
   bootstrap: `The components read Bootstrap's variables (\`--bs-primary\`, \`--bs-border-radius\`) from the look's tokens, which installing a component brings as \`tokens.css\`; to install them alone, \`${shadcnAdd(`${siteUrl}${registryPath("bootstrap", "tokens")}`)}\`. Import \`tokens.css\` from the app's main stylesheet and put \`data-look="bootstrap"\` on \`<html>\`. Each component imports its CSS module, which Vite supports with no setup. The tokens follow the CSS \`color-scheme\`: with Menhir's color-scheme utility, \`:root { color-scheme: light; } :root[data-color-scheme="dark"] { color-scheme: dark; }\`, light included, which a build for browsers without \`light-dark()\` needs; without the utility, \`:root { color-scheme: light dark; }\`.`,
 };
-
-/** The look components a component's source imports, such as `./button`. */
-export function lookComponentImports(source: string): string[] {
-  return [...source.matchAll(/from "\.\/([a-z0-9-]+)"/g)].map(
-    (match) => match[1]!,
-  );
-}
 
 /** A look component's page as Markdown, for agents. */
 export function lookComponentMarkdown(
@@ -46,6 +46,11 @@ export function lookComponentMarkdown(
       ? `${component.summary} It is Menhir's ${component.name}, styled: its parts, props and keyboard behaviour are in [${component.name}](${siteUrl}/docs/components/${component.slug}.md).`
       : component.summary,
     `> To add it to a project, run the command below in it, or write its files into the project's components folder (\`@/components/ui/\` in a shadcn/ui project) and add \`menhir\`. It is then the project's own code: adapt it there.`,
+    ...(sources.imports.length > 0
+      ? [
+          `> It imports the look's ${sources.imports.map((imported) => `[${imported.name}](${siteUrl}${lookMarkdownPath(look.name, imported.slug)})`).join(" and ")}, which the command installs with it: copied by hand, it needs ${sources.imports.length > 1 ? "their" : "its"} files beside its own.`,
+        ]
+      : []),
     "## Install",
     fence("sh", shadcnAdd(item)),
     "## Setup",
@@ -53,7 +58,9 @@ export function lookComponentMarkdown(
     "## Source",
     ...sources.files.flatMap(codeFile),
     "## Usage",
-    ...codeFile({ ...sources.usage, code: appImports(sources.usage.code) }),
+    ...sources.usage.flatMap((file) =>
+      codeFile({ ...file, code: appImports(file.code) }),
+    ),
   ];
   return `${blocks.join("\n\n")}\n`;
 }

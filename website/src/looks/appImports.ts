@@ -18,3 +18,10 @@ const lookComponentImport =
 export function appImports(source: string) {
   return source.replace(lookComponentImport, "$1@/components/ui/$2$1");
 }
+
+/** The look components a component's source imports, such as `./button`. */
+export function lookComponentImports(source: string): string[] {
+  return [...source.matchAll(/from "\.\/([a-z0-9-]+)"/g)].map(
+    (match) => match[1]!,
+  );
+}

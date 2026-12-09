@@ -11,6 +11,7 @@ import {
   registryIndexJson,
   tokensItem,
 } from "./src/lookMarkdown.ts";
+import { lookComponentImports } from "./src/looks/appImports.ts";
 import { type Look, looks } from "./src/looks/index.ts";
 import {
   type LookComponent,
@@ -49,7 +50,7 @@ export const defaultLookSources = (): LookSources => ({
  * registry item, `/r/<look>/<slug>.json`; each look's tokens as an item,
  * `/r/<look>/tokens.json`; and the registry's index, `/r/registry.json`.
  * Made from the components' files in `src/looks/<look>/components/` and
- * their examples in `src/examples/<slug>/<look>/`.
+ * their examples' files in `src/examples/<slug>/<look>/`.
  */
 export function lookFiles(sources: LookSources): Map<string, string> {
   const files = new Map<string, string>();
@@ -77,21 +78,25 @@ export function lookFiles(sources: LookSources): Map<string, string> {
         );
       }
       const exampleDir = join(sources.examples, component.slug, look.name);
-      const exampleName = readdirSync(exampleDir).find((name) =>
-        name.endsWith("Example.tsx"),
-      );
-      if (!exampleName) {
+      const exampleNames = readdirSync(exampleDir).toSorted(byTsxFirst);
+      if (!exampleNames.some((name) => name.endsWith("Example.tsx"))) {
         throw new Error(`No *Example.tsx in ${exampleDir}.`);
       }
-      const usage = {
-        name: exampleName,
-        code: readFileSync(join(exampleDir, exampleName), "utf8"),
-      };
+      const usage = exampleNames.map((name) => ({
+        name,
+        code: readFileSync(join(exampleDir, name), "utf8"),
+      }));
+      const imports = [
+        ...new Set(
+          componentFiles.flatMap((file) => lookComponentImports(file.code)),
+        ),
+      ].flatMap((slug) => components.filter((other) => other.slug === slug));
       files.set(
         lookMarkdownPath(look.name, component.slug).slice(1),
         lookComponentMarkdown(look, component, {
           files: componentFiles,
           usage,
+          imports,
         }),
       );
       add(
@@ -114,6 +119,12 @@ export function lookFiles(sources: LookSources): Map<string, string> {
   }
   files.set(registryIndexPath.slice(1), registryIndexJson(items));
   return files;
+}
+
+/** Sorts TSX files first, then the rest by name. */
+function byTsxFirst(a: string, b: string) {
+  const isTsx = (file: string) => file.endsWith(".tsx");
+  return Number(isTsx(b)) - Number(isTsx(a)) || a.localeCompare(b);
 }
 
 /**

@@ -13,7 +13,7 @@ import {
 import { dirname, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { appImports } from "./src/looks/appImports.ts";
+import { appImports, lookComponentImports } from "./src/looks/appImports.ts";
 
 /** Where a look's sources and the examples live, and the root that paths in the headers are relative to. */
 export type StylingSkillSources = {
@@ -134,13 +134,32 @@ function exampleMarkdown(
       : []),
     ...(componentFiles.length > 0
       ? [
-          `The look has it as a component: install it with \`npx shadcn@latest add https://menhir-ui.com/r/${look}/${slug}.json\`, or copy ${componentFiles.map((file) => `\`${file}\``).join(" and ")} below into the app's components folder. Then use it as the example below does, and change only the content.`,
+          `The look has it as a component: install it with \`npx shadcn@latest add https://menhir-ui.com/r/${look}/${slug}.json\`, or copy ${componentFiles.map((file) => `\`${file}\``).join(" and ")} below into the app's components folder${importedNote(componentDir, componentFiles)}. Then use it as the example below does, and change only the content.`,
         ]
       : []),
     ...fileBlocks(componentDir, componentFiles),
     ...fileBlocks(dir, readdirSync(dir).toSorted(byTsxFirst)),
   ];
   return `${blocks.join("\n\n")}\n`;
+}
+
+/**
+ * ", with the files of Button (button.md), which it imports": the look
+ * components a component's files import, which a copy by hand needs too.
+ */
+function importedNote(componentDir: string, componentFiles: string[]) {
+  const slugs = [
+    ...new Set(
+      componentFiles.flatMap((file) =>
+        lookComponentImports(readFileSync(join(componentDir, file), "utf8")),
+      ),
+    ),
+  ];
+  if (slugs.length === 0) return "";
+  const links = slugs
+    .map((slug) => `${componentName(slug)} ([${slug}.md](${slug}.md))`)
+    .join(" and ");
+  return `, with the files of ${links}, which it imports`;
 }
 
 /** Sorts TSX files first, then the rest by name. */

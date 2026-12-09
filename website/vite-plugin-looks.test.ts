@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-import { lookComponentImports } from "./src/lookMarkdown.ts";
+import { lookComponentImports } from "./src/looks/appImports.ts";
 import { looks } from "./src/looks/index.ts";
 import { lookComponents } from "./src/looks/components.ts";
 import { defaultLookSources, lookFiles } from "./vite-plugin-looks.ts";
@@ -133,6 +133,13 @@ describe("lookFiles", () => {
     );
     expect(demo().get("demo/button.md")).not.toContain("/docs/components/");
   });
+
+  test("names, in the Markdown, the look components it imports, whose files a copy by hand needs too", () => {
+    expect(demo().get("demo/dialog.md")).toContain(
+      "It imports the look's [Button](https://menhir-ui.com/demo/button.md)",
+    );
+    expect(demo().get("demo/button.md")).not.toContain("It imports");
+  });
 });
 
 /** A look in CSS modules whose components need its tokens, as Bootstrap's do. */
@@ -151,6 +158,7 @@ function modulesDemo() {
       'import button from "../../../looks/plain/components/button.module.css";\n',
     "examples/switch/plain/SwitchExample.tsx":
       'import { Switch } from "../../../looks/plain/components/switch";\n',
+    "examples/switch/plain/wifi-row.module.css": ".row {}\n",
   });
   return lookFiles({
     looks: join(root, "looks"),
@@ -197,6 +205,16 @@ describe("lookFiles, for a look whose components need its tokens", () => {
     const markdown = modulesDemo().get("plain/switch.md")!;
     expect(markdown).toContain(
       "`switch.module.css`:\n\n```css\n.track {}\n```",
+    );
+  });
+
+  test("gives the Markdown's usage every file of the example, its TSX first", () => {
+    const markdown = modulesDemo().get("plain/switch.md")!;
+    const usage = markdown.slice(markdown.indexOf("## Usage"));
+    expect(usage).toContain('import { Switch } from "@/components/ui/switch";');
+    expect(usage).toContain("`wifi-row.module.css`:\n\n```css\n.row {}\n```");
+    expect(usage.indexOf("`SwitchExample.tsx`")).toBeLessThan(
+      usage.indexOf("`wifi-row.module.css`"),
     );
   });
 });

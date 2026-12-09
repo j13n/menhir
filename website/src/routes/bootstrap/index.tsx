@@ -8,9 +8,11 @@ import InstallCommand from "../../components/InstallCommand";
 import PageHead from "../../components/PageHead";
 import Section from "../../components/Section";
 import ButtonExample from "../../examples/button/bootstrap/ButtonExample";
+import DialogExample from "../../examples/dialog/bootstrap/DialogExample";
 import SwitchExample from "../../examples/switch/bootstrap/SwitchExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/bootstrap/components/button";
+import { Dialog } from "../../looks/bootstrap/components/dialog";
 import { Switch } from "../../looks/bootstrap/components/switch";
 import { lookComponents, lookPath, registryPath } from "../../looks/components";
 import { breadcrumbs, lookTitle } from "../../pageHead";
@@ -27,6 +29,7 @@ const colorScheme = css`:root {
 /** Each look component's live example, for the grid. */
 const examples: Record<string, () => JSX.Element> = {
   button: ButtonExample,
+  dialog: DialogExample,
   switch: SwitchExample,
 };
 
@@ -39,6 +42,44 @@ const names = [
   ["Offcanvas", "drawer"],
   ["Range", "slider"],
 ];
+
+/** Where notifications go, and the dialog that changes it. */
+function EmailRow() {
+  return (
+    <div class={card.row}>
+      <div>
+        Email
+        <div class={card.muted}>ada@example.com</div>
+      </div>
+      <Dialog.Root>
+        <Dialog.Trigger size="sm">Change</Dialog.Trigger>
+        <Dialog.Popup>
+          <Dialog.Header>
+            <Dialog.Title>Change email</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Body>
+            <Dialog.Description>
+              Where your notifications are sent.
+            </Dialog.Description>
+            <label class={card.label}>
+              Email
+              <input
+                type="email"
+                name="email"
+                value="ada@example.com"
+                class={card.control}
+              />
+            </label>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.Close>Cancel</Dialog.Close>
+            <Dialog.Close variant="primary">Update</Dialog.Close>
+          </Dialog.Footer>
+        </Dialog.Popup>
+      </Dialog.Root>
+    </div>
+  );
+}
 
 /** The demo at the top: a card of settings, built only from the look's components. */
 function SettingsCard() {
@@ -72,6 +113,9 @@ function SettingsCard() {
               <Switch.Thumb />
             </Switch.Root>
           </label>
+        </li>
+        <li>
+          <EmailRow />
         </li>
       </ul>
       <div class={card.footer}>

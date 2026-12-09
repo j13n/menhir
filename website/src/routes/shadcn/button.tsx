@@ -9,7 +9,7 @@ export default function ShadcnButtonPage() {
       look="shadcn"
       slug="button"
       example={ButtonExample}
-      usage={{ name: "ButtonExample.tsx", code: usage }}
+      usage={[{ name: "ButtonExample.tsx", code: usage }]}
       files={[{ name: "button.tsx", code: source }]}
     />
   );

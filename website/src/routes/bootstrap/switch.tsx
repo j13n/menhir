@@ -10,7 +10,7 @@ export default function BootstrapSwitchPage() {
       look="bootstrap"
       slug="switch"
       example={SwitchExample}
-      usage={{ name: "SwitchExample.tsx", code: usage }}
+      usage={[{ name: "SwitchExample.tsx", code: usage }]}
       files={[
         { name: "switch.tsx", code: source },
         { name: "switch.module.css", code: css },

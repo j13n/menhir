@@ -182,6 +182,21 @@ describe.each(listed)(
   },
 );
 
+describe.each(looks)("the $label look's Dialog page", (look) => {
+  test("names the close button the Popup adds", () => {
+    const Route = pageOf(look.name, "dialog")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    expect(getByRole("main")).toHaveTextContent(
+      'Its Popup adds a close button in its corner, named "Close".',
+    );
+  });
+});
+
 describe("the shadcn look's page", () => {
   const Page = () => {
     const Route = pageOf("shadcn", "index")!;
@@ -200,6 +215,10 @@ describe("the shadcn look's page", () => {
     );
     expect(getAllByRole("switch").length).toBeGreaterThan(0);
     expect(getAllByRole("button", { name: "Save" }).length).toBeGreaterThan(0);
+    expect(getByRole("button", { name: "Change" })).toHaveAttribute(
+      "aria-haspopup",
+      "dialog",
+    );
   });
 
   test("links every component's page from its grid", () => {
@@ -266,6 +285,10 @@ describe("the Bootstrap look's page", () => {
       "bootstrap",
     );
     expect(getAllByRole("button", { name: "Save" }).length).toBeGreaterThan(0);
+    expect(getByRole("button", { name: "Change" })).toHaveAttribute(
+      "aria-haspopup",
+      "dialog",
+    );
   });
 
   test("links every component's page from its grid", () => {

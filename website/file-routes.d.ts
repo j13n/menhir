@@ -53,6 +53,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/bootstrap/dialog";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/dialog"), Extract<"default", keyof typeof import("./src/routes/bootstrap/dialog")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/bootstrap/";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/index"), Extract<"default", keyof typeof import("./src/routes/bootstrap/index")>>>;
@@ -380,6 +386,12 @@ declare module "virtual:file-routes" {
       path: "/shadcn/button";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/button"), Extract<"default", keyof typeof import("./src/routes/shadcn/button")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/shadcn/dialog";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/dialog"), Extract<"default", keyof typeof import("./src/routes/shadcn/dialog")>>>;
       $$route?: undefined;
     },
     {
@@ -840,6 +852,14 @@ declare module "virtual:file-routes" {
           children?: undefined;
         },
         {
+          path: "/dialog";
+          id: "/dialog";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/dialog"), Extract<"default", keyof typeof import("./src/routes/shadcn/dialog")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
           path: "/switch";
           id: "/switch";
           page: true;
@@ -869,6 +889,14 @@ declare module "virtual:file-routes" {
           id: "/button";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/button"), Extract<"default", keyof typeof import("./src/routes/bootstrap/button")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/dialog";
+          id: "/dialog";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/dialog"), Extract<"default", keyof typeof import("./src/routes/bootstrap/dialog")>>>;
           $$route?: undefined;
           children?: undefined;
         },
