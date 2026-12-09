@@ -1,4 +1,4 @@
-import { render, within } from "@solidjs/testing-library";
+import { fireEvent, render, within } from "@solidjs/testing-library";
 import { captureArtifact, expectNoDiagnostics } from "@solidjs/diagnostics";
 import type { Component } from "solid-js";
 import { flush } from "solid-js";
@@ -193,6 +193,48 @@ describe.each(looks)("the $label look's Dialog page", (look) => {
     flush();
     expect(getByRole("main")).toHaveTextContent(
       'Its Popup adds a close button in its corner, named "Close".',
+    );
+  });
+});
+
+describe.each(looks)("the $label look's Field page", (look) => {
+  test("says its Control is Menhir's Input, styled by the Field", () => {
+    const Route = pageOf(look.name, "field")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    expect(getByRole("main")).toHaveTextContent(
+      "Its Control is Menhir's Input, styled as the look's text field",
+    );
+  });
+});
+
+describe.each(looks)("the $label look's page's demo", (look) => {
+  test("changes the email in a Field, which shows its error once touched", async () => {
+    const Route = pageOf(look.name, "index")!;
+    const { getAllByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    // In the closed dialog, out of the accessibility tree; the grid's Field
+    // example has an Email field too.
+    const control = getAllByRole("textbox", { name: "Email", hidden: true })
+      .filter((textbox) => textbox.closest("dialog"))
+      .at(0)!;
+    expect(control).toBeRequired();
+    expect(control).not.toHaveAttribute("data-invalid");
+    fireEvent.input(control, { target: { value: "ada" } });
+    fireEvent.focusOut(control);
+    await Promise.resolve();
+    flush();
+    expect(control).toHaveAttribute("data-invalid");
+    expect(control).toHaveAccessibleDescription(
+      "Enter an email address, such as ada@example.com.",
     );
   });
 });

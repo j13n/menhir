@@ -9,10 +9,12 @@ import PageHead from "../../components/PageHead";
 import Section from "../../components/Section";
 import ButtonExample from "../../examples/button/bootstrap/ButtonExample";
 import DialogExample from "../../examples/dialog/bootstrap/DialogExample";
+import FieldExample from "../../examples/field/bootstrap/FieldExample";
 import SwitchExample from "../../examples/switch/bootstrap/SwitchExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/bootstrap/components/button";
 import { Dialog } from "../../looks/bootstrap/components/dialog";
+import { Field } from "../../looks/bootstrap/components/field";
 import { Switch } from "../../looks/bootstrap/components/switch";
 import { lookComponents, lookPath, registryPath } from "../../looks/components";
 import { breadcrumbs, lookTitle } from "../../pageHead";
@@ -30,6 +32,7 @@ const colorScheme = css`:root {
 const examples: Record<string, () => JSX.Element> = {
   button: ButtonExample,
   dialog: DialogExample,
+  field: FieldExample,
   switch: SwitchExample,
 };
 
@@ -61,15 +64,20 @@ function EmailRow() {
             <Dialog.Description>
               Where your notifications are sent.
             </Dialog.Description>
-            <label class={card.label}>
-              Email
-              <input
+            <Field.Root name="email" class={card.field}>
+              <Field.Label>Email</Field.Label>
+              <Field.Control
                 type="email"
-                name="email"
-                value="ada@example.com"
-                class={card.control}
+                required
+                defaultValue="ada@example.com"
               />
-            </label>
+              <Field.Error match="valueMissing">
+                Enter your email address.
+              </Field.Error>
+              <Field.Error match="typeMismatch">
+                Enter an email address, such as ada@example.com.
+              </Field.Error>
+            </Field.Root>
           </Dialog.Body>
           <Dialog.Footer>
             <Dialog.Close>Cancel</Dialog.Close>
