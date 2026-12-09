@@ -1,9 +1,11 @@
 import type { ComponentExampleProps } from "../../components/ComponentExample";
-import bootstrapButtonCode from "../../looks/bootstrap/components/button.module.css?highlight";
+import bootstrapDialogCssCode from "../../looks/bootstrap/components/dialog.module.css?highlight";
+import bootstrapDialogCode from "../../looks/bootstrap/components/dialog.tsx?highlight";
+import shadcnDialogCode from "../../looks/shadcn/components/dialog.tsx?highlight";
 
 import BootstrapExample from "./bootstrap/DialogExample";
 import bootstrapExampleCode from "./bootstrap/DialogExample.tsx?highlight";
-import bootstrapCssCode from "./bootstrap/dialog.module.css?highlight";
+import bootstrapNameFieldCode from "./bootstrap/name-field.module.css?highlight";
 import sidePanelCssCode from "./at-an-edge/side-panel.css?highlight";
 import sidePanelCode from "./at-an-edge/SidePanel.tsx?highlight";
 import CssExample from "./css/DialogExample";
@@ -32,13 +34,19 @@ export const dialogExample: ComponentExampleProps = {
       render: BootstrapExample,
       files: [
         { name: "DialogExample.tsx", code: bootstrapExampleCode },
-        { name: "dialog.module.css", code: bootstrapCssCode },
-        { name: "button.module.css", code: bootstrapButtonCode },
+        { name: "name-field.module.css", code: bootstrapNameFieldCode },
+        { name: "dialog.tsx", code: bootstrapDialogCode },
+        { name: "dialog.module.css", code: bootstrapDialogCssCode },
       ],
+      page: "/bootstrap/dialog",
     },
     shadcn: {
       render: ShadcnExample,
-      files: [{ name: "DialogExample.tsx", code: shadcnExampleCode }],
+      files: [
+        { name: "DialogExample.tsx", code: shadcnExampleCode },
+        { name: "dialog.tsx", code: shadcnDialogCode },
+      ],
+      page: "/shadcn/dialog",
     },
   },
 };

@@ -1,6 +1,7 @@
 /* A card of settings in the Bootstrap look, for the site's demos of the
    look's components: Bootstrap's .card, .card-body, .card-title and a
-   flush .list-group, in the look's tokens. The site's own; not a look
+   flush .list-group, in the look's tokens, and the .form-control of the
+   dialog the card opens. The site's own; not a look
    component. */
 .card {
   box-sizing: border-box;
@@ -43,6 +44,11 @@
   border-top: var(--bs-border-width) solid var(--bs-border-color);
 }
 
+.muted {
+  color: var(--bs-secondary-color);
+  font-size: 0.875em;
+}
+
 .card > .row:first-child {
   border-top: 0;
 }
@@ -53,4 +59,39 @@
   gap: var(--spacer-2);
   padding: var(--spacer-3);
   border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+/* Bootstrap's .form-control, below its label. */
+.label {
+  display: block;
+}
+
+.control {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: var(--spacer-2);
+  padding: 0.375rem 0.75rem;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-body-bg);
+  background-clip: padding-box;
+  color: var(--bs-body-color);
+  font: inherit;
+  appearance: none;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+}
+
+.control:focus-visible {
+  border-color: color-mix(in srgb, var(--bs-white) 50%, var(--bs-primary));
+  outline: 0;
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
 }

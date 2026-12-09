@@ -44,8 +44,8 @@ export default function LookComponentPage(props: {
   slug: string;
   /** The live example, built on the component. */
   example: () => JSX.Element;
-  /** The example's file, imported with `?highlight`. */
-  usage: ExampleFile;
+  /** The example's files, imported with `?highlight`: its TSX, then any stylesheet of its own. */
+  usage: ExampleFile[];
   /** The component's files, imported with `?highlight`: its TSX, and a CSS module if it has one. */
   files: ExampleFile[];
 }) {
@@ -110,7 +110,7 @@ export default function LookComponentPage(props: {
         <For each={props.files}>{(file) => <FileBlock file={file} />}</For>
       </Section>
       <Section id="usage" title="Usage">
-        <FileBlock file={props.usage} />
+        <For each={props.usage}>{(file) => <FileBlock file={file} />}</For>
       </Section>
     </main>
   );

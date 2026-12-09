@@ -9,7 +9,7 @@ export default function ShadcnSwitchPage() {
       look="shadcn"
       slug="switch"
       example={SwitchExample}
-      usage={{ name: "SwitchExample.tsx", code: usage }}
+      usage={[{ name: "SwitchExample.tsx", code: usage }]}
       files={[{ name: "switch.tsx", code: source }]}
     />
   );

@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { flush } from "solid-js";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, onTestFinished, test } from "vitest";
 
 import type { ComponentExampleProps } from "../components/ComponentExample";
 import { looks } from "../looks";
@@ -22,12 +22,46 @@ const examples = Object.entries(
   example: Object.values(module)[0]!,
 }));
 
+/** jsdom has no showModal(), close() or getAnimations(): these stand in until the test ends. */
+function stubModalDialogs() {
+  const dialog = HTMLDialogElement.prototype as Partial<HTMLDialogElement>;
+  dialog.showModal = function (this: HTMLDialogElement) {
+    this.setAttribute("open", "");
+  };
+  dialog.close = function (this: HTMLDialogElement) {
+    this.removeAttribute("open");
+    setTimeout(() => this.dispatchEvent(new Event("close")));
+  };
+  (Element.prototype as Partial<Element>).getAnimations = () => [];
+  onTestFinished(() => {
+    delete dialog.showModal;
+    delete dialog.close;
+    delete (Element.prototype as Partial<Element>).getAnimations;
+  });
+}
+
 /** What each component's worked example has to render, in any look. */
 const renders: Record<string, (rendered: Rendered) => void | Promise<void>> = {
-  dialog: ({ getByRole, container }) => {
-    expect(getByRole("button", { name: "Edit profile" })).toBeInTheDocument();
+  dialog: async ({ getByRole, container }) => {
     // Closed, so it is out of the accessibility tree.
-    expect(container.querySelector("dialog")).toHaveAttribute("data-closed");
+    const dialog = container.querySelector("dialog")!;
+    expect(dialog).toHaveAttribute("data-closed");
+    stubModalDialogs();
+    fireEvent.click(getByRole("button", { name: "Edit profile" }));
+    await Promise.resolve();
+    flush();
+    expect(dialog).toHaveAttribute("data-open");
+    expect(
+      getByRole("dialog", { name: "Edit profile" }),
+    ).toHaveAccessibleDescription("Your name is shown on your posts.");
+    // The close button the Popup adds in its corner, after the content.
+    const buttons = [...dialog.querySelectorAll("button")];
+    expect(buttons.at(-1)).toHaveAccessibleName("Close");
+    // The footer's action closes it.
+    fireEvent.click(getByRole("button", { name: "Done" }));
+    await Promise.resolve();
+    flush();
+    expect(dialog).toHaveAttribute("data-closed");
   },
   field: async ({ getByRole, getByText }) => {
     const control = getByRole("textbox", { name: "Email" });
