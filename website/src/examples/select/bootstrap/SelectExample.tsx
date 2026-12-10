@@ -1,76 +1,28 @@
-import { Select } from "menhir/select";
-
-import styles from "./select.module.css";
-
-function Indicator() {
-  return (
-    <Select.ItemIndicator class={styles.indicator}>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M3 8.5 6.5 12 13 4.5" />
-      </svg>
-    </Select.ItemIndicator>
-  );
-}
+import { Field } from "../../../looks/bootstrap/components/field";
+import { Select } from "../../../looks/bootstrap/components/select";
 
 export default function SelectExample() {
   return (
-    <div class={styles.field}>
-      <label for="select-fruit-bootstrap">Fruit</label>
+    <Field.Root style={{ width: "15rem", "max-width": "100%" }}>
+      <Field.Label>Fruit</Field.Label>
       <Select.Root name="fruit" defaultValue="apple">
-        <Select.Trigger id="select-fruit-bootstrap" class={styles.trigger}>
-          <Select.Value class={styles.value} placeholder="Pick a fruit" />
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class={styles.chevron}
-          >
-            <path d="m3 6 5 5 5-5" />
-          </svg>
-        </Select.Trigger>
-        <Select.Popup sideOffset={2} class={styles.popup}>
-          <Select.Item class={styles.item} value="apple">
-            Apple
-            <Indicator />
-          </Select.Item>
-          <Select.Item class={styles.item} value="banana">
-            Banana
-            <Indicator />
-          </Select.Item>
-          <Select.Item class={styles.item} value="cherry" disabled>
+        <Field.Control render={Select.Trigger}>
+          <Select.Value placeholder="Pick a fruit" />
+        </Field.Control>
+        <Select.Popup>
+          <Select.Item value="apple">Apple</Select.Item>
+          <Select.Item value="banana">Banana</Select.Item>
+          <Select.Item value="cherry" disabled>
             Cherry
-            <Indicator />
           </Select.Item>
-          {/* A listbox holds only options and groups, so the separator is
-              hidden from assistive technology. */}
-          <div aria-hidden="true" class={styles.separator} />
+          <Select.Separator />
           <Select.Group>
-            <Select.GroupLabel class={styles.groupLabel}>
-              Citrus
-            </Select.GroupLabel>
-            <Select.Item class={styles.item} value="lemon">
-              Lemon
-              <Indicator />
-            </Select.Item>
-            <Select.Item class={styles.item} value="orange">
-              Orange
-              <Indicator />
-            </Select.Item>
+            <Select.GroupLabel>Citrus</Select.GroupLabel>
+            <Select.Item value="lemon">Lemon</Select.Item>
+            <Select.Item value="orange">Orange</Select.Item>
           </Select.Group>
         </Select.Popup>
       </Select.Root>
-    </div>
+    </Field.Root>
   );
 }

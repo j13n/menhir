@@ -285,6 +285,34 @@ describe.each(looks)("the $label look's Popover page", (look) => {
   });
 });
 
+describe.each(looks)("the $label look's Select page", (look) => {
+  test("says what its parts add, and renders the chevron and the selected item's indicator", () => {
+    const Route = pageOf(look.name, "select")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    expect(getByRole("main")).toHaveTextContent(
+      "Its Trigger adds the chevron; its items add the indicator of the selected one.",
+    );
+    const example = within(getByRole("main"));
+    const trigger = example.getByRole("combobox", { name: "Fruit" });
+    expect(trigger).toHaveTextContent("Apple");
+    expect(
+      trigger.querySelector('[data-slot="select-chevron"]'),
+    ).toHaveAttribute("aria-hidden", "true");
+    // Closed, so the options are out of the accessibility tree.
+    const indicatorOf = (name: string) =>
+      example
+        .getByRole("option", { name, hidden: true })
+        .querySelector('[data-slot="select-item-indicator"]');
+    expect(indicatorOf("Apple")).toHaveAttribute("data-selected");
+    expect(indicatorOf("Banana")).toHaveAttribute("data-unselected");
+  });
+});
+
 describe("the Bootstrap look's Popover page", () => {
   test("renders the arrow the Popup adds, before its header", () => {
     const Route = pageOf("bootstrap", "popover")!;
@@ -352,6 +380,24 @@ describe.each(looks)("the $label look's page's demo", (look) => {
       }),
     ).toBeDefined();
     expect(popup).toHaveTextContent("Your organization turned it off.");
+  });
+
+  test("picks the notification sound from a Select", () => {
+    const Route = pageOf(look.name, "index")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    const trigger = getByRole("combobox", { name: "Sound" });
+    expect(trigger).toHaveTextContent("Chime");
+    // Closed, so the list and its options are out of the accessibility tree.
+    expect(
+      within(popupOf(trigger))
+        .getAllByRole("option", { hidden: true })
+        .map((option) => option.textContent),
+    ).toEqual(["Chime", "Ping", "None"]);
   });
 
   test("mutes the notifications from a Menu in the card's header", () => {

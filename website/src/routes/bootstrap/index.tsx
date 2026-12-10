@@ -12,6 +12,7 @@ import DialogExample from "../../examples/dialog/bootstrap/DialogExample";
 import FieldExample from "../../examples/field/bootstrap/FieldExample";
 import MenuExample from "../../examples/menu/bootstrap/MenuExample";
 import PopoverExample from "../../examples/popover/bootstrap/PopoverExample";
+import SelectExample from "../../examples/select/bootstrap/SelectExample";
 import SwitchExample from "../../examples/switch/bootstrap/SwitchExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/bootstrap/components/button";
@@ -19,6 +20,7 @@ import { Dialog } from "../../looks/bootstrap/components/dialog";
 import { Field } from "../../looks/bootstrap/components/field";
 import { Menu } from "../../looks/bootstrap/components/menu";
 import { Popover } from "../../looks/bootstrap/components/popover";
+import { Select } from "../../looks/bootstrap/components/select";
 import { Switch } from "../../looks/bootstrap/components/switch";
 import {
   lookComponents,
@@ -44,6 +46,7 @@ const examples: Record<string, () => JSX.Element> = {
   field: FieldExample,
   menu: MenuExample,
   popover: PopoverExample,
+  select: SelectExample,
   switch: SwitchExample,
 };
 
@@ -138,6 +141,25 @@ function ProductNewsPopover() {
   );
 }
 
+/** The sound a notification makes. */
+function SoundRow() {
+  return (
+    <div class={card.row}>
+      <span id="sound">Sound</span>
+      <Select.Root name="sound" defaultValue="chime">
+        <Select.Trigger aria-labelledby="sound" class={card.select}>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Popup align="end">
+          <Select.Item value="chime">Chime</Select.Item>
+          <Select.Item value="ping">Ping</Select.Item>
+          <Select.Item value="none">None</Select.Item>
+        </Select.Popup>
+      </Select.Root>
+    </div>
+  );
+}
+
 /** The demo at the top: a card of settings, built only from the look's components. */
 function SettingsCard() {
   return (
@@ -177,6 +199,9 @@ function SettingsCard() {
               <Switch.Thumb />
             </Switch.Root>
           </div>
+        </li>
+        <li>
+          <SoundRow />
         </li>
         <li>
           <EmailRow />

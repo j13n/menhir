@@ -11,6 +11,7 @@ import DialogExample from "../../examples/dialog/shadcn/DialogExample";
 import FieldExample from "../../examples/field/shadcn/FieldExample";
 import MenuExample from "../../examples/menu/shadcn/MenuExample";
 import PopoverExample from "../../examples/popover/shadcn/PopoverExample";
+import SelectExample from "../../examples/select/shadcn/SelectExample";
 import SwitchExample from "../../examples/switch/shadcn/SwitchExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/shadcn/components/button";
@@ -18,6 +19,7 @@ import { Dialog } from "../../looks/shadcn/components/dialog";
 import { Field } from "../../looks/shadcn/components/field";
 import { Menu } from "../../looks/shadcn/components/menu";
 import { Popover } from "../../looks/shadcn/components/popover";
+import { Select } from "../../looks/shadcn/components/select";
 import { Switch } from "../../looks/shadcn/components/switch";
 import {
   lookComponents,
@@ -45,6 +47,7 @@ const examples: Record<string, () => JSX.Element> = {
   field: FieldExample,
   menu: MenuExample,
   popover: PopoverExample,
+  select: SelectExample,
   switch: SwitchExample,
 };
 
@@ -139,6 +142,27 @@ function ProductNewsPopover() {
   );
 }
 
+/** The sound a notification makes. */
+function SoundRow() {
+  return (
+    <div class={settingRow}>
+      <span id="sound" class="text-sm font-medium">
+        Sound
+      </span>
+      <Select.Root name="sound" defaultValue="chime">
+        <Select.Trigger aria-labelledby="sound" class="w-32">
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Popup align="end">
+          <Select.Item value="chime">Chime</Select.Item>
+          <Select.Item value="ping">Ping</Select.Item>
+          <Select.Item value="none">None</Select.Item>
+        </Select.Popup>
+      </Select.Root>
+    </div>
+  );
+}
+
 /** The demo at the top: a card of settings, built only from the look's components. */
 function SettingsCard() {
   return (
@@ -177,6 +201,7 @@ function SettingsCard() {
             <Switch.Thumb />
           </Switch.Root>
         </div>
+        <SoundRow />
         <EmailRow />
       </div>
       <div class="mt-4 flex justify-end gap-2">
