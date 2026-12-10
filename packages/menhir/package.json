@@ -1,6 +1,6 @@
 {
   "name": "menhir",
-  "version": "0.1.39",
+  "version": "0.1.40",
   "description": "Unstyled and styled UI components for SolidJS 2.0: accessible, with small and measurable bundles",
   "keywords": [
     "solid",
