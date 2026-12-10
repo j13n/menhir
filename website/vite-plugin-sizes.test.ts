@@ -98,6 +98,22 @@ describe("virtual:menhir-sizes", () => {
     expect(module.sizes).toEqual([{ entryPoint: "menhir/switch", size: 1914 }]);
   });
 
+  test("leaves out the checks of an entry point's optional parts, which are budgets, not entry points", async () => {
+    const { module } = await loadSizes(
+      writeReport([
+        ...switchReport,
+        {
+          name: "menhir/prompt-input attachments",
+          passed: true,
+          size: 3846,
+          sizeLimit: 4600,
+        },
+      ]),
+      "build",
+    );
+    expect(module.sizes).toEqual([{ entryPoint: "menhir/switch", size: 1914 }]);
+  });
+
   test("gives a component page its entry point's measured size", async () => {
     const { module } = await loadSwitchSize(writeReport(switchReport), "build");
     expect(module.default).toBe(1914);

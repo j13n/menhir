@@ -255,7 +255,7 @@ A multi-line field where a person writes a message to an assistant and sends it,
 _Avoid_: Chat input, composer, message box (for the component)
 
 **Prompt**:
-The text a person sends to an assistant through a Prompt Input, the `text` of the message `onSubmit` receives, which #351 adds files to. Earlier prompts, newest last, are its `history`.
+The text a person sends to an assistant through a Prompt Input, the `text` of the message `onSubmit` receives, beside its `files`, the attachments. Earlier prompts, newest last, are its `history`.
 _Avoid_: Message (for the text alone: a message is what is sent, text and files), query
 
 **Status** (of a reply):
@@ -265,6 +265,10 @@ _Avoid_: Loading, busy, pending (for the state)
 **Recall** (a prompt):
 Bringing an earlier prompt of the history back into a Prompt Input's field with Up, or a later one with Down; past the newest, the empty draft comes back. Editing a recalled prompt makes it the draft.
 _Avoid_: Undo, history navigation (for the action)
+
+**Attachment**:
+A file a person adds to a prompt, from Attach's file picker, by pasting or by dropping it on the Root, and sends with its text: one `File` of a Prompt Input's `files`, which is its own id, shown as an Attachment in the Attachments list (#351). A file the Root's `accept`, `maxSize` or `maxFiles` leaves out is turned down (`onFileReject`), not attached.
+_Avoid_: Upload (the app uploads; an attachment is not uploaded yet), file chip
 
 **Touched**:
 A Field the user has been through: focus has left it, its control has changed, or a submission of its form was attempted. A form reset clears it. Its error shows only once it is touched.

@@ -10,14 +10,18 @@ import {
   statusProps,
 } from "./PromptInputRootContext.ts";
 import type {
+  PromptInputFileRejectDetails,
+  PromptInputFilesChangeDetails,
   PromptInputRootContextValue,
   PromptInputStatus,
   PromptInputValueChangeDetails,
 } from "./PromptInputRootContext.ts";
 
-/** What `onSubmit` receives: the prompt as written. */
+/** What `onSubmit` receives: the prompt as written, and its files. */
 export interface PromptInputMessage {
   readonly text: string;
+  /** The files attached, `[]` when there are none. */
+  readonly files: readonly File[];
 }
 
 export interface PromptInputRootProps extends Omit<
@@ -36,9 +40,9 @@ export interface PromptInputRootProps extends Omit<
   ) => void;
   /**
    * Called with the prompt when it is sent, by Enter or Submit, once the
-   * form is valid. The field is emptied; if it throws or returns a Promise
-   * that rejects, the text comes back, unless the field has text again by
-   * then.
+   * form is valid. The field and the files are emptied; if it throws or
+   * returns a Promise that rejects, the text comes back, unless the field
+   * has text again by then, and the files, unless files were attached since.
    * Any other return value is ignored.
    */
   onSubmit?: (message: PromptInputMessage) => unknown;
@@ -48,6 +52,26 @@ export interface PromptInputRootProps extends Omit<
   onStop?: () => void;
   /** The app's earlier prompts, newest last, which Up and Down recall. */
   history?: readonly string[];
+  /** The files attached, when controlled. */
+  files?: readonly File[];
+  /** The files to start with when uncontrolled, and the files a form reset puts back. */
+  defaultFiles?: readonly File[];
+  /** Called with the new files, and why. */
+  onFilesChange?: (
+    files: readonly File[],
+    details: PromptInputFilesChangeDetails,
+  ) => void;
+  /**
+   * The kinds of file taken, as a file input's `accept`: MIME types,
+   * `type/*` and extensions starting with `.`, separated by commas.
+   */
+  accept?: string;
+  /** The most files attached at once. */
+  maxFiles?: number;
+  /** The largest file taken, in bytes. */
+  maxSize?: number;
+  /** Called for each file turned down by `accept`, `maxSize` or `maxFiles`. */
+  onFileReject?: (file: File, details: PromptInputFileRejectDetails) => void;
   /** Renders the form as another component, which must render a `<form>`. Read once. */
   render?: RenderProp;
 }
@@ -73,8 +97,21 @@ export function PromptInputRoot(props: PromptInputRootProps) {
     },
     onChange: (value, details) => props.onValueChange?.(value, details),
   });
+  const [files, setFiles, requestedFiles] = createControllableSignal<
+    readonly File[],
+    PromptInputFilesChangeDetails
+  >({
+    get value() {
+      return props.files;
+    },
+    get defaultValue() {
+      return props.defaultFiles ?? [];
+    },
+    onChange: (value, details) => props.onFilesChange?.(value, details),
+  });
   const status = () => props.status ?? "ready";
-  const canSend = () => status() === "ready" && !!text().trim();
+  const canSend = () =>
+    status() === "ready" && (!!text().trim() || !!files().length);
   const setText = (next: string, details: PromptInputValueChangeDetails) => {
     recalled = undefined;
     setValue(next, details);
@@ -83,6 +120,11 @@ export function PromptInputRoot(props: PromptInputRootProps) {
     text,
     defaultValue: () => props.defaultValue,
     setText,
+    files,
+    setFiles,
+    requestedFiles,
+    root: props,
+    form: () => form!,
     status,
     canSend,
     submit: () => form!.requestSubmit(),
@@ -119,14 +161,20 @@ export function PromptInputRoot(props: PromptInputRootProps) {
       event.preventDefault();
       if (!canSend()) return;
       const sent = text();
+      const sentFiles = files();
       setText("", { reason: "submit", event });
-      // Unless the person has written since.
+      if (sentFiles.length) setFiles([], { reason: "submit", event });
+      // Each unless the person has written, or attached, since.
       const restore = () => {
         if (!requested()) setValue(sent, { reason: "submit-error", event });
+        if (sentFiles.length && !requestedFiles().length)
+          setFiles(sentFiles, { reason: "submit-error", event });
       };
-      // A throw brings the text back as a rejection does.
+      // A throw brings the prompt back as a rejection does.
       try {
-        Promise.resolve(props.onSubmit?.({ text: sent })).catch(restore);
+        Promise.resolve(
+          props.onSubmit?.({ text: sent, files: sentFiles }),
+        ).catch(restore);
       } catch {
         restore();
       }
@@ -147,6 +195,13 @@ export function PromptInputRoot(props: PromptInputRootProps) {
       "status",
       "onStop",
       "history",
+      "files",
+      "defaultFiles",
+      "onFilesChange",
+      "accept",
+      "maxFiles",
+      "maxSize",
+      "onFileReject",
     ) as JSX.HTMLAttributes<HTMLElement>,
   );
   return (

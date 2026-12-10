@@ -150,14 +150,18 @@ describe("home page", () => {
     const { getByRole, getByText } = setup();
     expect(getByText("pnpm add menhir").tagName).toBe("CODE");
 
-    fireEvent.click(getByRole("button", { name: "Copy install command" }));
+    const copy = getByRole("button", { name: "Copy install command" });
+    fireEvent.click(copy);
     await Promise.resolve();
     flush();
     expect(writeText).toHaveBeenCalledWith("pnpm add menhir");
-    expect(getByRole("status")).toHaveTextContent("Copied");
+    // Its status, beside it: the Prompt Input example has one too.
+    const status = copy.nextElementSibling;
+    expect(status).toHaveAttribute("role", "status");
+    expect(status).toHaveTextContent("Copied");
 
     tick(Math.ceil(2000 / FRAME_MS));
-    expect(getByRole("status")).toHaveTextContent("");
+    expect(status).toHaveTextContent("");
   });
 
   test.each([
@@ -466,6 +470,10 @@ describe("home page", () => {
       name: "Message",
     });
     const settled = () => new Promise<void>((resolve) => onFlush(resolve));
+    // A file is attached to start with, and is sent with the prompt.
+    expect(
+      example.getByRole("button", { name: "Remove notes.txt" }),
+    ).toBeInTheDocument();
 
     field.value = "Hello";
     fireEvent.input(field);
@@ -473,6 +481,9 @@ describe("home page", () => {
     fireEvent.keyDown(field, { key: "Enter" });
     await settled();
     expect(field).toHaveValue("");
+    expect(
+      example.queryByRole("button", { name: "Remove notes.txt" }),
+    ).toBeNull();
     // The pretend reply is written: Submit is Stop, and stops it.
     fireEvent.click(example.getByRole("button", { name: "Stop" }));
     await settled();

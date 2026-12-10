@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 
+import { optionalParts, withoutOptionalParts } from "./optionalParts.ts";
 import { inProduction, solidProduction } from "./productionConstants.ts";
 
 // One size budget per entry point of menhir (PLAN.md section 6), measured
@@ -55,12 +56,34 @@ const budgets = {
   "menhir/tooltip": "11.5 kB",
 };
 
-export default Object.entries(budgets).map(([entryPoint, limit]) => ({
-  name: entryPoint,
-  // An app that imports the entry point and uses every part of it.
-  import: { [fileURLToPath(import.meta.resolve(entryPoint))]: "*" },
-  limit,
+const measured = {
   gzip: true,
   ignore: ["solid-js", "@solidjs/web"],
   modifyRolldownConfig: inProduction(solidProduction),
-}));
+};
+
+// An app that imports every part of an entry point, as a module re-exports
+// them: the namespace whole.
+const everyPart = (entryPoint) => ({
+  [fileURLToPath(import.meta.resolve(entryPoint))]: "*",
+});
+
+export default [
+  ...Object.entries(budgets).map(([entryPoint, limit]) => ({
+    name: entryPoint,
+    // An app that imports the entry point and uses every part of it, but
+    // the parts it may leave out (optionalParts.ts), which have a budget
+    // of their own below.
+    import: optionalParts[entryPoint]
+      ? withoutOptionalParts(entryPoint)
+      : everyPart(entryPoint),
+    limit,
+    ...measured,
+  })),
+  ...Object.entries(optionalParts).map(([entryPoint, { check, limit }]) => ({
+    name: check,
+    import: everyPart(entryPoint),
+    limit,
+    ...measured,
+  })),
+];

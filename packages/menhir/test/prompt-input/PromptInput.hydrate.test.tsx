@@ -16,7 +16,10 @@ const button = (name: string) => screen.getByRole("button", { name });
 
 describe("<PromptInput.Root /> hydration", () => {
   const { render } = createRenderer();
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   it("has the text, Submit's state and the status in the server HTML, with a controlled text and with none", async () => {
     const container = await renderOnServer(fixture);
@@ -36,8 +39,50 @@ describe("<PromptInput.Root /> hydration", () => {
     ]) {
       expect(part).toHaveAttribute("data-ready", "");
     }
+    // The image's preview is made once rendered: none in the server HTML.
+    const attached = screen.getByRole("list", { name: "Attached files" });
+    expect(attached).toHaveTextContent("photo.png");
+    expect(attached.querySelector("img")).toBeNull();
+    expect(attached.nextElementSibling).toHaveAttribute("role", "status");
+    expect(attached.nextElementSibling).toBeEmptyDOMElement();
     // Nothing hydrates it, so cleanup would not remove it.
     container.remove();
+  });
+
+  it("shows the image's preview once hydrated; attaches a picked file, and removes it", async () => {
+    // jsdom has no object URLs.
+    vi.stubGlobal(
+      "URL",
+      class extends URL {
+        static override createObjectURL = () => "blob:photo";
+        static override revokeObjectURL = () => {};
+      },
+    );
+    const container = await renderOnServer(fixture);
+    const serverList = screen.getByRole("list", { name: "Attached files" });
+
+    const warn = vi.spyOn(console, "warn");
+    const error = vi.spyOn(console, "error");
+    const { user } = await render(() => <PromptInputFixture />, {
+      hydrate: container,
+    });
+    expect(warn).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
+    const list = screen.getByRole("list", { name: "Attached files" });
+    expect(list).toBe(serverList);
+    await afterFlush();
+    expect(list.querySelector("img")).toHaveAttribute("src", "blob:photo");
+
+    await user.upload(
+      container.querySelector<HTMLInputElement>('input[type="file"]')!,
+      new File(["x"], "a.txt", { type: "text/plain" }),
+    );
+    await afterFlush();
+    expect(list).toHaveTextContent("photo.pnga.txt");
+
+    await user.click(button("Remove a.txt"));
+    await afterFlush();
+    expect(list).toHaveTextContent(/^photo\.png$/);
   });
 
   it("adopts the server's elements; then typing, sending by Enter and recalling by Up work", async () => {

@@ -64,7 +64,7 @@ describe("PromptInput in a form", () => {
     textbox().focus();
     await user.keyboard("{Enter}");
 
-    expect(onSubmit).toHaveBeenCalledWith({ text: "Hello" });
+    expect(onSubmit).toHaveBeenCalledWith({ text: "Hello", files: [] });
   });
 
   it("never reaches validation for an empty required Textarea: Submit and Enter do nothing", async () => {
