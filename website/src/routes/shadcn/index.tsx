@@ -13,6 +13,7 @@ import MenuExample from "../../examples/menu/shadcn/MenuExample";
 import PopoverExample from "../../examples/popover/shadcn/PopoverExample";
 import SelectExample from "../../examples/select/shadcn/SelectExample";
 import SwitchExample from "../../examples/switch/shadcn/SwitchExample";
+import TabsExample from "../../examples/tabs/shadcn/TabsExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/shadcn/components/button";
 import { Dialog } from "../../looks/shadcn/components/dialog";
@@ -21,6 +22,7 @@ import { Menu } from "../../looks/shadcn/components/menu";
 import { Popover } from "../../looks/shadcn/components/popover";
 import { Select } from "../../looks/shadcn/components/select";
 import { Switch } from "../../looks/shadcn/components/switch";
+import { Tabs } from "../../looks/shadcn/components/tabs";
 import {
   lookComponents,
   lookPath,
@@ -49,6 +51,7 @@ const examples: Record<string, () => JSX.Element> = {
   popover: PopoverExample,
   select: SelectExample,
   switch: SwitchExample,
+  tabs: TabsExample,
 };
 
 /** What shadcn/ui calls a component, where Menhir's name differs. */
@@ -176,34 +179,51 @@ function SettingsCard() {
         </div>
         <MuteMenu />
       </div>
-      <div class="divide-y">
-        <label class={settingRow}>
-          <span class="text-sm font-medium">Comments on your posts</span>
-          <Switch.Root name="comments" defaultChecked>
-            <Switch.Thumb />
-          </Switch.Root>
-        </label>
-        <label class={settingRow}>
-          <span class="text-sm font-medium">Weekly summary</span>
-          <Switch.Root name="summary">
-            <Switch.Thumb />
-          </Switch.Root>
-        </label>
-        {/* Not a <label>, whose clicks would go to the Popover's Trigger. */}
-        <div class={settingRow}>
-          <div class="flex items-center gap-1">
-            <span id="product-news" class="text-sm font-medium">
-              Product news
-            </span>
-            <ProductNewsPopover />
+      <Tabs.Root>
+        <Tabs.List aria-label="Notifications">
+          <Tabs.Tab value="general">General</Tabs.Tab>
+          <Tabs.Tab value="quiet">Quiet hours</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="general" class="divide-y">
+          <label class={settingRow}>
+            <span class="text-sm font-medium">Comments on your posts</span>
+            <Switch.Root name="comments" defaultChecked>
+              <Switch.Thumb />
+            </Switch.Root>
+          </label>
+          <label class={settingRow}>
+            <span class="text-sm font-medium">Weekly summary</span>
+            <Switch.Root name="summary">
+              <Switch.Thumb />
+            </Switch.Root>
+          </label>
+          {/* Not a <label>, whose clicks would go to the Popover's Trigger. */}
+          <div class={settingRow}>
+            <div class="flex items-center gap-1">
+              <span id="product-news" class="text-sm font-medium">
+                Product news
+              </span>
+              <ProductNewsPopover />
+            </div>
+            <Switch.Root name="news" disabled aria-labelledby="product-news">
+              <Switch.Thumb />
+            </Switch.Root>
           </div>
-          <Switch.Root name="news" disabled aria-labelledby="product-news">
-            <Switch.Thumb />
-          </Switch.Root>
-        </div>
-        <SoundRow />
-        <EmailRow />
-      </div>
+          <SoundRow />
+          <EmailRow />
+        </Tabs.Panel>
+        <Tabs.Panel value="quiet">
+          <label class={settingRow}>
+            <span class="text-sm font-medium">Every night, 22:00 to 07:00</span>
+            <Switch.Root name="quiet">
+              <Switch.Thumb />
+            </Switch.Root>
+          </label>
+          <p class="m-0 text-sm text-muted-foreground">
+            Notifications wait until the morning.
+          </p>
+        </Tabs.Panel>
+      </Tabs.Root>
       <div class="mt-4 flex justify-end gap-2">
         <Button variant="outline">Cancel</Button>
         <Button>Save</Button>

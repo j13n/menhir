@@ -313,6 +313,39 @@ describe.each(looks)("the $label look's Select page", (look) => {
   });
 });
 
+describe.each(looks)("the $label look's Tabs page", (look) => {
+  test("renders the look's parts, and shows the panel of the tab that is picked", async () => {
+    const Route = pageOf(look.name, "tabs")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    const main = getByRole("main");
+    expect(main).toHaveTextContent(
+      "A set of panels shown one at a time, each opened by its tab in a list above them.",
+    );
+    const example = within(main);
+    const list = example.getByRole("tablist", { name: "Settings" });
+    expect(list).toHaveAttribute("data-slot", "tabs-list");
+    expect(list.closest('[data-slot="tabs"]')).not.toBeNull();
+    const billing = example.getByRole("tab", { name: "Billing" });
+    expect(billing).toHaveAttribute("data-slot", "tabs-tab");
+    expect(example.getByRole("tabpanel")).toHaveAttribute(
+      "data-slot",
+      "tabs-panel",
+    );
+    fireEvent.click(billing);
+    await Promise.resolve();
+    flush();
+    expect(billing).toHaveAttribute("data-selected");
+    expect(example.getByRole("tabpanel")).toHaveTextContent(
+      "Your plan, payment method and invoices.",
+    );
+  });
+});
+
 describe("the Bootstrap look's Popover page", () => {
   test("renders the arrow the Popup adds, before its header", () => {
     const Route = pageOf("bootstrap", "popover")!;
@@ -398,6 +431,37 @@ describe.each(looks)("the $label look's page's demo", (look) => {
         .getAllByRole("option", { hidden: true })
         .map((option) => option.textContent),
     ).toEqual(["Chime", "Ping", "None"]);
+  });
+
+  test("groups the settings in Tabs, and shows quiet hours in the second", async () => {
+    const Route = pageOf(look.name, "index")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    const list = within(getByRole("tablist", { name: "Notifications" }));
+    expect(list.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
+      "General",
+      "Quiet hours",
+    ]);
+    const general = list.getByRole("tab", { name: "General" });
+    expect(general).toHaveAttribute("data-selected");
+    expect(
+      within(getByRole("tabpanel", { name: "General" })).getByRole("switch", {
+        name: "Comments on your posts",
+      }),
+    ).toBeDefined();
+    fireEvent.click(list.getByRole("tab", { name: "Quiet hours" }));
+    await Promise.resolve();
+    flush();
+    expect(
+      within(getByRole("tabpanel", { name: "Quiet hours" })).getByRole(
+        "switch",
+        { name: "Every night, 22:00 to 07:00" },
+      ),
+    ).toBeDefined();
   });
 
   test("mutes the notifications from a Menu in the card's header", () => {

@@ -1,7 +1,6 @@
-import { Tabs } from "menhir/tabs";
 import { For } from "solid-js";
 
-import styles from "./tabs.module.css";
+import { Tabs } from "../../../looks/bootstrap/components/tabs";
 
 const sections = [
   {
@@ -23,21 +22,17 @@ const sections = [
 
 export default function TabsExample() {
   return (
-    <Tabs.Root class={styles.tabs}>
-      <Tabs.List aria-label="Settings" class={styles.list}>
+    <Tabs.Root style={{ width: "20rem", "max-width": "100%" }}>
+      <Tabs.List aria-label="Settings">
         <For each={sections}>
           {(section) => (
-            <Tabs.Tab value={section.value} class={styles.tab}>
-              {section.name}
-            </Tabs.Tab>
+            <Tabs.Tab value={section.value}>{section.name}</Tabs.Tab>
           )}
         </For>
       </Tabs.List>
       <For each={sections}>
         {(section) => (
-          <Tabs.Panel value={section.value} class={styles.panel}>
-            {section.content}
-          </Tabs.Panel>
+          <Tabs.Panel value={section.value}>{section.content}</Tabs.Panel>
         )}
       </For>
     </Tabs.Root>
