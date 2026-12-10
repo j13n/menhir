@@ -1,9 +1,9 @@
 /* A card of settings in the Bootstrap look, for the site's demos of the
    look's components: Bootstrap's .card, .card-body, .card-title and a
    flush .list-group, in the look's tokens, a menu beside the card's
-   title, a popover beside a row's text, the width of a row's select, and
-   the spacing of the field in the dialog the card opens. The site's own;
-   not a look component. */
+   title, tabs below it, a popover beside a row's text, the width of a
+   row's select, and the spacing of the field in the dialog the card
+   opens. The site's own; not a look component. */
 .card {
   box-sizing: border-box;
   width: 100%;
@@ -35,6 +35,29 @@
 
 .text {
   margin: 0;
+  color: var(--bs-secondary-color);
+}
+
+/* The tabs' line runs across the card; the tabs start at its padding. */
+.tabList {
+  padding: 0 var(--spacer-3);
+}
+
+/* A panel's rows reach the card's edges, and the tabs' line is the first
+   row's top border. */
+.tabPanel {
+  padding: 0;
+}
+
+.tabPanel > .row:first-child,
+.tabPanel > .list > li:first-child > .row {
+  border-top: 0;
+}
+
+/* A line below a panel's row that says more about it. */
+.note {
+  margin: 0;
+  padding: 0 var(--spacer-3) var(--spacer-3);
   color: var(--bs-secondary-color);
 }
 

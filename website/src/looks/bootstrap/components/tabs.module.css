@@ -1,10 +1,18 @@
-/* Bootstrap's .nav-tabs: tabs on a line, the selected one joined to its
-   panel by a border on three sides. A Panel that is not selected is hidden
-   by its hidden attribute. */
-.tabs {
-  width: 20rem;
+:where(.panel) {
+  padding: var(--spacer-3);
 }
 
+/* Menhir · Bootstrap look · MIT. Styled after Bootstrap (MIT, © The
+   Bootstrap Authors). https://menhir-ui.com/bootstrap/tabs
+
+   Bootstrap's .nav-tabs: tabs on a line, the selected one joined to its
+   panel by a border on three sides, its bottom edge in the background's
+   colour. A Panel that is not selected is hidden by its hidden attribute.
+   The Panel's padding is set in :where(), above, which a class passed to it
+   overrides.
+
+   This notice follows the first rule, since the shadcn CLI drops comments
+   above it. */
 .list {
   display: flex;
   flex-wrap: wrap;
@@ -40,20 +48,24 @@
   box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
 }
 
+/* Its bottom border, in the background's colour, covers the List's, so that
+   the tab and its panel are one surface. */
 .tab[data-selected] {
   border-color: var(--bs-border-color) var(--bs-border-color) var(--bs-body-bg);
   background-color: var(--bs-body-bg);
   color: var(--bs-emphasis-color);
 }
 
+/* Menhir's disabled tab stays focusable: it keeps the focus ring, but not
+   the hover border. */
 .tab[data-disabled] {
+  border-color: transparent;
   color: var(--bs-secondary-color);
   cursor: default;
   pointer-events: none;
 }
 
 .panel {
-  padding: var(--spacer-3);
   border-radius: var(--bs-border-radius);
 }
 

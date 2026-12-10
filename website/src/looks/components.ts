@@ -68,6 +68,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       summary: "A control that turns a setting on or off.",
       styles: true,
     },
+    {
+      slug: "tabs",
+      name: "Tabs",
+      summary:
+        "A set of panels shown one at a time, each opened by its tab in a list above them. The selected tab is raised on a muted track.",
+      styles: true,
+    },
   ],
   bootstrap: [
     {
@@ -116,6 +123,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       slug: "switch",
       name: "Switch",
       summary: "A control that turns a setting on or off.",
+      styles: true,
+    },
+    {
+      slug: "tabs",
+      name: "Tabs",
+      summary:
+        "A set of panels shown one at a time, each opened by its tab in a list above them. The selected tab joins its panel in the background's colour.",
       styles: true,
     },
   ],

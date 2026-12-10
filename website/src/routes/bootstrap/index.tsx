@@ -14,6 +14,7 @@ import MenuExample from "../../examples/menu/bootstrap/MenuExample";
 import PopoverExample from "../../examples/popover/bootstrap/PopoverExample";
 import SelectExample from "../../examples/select/bootstrap/SelectExample";
 import SwitchExample from "../../examples/switch/bootstrap/SwitchExample";
+import TabsExample from "../../examples/tabs/bootstrap/TabsExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/bootstrap/components/button";
 import { Dialog } from "../../looks/bootstrap/components/dialog";
@@ -22,6 +23,7 @@ import { Menu } from "../../looks/bootstrap/components/menu";
 import { Popover } from "../../looks/bootstrap/components/popover";
 import { Select } from "../../looks/bootstrap/components/select";
 import { Switch } from "../../looks/bootstrap/components/switch";
+import { Tabs } from "../../looks/bootstrap/components/tabs";
 import {
   lookComponents,
   lookPath,
@@ -48,6 +50,7 @@ const examples: Record<string, () => JSX.Element> = {
   popover: PopoverExample,
   select: SelectExample,
   switch: SwitchExample,
+  tabs: TabsExample,
 };
 
 /** What Bootstrap calls a component, where Menhir's name differs. */
@@ -171,42 +174,63 @@ function SettingsCard() {
         </div>
         <MuteMenu />
       </div>
-      <ul class={card.list}>
-        <li>
+      <Tabs.Root>
+        <Tabs.List aria-label="Notifications" class={card.tabList}>
+          <Tabs.Tab value="general">General</Tabs.Tab>
+          <Tabs.Tab value="quiet">Quiet hours</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="general" class={card.tabPanel}>
+          <ul class={card.list}>
+            <li>
+              <label class={card.row}>
+                Comments on your posts
+                <Switch.Root name="comments" defaultChecked>
+                  <Switch.Thumb />
+                </Switch.Root>
+              </label>
+            </li>
+            <li>
+              <label class={card.row}>
+                Weekly summary
+                <Switch.Root name="summary">
+                  <Switch.Thumb />
+                </Switch.Root>
+              </label>
+            </li>
+            <li>
+              {/* Not a <label>, whose clicks would go to the Popover's Trigger. */}
+              <div class={card.row}>
+                <span class={card.rowText}>
+                  <span id="product-news">Product news</span>
+                  <ProductNewsPopover />
+                </span>
+                <Switch.Root
+                  name="news"
+                  disabled
+                  aria-labelledby="product-news"
+                >
+                  <Switch.Thumb />
+                </Switch.Root>
+              </div>
+            </li>
+            <li>
+              <SoundRow />
+            </li>
+            <li>
+              <EmailRow />
+            </li>
+          </ul>
+        </Tabs.Panel>
+        <Tabs.Panel value="quiet" class={card.tabPanel}>
           <label class={card.row}>
-            Comments on your posts
-            <Switch.Root name="comments" defaultChecked>
+            Every night, 22:00 to 07:00
+            <Switch.Root name="quiet">
               <Switch.Thumb />
             </Switch.Root>
           </label>
-        </li>
-        <li>
-          <label class={card.row}>
-            Weekly summary
-            <Switch.Root name="summary">
-              <Switch.Thumb />
-            </Switch.Root>
-          </label>
-        </li>
-        <li>
-          {/* Not a <label>, whose clicks would go to the Popover's Trigger. */}
-          <div class={card.row}>
-            <span class={card.rowText}>
-              <span id="product-news">Product news</span>
-              <ProductNewsPopover />
-            </span>
-            <Switch.Root name="news" disabled aria-labelledby="product-news">
-              <Switch.Thumb />
-            </Switch.Root>
-          </div>
-        </li>
-        <li>
-          <SoundRow />
-        </li>
-        <li>
-          <EmailRow />
-        </li>
-      </ul>
+          <p class={card.note}>Notifications wait until the morning.</p>
+        </Tabs.Panel>
+      </Tabs.Root>
       <div class={card.footer}>
         <Button variant="secondary">Cancel</Button>
         <Button>Save</Button>
