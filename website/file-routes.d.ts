@@ -293,6 +293,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/docs/components/prompt-input";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/prompt-input"), Extract<"default", keyof typeof import("./src/routes/docs/components/prompt-input")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/docs/components/radio";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/radio"), Extract<"default", keyof typeof import("./src/routes/docs/components/radio")>>>;
@@ -855,6 +861,14 @@ declare module "virtual:file-routes" {
           id: "/components/preview-card";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/preview-card"), Extract<"default", keyof typeof import("./src/routes/docs/components/preview-card")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/components/prompt-input";
+          id: "/components/prompt-input";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/prompt-input"), Extract<"default", keyof typeof import("./src/routes/docs/components/prompt-input")>>>;
           $$route?: undefined;
           children?: undefined;
         },
