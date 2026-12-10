@@ -66,7 +66,10 @@ describe("<PromptInput.Textarea />", () => {
     await user.type(textbox(), "  Hello ");
     await user.keyboard("{Enter}");
 
-    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ text: "  Hello " });
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({
+      text: "  Hello ",
+      files: [],
+    });
   });
 
   it("sends through requestSubmit, so the form's submit event fires", async () => {
@@ -92,7 +95,7 @@ describe("<PromptInput.Textarea />", () => {
     expect(onSubmit).not.toHaveBeenCalled();
 
     await user.keyboard("{Enter}");
-    expect(onSubmit).toHaveBeenCalledWith({ text: "One\nTwo" });
+    expect(onSubmit).toHaveBeenCalledWith({ text: "One\nTwo", files: [] });
   });
 
   it("sends on Ctrl+Enter and Meta+Enter", async () => {
@@ -103,7 +106,10 @@ describe("<PromptInput.Textarea />", () => {
     await afterFlush();
     await user.type(textbox(), "Two{Meta>}{Enter}{/Meta}");
 
-    expect(onSubmit.mock.calls).toEqual([[{ text: "One" }], [{ text: "Two" }]]);
+    expect(onSubmit.mock.calls).toEqual([
+      [{ text: "One", files: [] }],
+      [{ text: "Two", files: [] }],
+    ]);
   });
 
   it("sends nothing on Enter in an empty field, or one of only spaces and new lines", async () => {

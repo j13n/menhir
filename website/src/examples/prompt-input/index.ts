@@ -1,5 +1,6 @@
 import type { ComponentExampleProps } from "../../components/ComponentExample";
 
+import attachmentsCode from "./attachments/PromptInputAttachments.tsx?highlight";
 import CssExample from "./css/PromptInputExample";
 import cssExampleCode from "./css/PromptInputExample.tsx?highlight";
 import cssCode from "./css/prompt-input.css?highlight";
@@ -25,6 +26,7 @@ export const promptInputExample: ComponentExampleProps = {
 
 /** The code of the Prompt Input page's further sections, by their id. */
 export const promptInputSectionCode = {
+  attachments: attachmentsCode,
   "model-picker": modelPickerCode,
   dictation: dictationCode,
 };

@@ -119,10 +119,15 @@ export function readSizes(file: string): EntryPointSize[] {
       `${file} is not a size-limit --json report${typeof error === "string" ? `: ${error}` : "."}`,
     );
   }
-  return report.map((result) => ({
-    entryPoint: result.name,
-    size: result.size,
-  }));
+  // An entry point's name has no space. A check that has one, such as
+  // `menhir/prompt-input attachments`, is the budget of an entry point's
+  // optional parts (test/bundle-size/optionalParts.ts), not a page's size.
+  return report
+    .filter((result) => !result.name.includes(" "))
+    .map((result) => ({
+      entryPoint: result.name,
+      size: result.size,
+    }));
 }
 
 function isResult(value: unknown): value is SizeLimitResult {

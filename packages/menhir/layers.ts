@@ -124,9 +124,10 @@ export const simpleBases = {
 // The same margins as `popupBaseMargins`, for the pairs of `simpleBases`.
 export const simpleBaseMargins: Record<keyof typeof simpleBases, number> = {
   "checkbox-group": 850,
-  // 1,317 B measured on 2026-12-10: the Root, the Textarea's keys and
-  // fallback, Submit and Speech, over Input alone (#350).
-  "prompt-input": 1600,
+  // 2,910 B measured on 2026-12-10: the Root, the Textarea's keys and
+  // fallback, Submit and Speech (1,317 B, #350), and the attachment parts
+  // (#351), over Input alone. The pair imports every part.
+  "prompt-input": 3400,
 };
 
 // The modules of the `floating` layer (PLAN.md section 6), one folder each

@@ -50,6 +50,21 @@ menhir's `exports` has a budget and is within it.
 
 A pull request that raises a budget says why in its description.
 
+### Optional parts
+
+Parts of an entry point that an app may leave out (PLAN.md section 6,
+rule 6), such as Prompt Input's attachment parts (#351), are listed in
+`optionalParts.ts`. The entry point's own budget then measures an app that
+uses every part but those: a module in `dist/without` re-exports each other
+part by name from the namespace, so Rolldown drops the optional ones. A
+check of its own, named in `optionalParts.ts`, such as
+`menhir/prompt-input attachments`, measures every part against the budget
+there. `size.test.ts` checks that each optional part exists, and that the
+entry point without them measures less than with them;
+`promptInputModules.test.ts` checks that an app without Prompt Input's
+attachment parts bundles none of their modules. The docs site shows entry
+points only, so it leaves these checks out.
+
 ### `dist/sizes.json`
 
 The JSON report of `size-limit`, one object per entry point:

@@ -168,7 +168,7 @@ describe("PromptInput history", () => {
     expect(textbox()).toHaveValue("third!");
 
     await user.keyboard("{Enter}");
-    expect(onSubmit).toHaveBeenCalledWith({ text: "third!" });
+    expect(onSubmit).toHaveBeenCalledWith({ text: "third!", files: [] });
   });
 
   it("leaves the history when the app sets the value while a prompt is recalled", async () => {
@@ -200,7 +200,7 @@ describe("PromptInput history", () => {
     textbox().focus();
     await user.keyboard("{Enter}");
     await afterFlush();
-    expect(onSubmit).toHaveBeenCalledWith({ text: "second" });
+    expect(onSubmit).toHaveBeenCalledWith({ text: "second", files: [] });
 
     await press("ArrowUp");
     expect(textbox()).toHaveValue("third");

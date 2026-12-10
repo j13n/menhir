@@ -65,7 +65,10 @@ describe("<PromptInput.Submit />", () => {
     await user.click(button());
     await afterFlush();
 
-    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ text: "Hello" });
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({
+      text: "Hello",
+      files: [],
+    });
     expect(textbox()).toHaveValue("");
   });
 

@@ -53,7 +53,7 @@ export function PromptInputTextarea(props: PromptInputTextareaProps) {
       }
     },
     ref: (el: HTMLElement) => {
-      element = el as HTMLTextAreaElement;
+      context.field = element = el as HTMLTextAreaElement;
       if (!CSS.supports("field-sizing", "content")) {
         fit = () => {
           el.style.height = "auto";
