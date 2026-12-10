@@ -8,7 +8,9 @@ import { cleanup } from "@solidjs/testing-library";
 import LookSidebar from "./components/LookSidebar";
 import { PackageManagerProvider } from "./components/PackageManager";
 import { looks } from "./looks";
+import { buttonVariants as bootstrapButtonVariants } from "./looks/bootstrap/components/button";
 import { lookComponents, registryPath } from "./looks/components";
+import { buttonVariants as shadcnButtonVariants } from "./looks/shadcn/components/button";
 import { siteUrl } from "./site";
 import { untimedAttribution } from "./untimedAttribution";
 
@@ -32,6 +34,10 @@ const routes = import.meta.glob<{ default: Component }>(
 );
 const pageOf = (look: string, slug: string) =>
   routes[`./routes/${look}/${slug}.tsx`]?.default;
+
+/** The popup a Trigger opens, which its `aria-controls` names. */
+const popupOf = (trigger: HTMLElement) =>
+  document.getElementById(trigger.getAttribute("aria-controls")!)!;
 
 const listed = looks.flatMap((look) =>
   lookComponents[look.name].map((component) => ({ look, component })),
@@ -243,6 +249,63 @@ describe.each(looks)("the $label look's Menu page", (look) => {
   });
 });
 
+/** The variants a look's Popover Trigger and Close take when given none. */
+const popoverButtons = {
+  shadcn: {
+    trigger: shadcnButtonVariants.outline,
+    close: shadcnButtonVariants.outline,
+  },
+  bootstrap: {
+    trigger: bootstrapButtonVariants.secondary,
+    close: bootstrapButtonVariants.outline,
+  },
+};
+
+describe.each(looks)("the $label look's Popover page", (look) => {
+  test("says its Trigger and Close render through the look's Button", () => {
+    const Route = pageOf(look.name, "popover")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    expect(getByRole("main")).toHaveTextContent(
+      "Its Trigger and Close render through the look's Button.",
+    );
+    const trigger = within(getByRole("main")).getByRole("button", {
+      name: "Notifications",
+    });
+    expect(trigger).toHaveClass(popoverButtons[look.name].trigger);
+    // Closed, so the popover is out of the accessibility tree.
+    const popup = popupOf(trigger);
+    expect(
+      within(popup).getByRole("button", { name: "Close", hidden: true }),
+    ).toHaveClass(popoverButtons[look.name].close);
+  });
+});
+
+describe("the Bootstrap look's Popover page", () => {
+  test("renders the arrow the Popup adds, before its header", () => {
+    const Route = pageOf("bootstrap", "popover")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    const trigger = within(getByRole("main")).getByRole("button", {
+      name: "Notifications",
+    });
+    const popup = popupOf(trigger);
+    expect(popup.firstElementChild).toHaveAttribute(
+      "data-slot",
+      "popover-arrow",
+    );
+    expect(popup.firstElementChild).toHaveAttribute("aria-hidden", "true");
+  });
+});
+
 describe.each(looks)("the $label look's page's demo", (look) => {
   test("changes the email in a Field, which shows its error once touched", async () => {
     const Route = pageOf(look.name, "index")!;
@@ -269,6 +332,28 @@ describe.each(looks)("the $label look's page's demo", (look) => {
     );
   });
 
+  test("says why product news is off in a Popover beside it", () => {
+    const Route = pageOf(look.name, "index")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    expect(getByRole("switch", { name: "Product news" })).toBeDisabled();
+    const trigger = getByRole("button", { name: "Why is product news off?" });
+    expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+    // Closed, so the popover is out of the accessibility tree.
+    const popup = popupOf(trigger);
+    expect(
+      within(popup).getByRole("heading", {
+        name: "Product news",
+        hidden: true,
+      }),
+    ).toBeDefined();
+    expect(popup).toHaveTextContent("Your organization turned it off.");
+  });
+
   test("mutes the notifications from a Menu in the card's header", () => {
     const Route = pageOf(look.name, "index")!;
     const { getByRole } = render(() => (
@@ -280,9 +365,7 @@ describe.each(looks)("the $label look's page's demo", (look) => {
     const trigger = getByRole("button", { name: "Mute" });
     expect(trigger).toHaveAttribute("aria-haspopup", "menu");
     // Closed, so the menu and its items are out of the accessibility tree.
-    const menu = document.getElementById(
-      trigger.getAttribute("aria-controls")!,
-    )!;
+    const menu = popupOf(trigger);
     expect(
       within(menu)
         .getAllByRole("menuitem", { hidden: true })

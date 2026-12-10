@@ -40,6 +40,27 @@ function stubModalDialogs() {
   });
 }
 
+/**
+ * jsdom has no `popover`: `showPopover()` displays the element, which
+ * jsdom's own stylesheet hides as a closed popover, and nothing animates.
+ * These stand in until the test ends.
+ */
+function stubPopovers() {
+  const element = HTMLElement.prototype as Partial<HTMLElement>;
+  element.showPopover = function (this: HTMLElement) {
+    this.style.display = "block";
+  };
+  element.hidePopover = function (this: HTMLElement) {
+    this.style.removeProperty("display");
+  };
+  (Element.prototype as Partial<Element>).getAnimations = () => [];
+  onTestFinished(() => {
+    delete element.showPopover;
+    delete element.hidePopover;
+    delete (Element.prototype as Partial<Element>).getAnimations;
+  });
+}
+
 /** What each component's worked example has to render, in any look. */
 const renders: Record<string, (rendered: Rendered) => void | Promise<void>> = {
   dialog: async ({ getByRole, container }) => {
@@ -101,11 +122,21 @@ const renders: Record<string, (rendered: Rendered) => void | Promise<void>> = {
       getByRole("menuitemradio", { name: "Comfortable", hidden: true }),
     ).toHaveAttribute("data-checked");
   },
-  popover: ({ getByRole }) => {
-    expect(getByRole("button", { name: "Notifications" })).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
+  popover: async ({ getByRole }) => {
+    const trigger = getByRole("button", { name: "Notifications" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    stubPopovers();
+    fireEvent.click(trigger);
+    await Promise.resolve();
+    flush();
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(
+      getByRole("dialog", { name: "Notifications" }),
+    ).toHaveAccessibleDescription("You are all caught up.");
+    fireEvent.click(getByRole("button", { name: "Close" }));
+    await Promise.resolve();
+    flush();
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
   },
   select: ({ getByRole }) => {
     const trigger = getByRole("combobox", { name: "Fruit" });

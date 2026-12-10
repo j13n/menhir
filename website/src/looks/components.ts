@@ -49,6 +49,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       styles: true,
     },
     {
+      slug: "popover",
+      name: "Popover",
+      summary:
+        "A small panel placed against the button that opens it, which leaves the page usable. Its Trigger and Close render through the look's Button.",
+      styles: true,
+    },
+    {
       slug: "switch",
       name: "Switch",
       summary: "A control that turns a setting on or off.",
@@ -82,6 +89,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       name: "Menu",
       summary:
         "A list of actions or options that a button opens. Its Trigger renders through the look's Button; its checkbox and radio items add their indicator.",
+      styles: true,
+    },
+    {
+      slug: "popover",
+      name: "Popover",
+      summary:
+        "A small panel placed against the button that opens it, which leaves the page usable. Its Trigger and Close render through the look's Button.",
       styles: true,
     },
     {

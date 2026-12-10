@@ -11,12 +11,14 @@ import ButtonExample from "../../examples/button/bootstrap/ButtonExample";
 import DialogExample from "../../examples/dialog/bootstrap/DialogExample";
 import FieldExample from "../../examples/field/bootstrap/FieldExample";
 import MenuExample from "../../examples/menu/bootstrap/MenuExample";
+import PopoverExample from "../../examples/popover/bootstrap/PopoverExample";
 import SwitchExample from "../../examples/switch/bootstrap/SwitchExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/bootstrap/components/button";
 import { Dialog } from "../../looks/bootstrap/components/dialog";
 import { Field } from "../../looks/bootstrap/components/field";
 import { Menu } from "../../looks/bootstrap/components/menu";
+import { Popover } from "../../looks/bootstrap/components/popover";
 import { Switch } from "../../looks/bootstrap/components/switch";
 import {
   lookComponents,
@@ -41,6 +43,7 @@ const examples: Record<string, () => JSX.Element> = {
   dialog: DialogExample,
   field: FieldExample,
   menu: MenuExample,
+  popover: PopoverExample,
   switch: SwitchExample,
 };
 
@@ -112,6 +115,29 @@ function MuteMenu() {
   );
 }
 
+/** Why a setting cannot be changed. */
+function ProductNewsPopover() {
+  return (
+    <Popover.Root>
+      <Popover.Trigger
+        variant="outline"
+        size="sm"
+        aria-label="Why is product news off?"
+      >
+        Why?
+      </Popover.Trigger>
+      <Popover.Popup align="start">
+        <Popover.Title>Product news</Popover.Title>
+        <Popover.Body>
+          <Popover.Description>
+            Your organization turned it off. Ask an admin to turn it back on.
+          </Popover.Description>
+        </Popover.Body>
+      </Popover.Popup>
+    </Popover.Root>
+  );
+}
+
 /** The demo at the top: a card of settings, built only from the look's components. */
 function SettingsCard() {
   return (
@@ -141,12 +167,16 @@ function SettingsCard() {
           </label>
         </li>
         <li>
-          <label class={card.row}>
-            Product news
-            <Switch.Root name="news" disabled>
+          {/* Not a <label>, whose clicks would go to the Popover's Trigger. */}
+          <div class={card.row}>
+            <span class={card.rowText}>
+              <span id="product-news">Product news</span>
+              <ProductNewsPopover />
+            </span>
+            <Switch.Root name="news" disabled aria-labelledby="product-news">
               <Switch.Thumb />
             </Switch.Root>
-          </label>
+          </div>
         </li>
         <li>
           <EmailRow />
