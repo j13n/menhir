@@ -83,6 +83,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/bootstrap/select";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/select"), Extract<"default", keyof typeof import("./src/routes/bootstrap/select")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/bootstrap/switch";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/switch"), Extract<"default", keyof typeof import("./src/routes/bootstrap/switch")>>>;
@@ -434,6 +440,12 @@ declare module "virtual:file-routes" {
       path: "/shadcn/popover";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/popover"), Extract<"default", keyof typeof import("./src/routes/shadcn/popover")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/shadcn/select";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/select"), Extract<"default", keyof typeof import("./src/routes/shadcn/select")>>>;
       $$route?: undefined;
     },
     {
@@ -912,6 +924,14 @@ declare module "virtual:file-routes" {
           children?: undefined;
         },
         {
+          path: "/select";
+          id: "/select";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/select"), Extract<"default", keyof typeof import("./src/routes/shadcn/select")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
           path: "/switch";
           id: "/switch";
           page: true;
@@ -973,6 +993,14 @@ declare module "virtual:file-routes" {
           id: "/dialog";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/dialog"), Extract<"default", keyof typeof import("./src/routes/bootstrap/dialog")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/select";
+          id: "/select";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/select"), Extract<"default", keyof typeof import("./src/routes/bootstrap/select")>>>;
           $$route?: undefined;
           children?: undefined;
         },
