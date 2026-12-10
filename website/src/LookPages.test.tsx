@@ -212,6 +212,37 @@ describe.each(looks)("the $label look's Field page", (look) => {
   });
 });
 
+describe.each(looks)("the $label look's Menu page", (look) => {
+  test("says what its parts add, and renders its checkable items with their indicator", () => {
+    const Route = pageOf(look.name, "menu")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    expect(getByRole("main")).toHaveTextContent(
+      "Its Trigger renders through the look's Button; its checkbox and radio items add their indicator.",
+    );
+    const example = within(getByRole("main"));
+    // Closed, so the items are out of the accessibility tree.
+    const wrap = example.getByRole("menuitemcheckbox", {
+      name: "Word wrap",
+      hidden: true,
+    });
+    expect(
+      wrap.querySelector('[data-slot="menu-item-indicator"]'),
+    ).toHaveAttribute("data-checked");
+    const compact = example.getByRole("menuitemradio", {
+      name: "Compact",
+      hidden: true,
+    });
+    expect(
+      compact.querySelector('[data-slot="menu-item-indicator"]'),
+    ).toHaveAttribute("data-unchecked");
+  });
+});
+
 describe.each(looks)("the $label look's page's demo", (look) => {
   test("changes the email in a Field, which shows its error once touched", async () => {
     const Route = pageOf(look.name, "index")!;
@@ -236,6 +267,33 @@ describe.each(looks)("the $label look's page's demo", (look) => {
     expect(control).toHaveAccessibleDescription(
       "Enter an email address, such as ada@example.com.",
     );
+  });
+
+  test("mutes the notifications from a Menu in the card's header", () => {
+    const Route = pageOf(look.name, "index")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    const trigger = getByRole("button", { name: "Mute" });
+    expect(trigger).toHaveAttribute("aria-haspopup", "menu");
+    // Closed, so the menu and its items are out of the accessibility tree.
+    const menu = document.getElementById(
+      trigger.getAttribute("aria-controls")!,
+    )!;
+    expect(
+      within(menu)
+        .getAllByRole("menuitem", { hidden: true })
+        .map((item) => item.textContent),
+    ).toEqual(["For an hour", "Until tomorrow"]);
+    expect(
+      within(menu).getByRole("menuitemcheckbox", {
+        name: "Except mentions",
+        hidden: true,
+      }),
+    ).toHaveAttribute("data-checked");
   });
 });
 
@@ -294,13 +352,17 @@ describe("the shadcn look's page", () => {
     );
   });
 
-  test("maps shadcn/ui's names to Menhir's pages", () => {
+  test("maps shadcn/ui's names to Menhir's: the look's page where it has the component, else the docs", () => {
     const { getByRole } = render(() => <Page />);
     flush();
     const names = within(getByRole("region", { name: "shadcn/ui's names" }));
     expect(names.getByRole("link", { name: "menu" })).toHaveAttribute(
       "href",
-      "/docs/components/menu",
+      "/shadcn/menu",
+    );
+    expect(names.getByRole("link", { name: "drawer" })).toHaveAttribute(
+      "href",
+      "/docs/components/drawer",
     );
   });
 });
@@ -354,5 +416,19 @@ describe("the Bootstrap look's page", () => {
     );
     expect(region).toHaveTextContent('data-look="bootstrap"');
     expect(region).toHaveTextContent("tokens.css");
+  });
+
+  test("maps Bootstrap's names to Menhir's: the look's page where it has the component, else the docs", () => {
+    const { getByRole } = render(() => <Page />);
+    flush();
+    const names = within(getByRole("region", { name: "Bootstrap's names" }));
+    expect(names.getByRole("link", { name: "menu" })).toHaveAttribute(
+      "href",
+      "/bootstrap/menu",
+    );
+    expect(names.getByRole("link", { name: "drawer" })).toHaveAttribute(
+      "href",
+      "/docs/components/drawer",
+    );
   });
 });

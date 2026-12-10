@@ -42,6 +42,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       styles: true,
     },
     {
+      slug: "menu",
+      name: "Menu",
+      summary:
+        "A list of actions or options that a button opens. Its Trigger renders through the look's Button; its checkbox and radio items add their indicator.",
+      styles: true,
+    },
+    {
       slug: "switch",
       name: "Switch",
       summary: "A control that turns a setting on or off.",
@@ -71,6 +78,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       styles: true,
     },
     {
+      slug: "menu",
+      name: "Menu",
+      summary:
+        "A list of actions or options that a button opens. Its Trigger renders through the look's Button; its checkbox and radio items add their indicator.",
+      styles: true,
+    },
+    {
       slug: "switch",
       name: "Switch",
       summary: "A control that turns a setting on or off.",
@@ -82,6 +96,15 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
 /** The page of a look, or of one of its components. */
 export const lookPath = (look: string, slug?: string) =>
   slug ? `/${look}/${slug}` : `/${look}`;
+
+/**
+ * Where a look's table of names sends a Menhir component: its page in the
+ * look, if the look has it as a component, or else its page in the docs.
+ */
+export const namedComponentPath = (look: LookName, slug: string) =>
+  lookComponents[look].some((component) => component.slug === slug)
+    ? lookPath(look, slug)
+    : `/docs/components/${slug}`;
 
 /** Where a look component's page is served as Markdown, for agents. */
 export const lookMarkdownPath = (look: string, slug: string) =>
