@@ -77,6 +77,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/bootstrap/popover";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/popover"), Extract<"default", keyof typeof import("./src/routes/bootstrap/popover")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/bootstrap/switch";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/switch"), Extract<"default", keyof typeof import("./src/routes/bootstrap/switch")>>>;
@@ -422,6 +428,12 @@ declare module "virtual:file-routes" {
       path: "/shadcn/menu";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/menu"), Extract<"default", keyof typeof import("./src/routes/shadcn/menu")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/shadcn/popover";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/popover"), Extract<"default", keyof typeof import("./src/routes/shadcn/popover")>>>;
       $$route?: undefined;
     },
     {
@@ -906,6 +918,14 @@ declare module "virtual:file-routes" {
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/switch"), Extract<"default", keyof typeof import("./src/routes/shadcn/switch")>>>;
           $$route?: undefined;
           children?: undefined;
+        },
+        {
+          path: "/popover";
+          id: "/popover";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/popover"), Extract<"default", keyof typeof import("./src/routes/shadcn/popover")>>>;
+          $$route?: undefined;
+          children?: undefined;
         }
       ];
     },
@@ -961,6 +981,14 @@ declare module "virtual:file-routes" {
           id: "/switch";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/switch"), Extract<"default", keyof typeof import("./src/routes/bootstrap/switch")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/popover";
+          id: "/popover";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/popover"), Extract<"default", keyof typeof import("./src/routes/bootstrap/popover")>>>;
           $$route?: undefined;
           children?: undefined;
         }

@@ -1,9 +1,10 @@
 import type { ComponentExampleProps } from "../../components/ComponentExample";
-import bootstrapButtonCode from "../../looks/bootstrap/components/button.module.css?highlight";
+import bootstrapPopoverCssCode from "../../looks/bootstrap/components/popover.module.css?highlight";
+import bootstrapPopoverCode from "../../looks/bootstrap/components/popover.tsx?highlight";
+import shadcnPopoverCode from "../../looks/shadcn/components/popover.tsx?highlight";
 
 import BootstrapExample from "./bootstrap/PopoverExample";
 import bootstrapExampleCode from "./bootstrap/PopoverExample.tsx?highlight";
-import bootstrapCssCode from "./bootstrap/popover.module.css?highlight";
 import CssExample from "./css/PopoverExample";
 import cssExampleCode from "./css/PopoverExample.tsx?highlight";
 import cssCode from "./css/popover.css?highlight";
@@ -30,13 +31,18 @@ export const popoverExample: ComponentExampleProps = {
       render: BootstrapExample,
       files: [
         { name: "PopoverExample.tsx", code: bootstrapExampleCode },
-        { name: "popover.module.css", code: bootstrapCssCode },
-        { name: "button.module.css", code: bootstrapButtonCode },
+        { name: "popover.tsx", code: bootstrapPopoverCode },
+        { name: "popover.module.css", code: bootstrapPopoverCssCode },
       ],
+      page: "/bootstrap/popover",
     },
     shadcn: {
       render: ShadcnExample,
-      files: [{ name: "PopoverExample.tsx", code: shadcnExampleCode }],
+      files: [
+        { name: "PopoverExample.tsx", code: shadcnExampleCode },
+        { name: "popover.tsx", code: shadcnPopoverCode },
+      ],
+      page: "/shadcn/popover",
     },
   },
 };

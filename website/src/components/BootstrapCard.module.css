@@ -1,8 +1,8 @@
 /* A card of settings in the Bootstrap look, for the site's demos of the
    look's components: Bootstrap's .card, .card-body, .card-title and a
    flush .list-group, in the look's tokens, a menu beside the card's
-   title, and the spacing of the field in the dialog the card opens. The
-   site's own; not a look component. */
+   title, a popover beside a row's text, and the spacing of the field in
+   the dialog the card opens. The site's own; not a look component. */
 .card {
   box-sizing: border-box;
   width: 100%;
@@ -50,6 +50,13 @@
   gap: var(--spacer-4);
   padding: var(--spacer-2) var(--spacer-3);
   border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+/* A row's text, with the button of a popover that explains it. */
+.rowText {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2);
 }
 
 .muted {

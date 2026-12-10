@@ -10,12 +10,14 @@ import ButtonExample from "../../examples/button/shadcn/ButtonExample";
 import DialogExample from "../../examples/dialog/shadcn/DialogExample";
 import FieldExample from "../../examples/field/shadcn/FieldExample";
 import MenuExample from "../../examples/menu/shadcn/MenuExample";
+import PopoverExample from "../../examples/popover/shadcn/PopoverExample";
 import SwitchExample from "../../examples/switch/shadcn/SwitchExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/shadcn/components/button";
 import { Dialog } from "../../looks/shadcn/components/dialog";
 import { Field } from "../../looks/shadcn/components/field";
 import { Menu } from "../../looks/shadcn/components/menu";
+import { Popover } from "../../looks/shadcn/components/popover";
 import { Switch } from "../../looks/shadcn/components/switch";
 import {
   lookComponents,
@@ -42,6 +44,7 @@ const examples: Record<string, () => JSX.Element> = {
   dialog: DialogExample,
   field: FieldExample,
   menu: MenuExample,
+  popover: PopoverExample,
   switch: SwitchExample,
 };
 
@@ -113,6 +116,29 @@ function MuteMenu() {
   );
 }
 
+/** Why a setting cannot be changed. */
+function ProductNewsPopover() {
+  return (
+    <Popover.Root>
+      <Popover.Trigger
+        variant="ghost"
+        size="sm"
+        aria-label="Why is product news off?"
+      >
+        Why?
+      </Popover.Trigger>
+      <Popover.Popup align="start">
+        <Popover.Header>
+          <Popover.Title>Product news</Popover.Title>
+          <Popover.Description>
+            Your organization turned it off. Ask an admin to turn it back on.
+          </Popover.Description>
+        </Popover.Header>
+      </Popover.Popup>
+    </Popover.Root>
+  );
+}
+
 /** The demo at the top: a card of settings, built only from the look's components. */
 function SettingsCard() {
   return (
@@ -139,12 +165,18 @@ function SettingsCard() {
             <Switch.Thumb />
           </Switch.Root>
         </label>
-        <label class={settingRow}>
-          <span class="text-sm font-medium">Product news</span>
-          <Switch.Root name="news" disabled>
+        {/* Not a <label>, whose clicks would go to the Popover's Trigger. */}
+        <div class={settingRow}>
+          <div class="flex items-center gap-1">
+            <span id="product-news" class="text-sm font-medium">
+              Product news
+            </span>
+            <ProductNewsPopover />
+          </div>
+          <Switch.Root name="news" disabled aria-labelledby="product-news">
             <Switch.Thumb />
           </Switch.Root>
-        </label>
+        </div>
         <EmailRow />
       </div>
       <div class="mt-4 flex justify-end gap-2">
