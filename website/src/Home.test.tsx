@@ -459,6 +459,37 @@ describe("home page", () => {
     );
   });
 
+  test("shows a working Prompt Input, linked to its page", async () => {
+    const { getByRole } = setup();
+    const example = within(getByRole("region", { name: "Examples" }));
+    const field = example.getByRole<HTMLTextAreaElement>("textbox", {
+      name: "Message",
+    });
+    const settled = () => new Promise<void>((resolve) => onFlush(resolve));
+
+    field.value = "Hello";
+    fireEvent.input(field);
+    await settled();
+    fireEvent.keyDown(field, { key: "Enter" });
+    await settled();
+    expect(field).toHaveValue("");
+    // The pretend reply is written: Submit is Stop, and stops it.
+    fireEvent.click(example.getByRole("button", { name: "Stop" }));
+    await settled();
+    expect(example.getByRole("button", { name: "Send" })).toHaveAttribute(
+      "data-ready",
+      "",
+    );
+
+    fireEvent.keyDown(field, { key: "ArrowUp" });
+    await settled();
+    expect(field).toHaveValue("Hello");
+    expect(example.getByRole("link", { name: "Prompt Input" })).toHaveAttribute(
+      "href",
+      "/docs/components/prompt-input",
+    );
+  });
+
   test("shows a working Checkbox, linked to its page", async () => {
     const { getByRole } = setup();
     const example = within(getByRole("region", { name: "Examples" }));

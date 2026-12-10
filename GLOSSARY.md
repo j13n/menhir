@@ -250,6 +250,22 @@ _Avoid_: PIN input, OTP input, verification code input (for the component); an i
 One box of an OTP Field, at its `index` in the code: shows that character, and whether the box is in the Input's selection (`data-active`) or holds its caret (`data-caret`). Hidden from assistive technology.
 _Avoid_: Cell, digit, box (for the part)
 
+**Prompt Input**:
+A multi-line field where a person writes a message to an assistant and sends it, `menhir/prompt-input` (#350): a `<form>` whose Textarea is an Input as a `<textarea>`; Enter sends, Submit stops a reply while it is written, Up and Down recall earlier prompts, and Speech is a toggle button for the app's speech.
+_Avoid_: Chat input, composer, message box (for the component)
+
+**Prompt**:
+The text a person sends to an assistant through a Prompt Input, the `text` of the message `onSubmit` receives, which #351 adds files to. Earlier prompts, newest last, are its `history`.
+_Avoid_: Message (for the text alone: a message is what is sent, text and files), query
+
+**Status** (of a reply):
+The app's state of an assistant's reply, a Prompt Input's controlled `status`: `ready` (none in progress), `streaming` (being written) or `stopping` (a stop asked for). While it is not `ready`, Submit is Stop and Enter sends nothing.
+_Avoid_: Loading, busy, pending (for the state)
+
+**Recall** (a prompt):
+Bringing an earlier prompt of the history back into a Prompt Input's field with Up, or a later one with Down; past the newest, the empty draft comes back. Editing a recalled prompt makes it the draft.
+_Avoid_: Undo, history navigation (for the action)
+
 **Touched**:
 A Field the user has been through: focus has left it, its control has changed, or a submission of its form was attempted. A form reset clears it. Its error shows only once it is touched.
 _Avoid_: Visited, blurred, dirty (a changed value, which Field does not track)

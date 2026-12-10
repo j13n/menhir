@@ -25,6 +25,7 @@ import { otpFieldDoc } from "./otp-field";
 import { popoverDoc } from "./popover";
 import { previewCardDoc } from "./preview-card";
 import { progressDoc } from "./progress";
+import { promptInputDoc } from "./prompt-input";
 import { radioDoc } from "./radio";
 import { scrollAreaDoc } from "./scroll-area";
 import { selectDoc } from "./select";
@@ -68,6 +69,7 @@ export const componentDocs: ComponentDoc[] = [
   popoverDoc,
   previewCardDoc,
   progressDoc,
+  promptInputDoc,
   radioDoc,
   scrollAreaDoc,
   selectDoc,

@@ -112,16 +112,21 @@ export const childComponentMargins: Record<
 // The simple component each simple component builds on, by folder in src:
 // the one simple component it may import besides `core` (PLAN.md section 6,
 // rule 4). Checkbox Group renders Checkbox's Root and re-exports its
-// Indicator (#146). oxlint.config.ts allows these imports and no others
+// Indicator (#146); Prompt Input's Textarea renders Input's Root as a
+// `<textarea>` (#350). oxlint.config.ts allows these imports and no others
 // between simple components, and the base reads nothing of the component
 // built on it, so an app with the base alone bundles none of it.
 export const simpleBases = {
   "checkbox-group": "checkbox",
+  "prompt-input": "input",
 } as const satisfies Record<string, string>;
 
 // The same margins as `popupBaseMargins`, for the pairs of `simpleBases`.
 export const simpleBaseMargins: Record<keyof typeof simpleBases, number> = {
   "checkbox-group": 850,
+  // 1,317 B measured on 2026-12-10: the Root, the Textarea's keys and
+  // fallback, Submit and Speech, over Input alone (#350).
+  "prompt-input": 1600,
 };
 
 // The modules of the `floating` layer (PLAN.md section 6), one folder each

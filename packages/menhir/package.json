@@ -182,6 +182,11 @@
       "solid": "./dist/source/progress/index.jsx",
       "import": "./dist/progress/index.js"
     },
+    "./prompt-input": {
+      "types": "./dist/source/prompt-input/index.d.ts",
+      "solid": "./dist/source/prompt-input/index.jsx",
+      "import": "./dist/prompt-input/index.js"
+    },
     "./radio": {
       "types": "./dist/source/radio/index.d.ts",
       "solid": "./dist/source/radio/index.jsx",

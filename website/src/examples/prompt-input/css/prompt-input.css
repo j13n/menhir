@@ -1,0 +1,139 @@
+/* A box around the field and its buttons, which shows focus as one
+   control. The field grows with its text (field-sizing: content, set by
+   the Textarea) up to max-height, then scrolls; border-box is what the
+   Textarea's fallback for browsers without field-sizing measures. Submit
+   draws an arrow while ready and a square while a reply streams, by the
+   status's data-* attributes, and dims while it does nothing
+   (data-disabled), when it stays focusable. Colours are Tailwind's stone
+   palette; light-dark() picks the second one in dark mode
+   (color-scheme: dark). */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(28rem, 100%);
+  font:
+    0.875rem/1.25rem system-ui,
+    sans-serif;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.messages li:nth-child(odd) {
+  align-self: flex-end;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.75rem;
+  background: light-dark(
+    oklch(92.3% 0.003 48.717) /* stone-200 */,
+    oklch(37.4% 0.01 67.558) /* stone-700 */
+  );
+  white-space: pre-wrap;
+}
+
+.prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid
+    light-dark(
+      oklch(86.9% 0.005 56.366) /* stone-300 */,
+      oklch(44.4% 0.011 73.639) /* stone-600 */
+    );
+  border-radius: 0.75rem;
+}
+
+.prompt:focus-within {
+  outline: 2px solid oklch(70.9% 0.01 56.259) /* stone-400 */;
+  outline-offset: 2px;
+}
+
+.prompt-field {
+  box-sizing: border-box;
+  max-height: 10rem;
+  overflow-y: auto;
+  padding: 0.25rem;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+}
+
+.prompt-actions {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+}
+
+.prompt-submit,
+.prompt-speech {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  cursor: pointer;
+}
+
+.prompt-submit {
+  background: light-dark(
+    oklch(26.8% 0.007 34.298) /* stone-800 */,
+    oklch(86.9% 0.005 56.366) /* stone-300 */
+  );
+  color: light-dark(white, oklch(21.6% 0.006 56.043) /* stone-900 */);
+}
+
+.prompt-submit[data-ready]::before {
+  content: "↑";
+}
+
+.prompt-submit:not([data-ready])::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  background: currentColor;
+}
+
+.prompt-submit[data-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.prompt-speech {
+  background: transparent;
+  color: inherit;
+}
+
+.prompt-speech[data-pressed] {
+  background: light-dark(
+    oklch(92.3% 0.003 48.717) /* stone-200 */,
+    oklch(37.4% 0.01 67.558) /* stone-700 */
+  );
+}
+
+.prompt-speech:disabled,
+.prompt-speech[data-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.prompt-submit:focus-visible,
+.prompt-speech:focus-visible {
+  outline: 2px solid oklch(55.3% 0.013 58.071) /* stone-500 */;
+  outline-offset: 2px;
+}
+
+.prompt-picker {
+  margin-inline-end: auto;
+}
