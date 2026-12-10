@@ -1,5 +1,17 @@
 # menhir
 
+## 0.1.40
+
+### Patch Changes
+
+- 2acbd0d: The styling skill's shadcn and Bootstrap looks now have Tabs as a component to install with the shadcn CLI from menhir-ui.com: in the Bootstrap look the selected tab joins its panel in the background's colour.
+- 4793b1d: The styling skill's shadcn and Bootstrap looks now have Badge as a component to install with the shadcn CLI from menhir-ui.com: a <span> with the look's variants as a variant prop, in place of the Bootstrap look's shared badge.module.css.
+- 7248ebf: The styling skill's shadcn and Bootstrap looks now have Menu as a component to install with the shadcn CLI from menhir-ui.com: its Trigger renders through the look's Button, its checkbox and radio items add their indicator, and its submenu trigger its chevron.
+- 2790cfb: The styling skill's shadcn and Bootstrap looks now have Field as a component to install with the shadcn CLI from menhir-ui.com: its Control is Menhir's Input, styled as the look's text field, and a `render` replaces it with another control, which keeps its own look.
+- 67e6b53: The styling skill's shadcn and Bootstrap looks now have Dialog as a component to install with the shadcn CLI from menhir-ui.com: its Trigger and Close render through the look's Button, and its Popup adds the close button in its corner.
+- 2d6fbd9: The styling skill's shadcn and Bootstrap looks now have Select as a component to install with the shadcn CLI from menhir-ui.com: its Trigger adds the chevron, its items add the check of the selected one, and the Trigger joins the look's Field as its Control.
+- 2901e5e: The styling skill's shadcn and Bootstrap looks now have Popover as a component to install with the shadcn CLI from menhir-ui.com: its Trigger and Close render through the look's Button, and in the Bootstrap look its Popup adds the arrow.
+
 ## 0.1.39
 
 ### Patch Changes
