@@ -7,9 +7,16 @@ import { cleanup } from "@solidjs/testing-library";
 
 import LookSidebar from "./components/LookSidebar";
 import { PackageManagerProvider } from "./components/PackageManager";
-import { looks } from "./looks";
+import { type LookName, looks } from "./looks";
+import {
+  Badge as BootstrapBadge,
+  badgeClass as bootstrapBadgeClass,
+  badgeVariants as bootstrapBadgeVariants,
+} from "./looks/bootstrap/components/badge";
+import bootstrapBadgeStyles from "./looks/bootstrap/components/badge.module.css";
 import { buttonVariants as bootstrapButtonVariants } from "./looks/bootstrap/components/button";
 import { lookComponents, registryPath } from "./looks/components";
+import { badgeVariants as shadcnBadgeVariants } from "./looks/shadcn/components/badge";
 import { buttonVariants as shadcnButtonVariants } from "./looks/shadcn/components/button";
 import { siteUrl } from "./site";
 import { untimedAttribution } from "./untimedAttribution";
@@ -346,6 +353,78 @@ describe.each(looks)("the $label look's Tabs page", (look) => {
   });
 });
 
+/** Each look's Badge variants, by name. */
+const badgeVariants: Record<LookName, Record<string, string>> = {
+  shadcn: shadcnBadgeVariants,
+  bootstrap: bootstrapBadgeVariants,
+};
+
+describe.each(looks)("the $label look's Badge page", (look) => {
+  test("renders a <span> of each variant", () => {
+    const Route = pageOf(look.name, "badge")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    const main = getByRole("main");
+    expect(main).toHaveTextContent(
+      "A small label on or beside what it describes, such as a status or a count.",
+    );
+    const badges = [
+      ...main.querySelectorAll<HTMLElement>(
+        '.live-example [data-slot="badge"]',
+      ),
+    ];
+    expect(new Set(badges.map((badge) => badge.tagName))).toEqual(
+      new Set(["SPAN"]),
+    );
+    for (const variant of Object.values(badgeVariants[look.name])) {
+      expect(
+        badges.some((badge) =>
+          badge.classList.contains(variant.split(" ")[0]!),
+        ),
+        variant,
+      ).toBe(true);
+    }
+  });
+});
+
+describe("the Bootstrap look's Badge", () => {
+  test("takes corner, for a count on an icon button's corner", () => {
+    const { getByText } = render(() => (
+      <>
+        <BootstrapBadge corner pill aria-hidden="true">
+          3
+        </BootstrapBadge>
+        <BootstrapBadge>New</BootstrapBadge>
+      </>
+    ));
+    expect(getByText("3")).toHaveClass(bootstrapBadgeStyles.corner!);
+    expect(getByText("New")).not.toHaveClass(bootstrapBadgeStyles.corner!);
+    expect(bootstrapBadgeClass({ corner: true })).toContain(
+      bootstrapBadgeStyles.corner,
+    );
+  });
+
+  test("its page shows a count on an icon button", () => {
+    const Route = pageOf("bootstrap", "badge")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    const button = getByRole("button", { name: "Messages, 3 unread" });
+    expect(button.closest(".live-example")).not.toBeNull();
+    const badge = button.querySelector('[data-slot="badge"]');
+    expect(badge).toHaveTextContent("3");
+    expect(badge).toHaveAttribute("aria-hidden", "true");
+    expect(badge).toHaveClass(bootstrapBadgeStyles.corner!);
+  });
+});
+
 describe("the Bootstrap look's Popover page", () => {
   test("renders the arrow the Popup adds, before its header", () => {
     const Route = pageOf("bootstrap", "popover")!;
@@ -462,6 +541,19 @@ describe.each(looks)("the $label look's page's demo", (look) => {
         { name: "Every night, 22:00 to 07:00" },
       ),
     ).toBeDefined();
+  });
+
+  test("marks the email address as verified with a Badge", () => {
+    const Route = pageOf(look.name, "index")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    const badge = getByRole("main").querySelector('[data-slot="badge"]');
+    expect(badge).toHaveTextContent("Verified");
+    expect(badge?.parentElement).toHaveTextContent("ada@example.com");
   });
 
   test("mutes the notifications from a Menu in the card's header", () => {

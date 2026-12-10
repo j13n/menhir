@@ -21,6 +21,13 @@ export type LookComponent = {
 export const lookComponents: Record<LookName, LookComponent[]> = {
   shadcn: [
     {
+      slug: "badge",
+      name: "Badge",
+      summary:
+        "A small label on or beside what it describes, such as a status or a count. A <span> in four variants.",
+      styles: false,
+    },
+    {
       slug: "button",
       name: "Button",
       summary:
@@ -77,6 +84,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
     },
   ],
   bootstrap: [
+    {
+      slug: "badge",
+      name: "Badge",
+      summary:
+        "A small label on or beside what it describes, such as a status or a count. A <span> in four variants, and as a pill.",
+      styles: false,
+    },
     {
       slug: "button",
       name: "Button",

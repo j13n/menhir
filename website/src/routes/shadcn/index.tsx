@@ -6,6 +6,7 @@ import { LiveExample } from "../../components/ComponentExample";
 import InstallCommand from "../../components/InstallCommand";
 import PageHead from "../../components/PageHead";
 import Section from "../../components/Section";
+import BadgeExample from "../../examples/badge/shadcn/BadgeExample";
 import ButtonExample from "../../examples/button/shadcn/ButtonExample";
 import DialogExample from "../../examples/dialog/shadcn/DialogExample";
 import FieldExample from "../../examples/field/shadcn/FieldExample";
@@ -15,6 +16,7 @@ import SelectExample from "../../examples/select/shadcn/SelectExample";
 import SwitchExample from "../../examples/switch/shadcn/SwitchExample";
 import TabsExample from "../../examples/tabs/shadcn/TabsExample";
 import { css } from "../../highlight";
+import { Badge } from "../../looks/shadcn/components/badge";
 import { Button } from "../../looks/shadcn/components/button";
 import { Dialog } from "../../looks/shadcn/components/dialog";
 import { Field } from "../../looks/shadcn/components/field";
@@ -44,6 +46,7 @@ const darkVariant = css`@custom-variant dark (&:where([data-color-scheme="dark"]
 
 /** Each look component's live example, for the grid. */
 const examples: Record<string, () => JSX.Element> = {
+  badge: BadgeExample,
   button: ButtonExample,
   dialog: DialogExample,
   field: FieldExample,
@@ -72,7 +75,10 @@ function EmailRow() {
     <div class={settingRow}>
       <div class="grid gap-1">
         <span class="text-sm font-medium">Email</span>
-        <span class="text-sm text-muted-foreground">ada@example.com</span>
+        <span class="flex items-center gap-2 text-sm text-muted-foreground">
+          ada@example.com
+          <Badge variant="outline">Verified</Badge>
+        </span>
       </div>
       <Dialog.Root>
         <Dialog.Trigger size="sm">Change</Dialog.Trigger>

@@ -47,6 +47,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/bootstrap/badge";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/badge"), Extract<"default", keyof typeof import("./src/routes/bootstrap/badge")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/bootstrap/button";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/button"), Extract<"default", keyof typeof import("./src/routes/bootstrap/button")>>>;
@@ -410,6 +416,12 @@ declare module "virtual:file-routes" {
       path: "/shadcn";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn"), Extract<"default", keyof typeof import("./src/routes/shadcn")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/shadcn/badge";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/badge"), Extract<"default", keyof typeof import("./src/routes/shadcn/badge")>>>;
       $$route?: undefined;
     },
     {
@@ -920,6 +932,14 @@ declare module "virtual:file-routes" {
           children?: undefined;
         },
         {
+          path: "/badge";
+          id: "/badge";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/badge"), Extract<"default", keyof typeof import("./src/routes/shadcn/badge")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
           path: "/field";
           id: "/field";
           page: true;
@@ -997,6 +1017,14 @@ declare module "virtual:file-routes" {
           id: "/tabs";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/tabs"), Extract<"default", keyof typeof import("./src/routes/bootstrap/tabs")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/badge";
+          id: "/badge";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/badge"), Extract<"default", keyof typeof import("./src/routes/bootstrap/badge")>>>;
           $$route?: undefined;
           children?: undefined;
         },
