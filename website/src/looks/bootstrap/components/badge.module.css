@@ -1,0 +1,60 @@
+:where(.badge) {
+  padding: 0.35em 0.65em;
+  border-radius: var(--bs-border-radius);
+  font-size: 0.75em;
+}
+
+/* Menhir · Bootstrap look · MIT. Styled after Bootstrap (MIT, © The
+   Bootstrap Authors). https://menhir-ui.com/bootstrap/badge
+
+   Bootstrap's .badge, with .text-bg-* for its variants and .rounded-pill
+   for a rounded one. It takes its size from the text around it, as
+   Bootstrap's does. Its padding, radius and font size are set in :where(),
+   above, which a class passed to it overrides.
+
+   This notice follows the first rule, since the shadcn CLI drops comments
+   above it. */
+.badge {
+  display: inline-block;
+  color: var(--bs-white);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+/* A link that looks like a badge. */
+.badge:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}
+
+.pill {
+  border-radius: var(--bs-border-radius-pill);
+}
+
+.primary {
+  background-color: var(--bs-primary);
+}
+
+.secondary {
+  background-color: var(--bs-secondary);
+}
+
+.success {
+  background-color: var(--bs-success);
+}
+
+.danger {
+  background-color: var(--bs-danger);
+}
+
+/* A count on an icon button: on the button's top right corner. The button
+   is position: relative. */
+.corner {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  translate: -50% -50%;
+}

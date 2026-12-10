@@ -9,9 +9,10 @@ import InstallCommand from "../components/InstallCommand";
 import MenhirScene from "../components/MenhirScene";
 import PageHead from "../components/PageHead";
 import bootstrapCard from "../components/BootstrapCard.module.css";
-import bootstrapBadge from "../looks/bootstrap/badge.module.css";
+import { Badge as BootstrapBadge } from "../looks/bootstrap/components/badge";
 import { Button as BootstrapButton } from "../looks/bootstrap/components/button";
 import { Switch as BootstrapSwitch } from "../looks/bootstrap/components/switch";
+import { Badge as ShadcnBadge } from "../looks/shadcn/components/badge";
 import { Button as ShadcnButton } from "../looks/shadcn/components/button";
 import { Switch as ShadcnSwitch } from "../looks/shadcn/components/switch";
 import { homeStructuredData } from "../pageHead";
@@ -98,19 +99,11 @@ export default function Home() {
               The package ships no styles. Its{" "}
               <a href="/docs/styling">styling skill</a> has your coding agent
               style every component in one look:{" "}
-              <span
-                data-look="shadcn"
-                class="inline-flex w-fit items-center rounded-full border border-transparent bg-primary px-2 py-0.5 text-xs font-medium whitespace-nowrap text-primary-foreground"
-              >
-                shadcn
-              </span>
-              ,{" "}
+              <ShadcnBadge data-look="shadcn">shadcn</ShadcnBadge>,{" "}
               {/* The Bootstrap look's tokens also give their element the
                   look's page background, which a line of text keeps out. */}
               <span data-look="bootstrap" style={{ background: "none" }}>
-                <span class={[bootstrapBadge.badge, bootstrapBadge.primary]}>
-                  Bootstrap
-                </span>
+                <BootstrapBadge>Bootstrap</BootstrapBadge>
               </span>{" "}
               or your own.
             </p>

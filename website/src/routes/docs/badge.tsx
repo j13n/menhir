@@ -15,7 +15,7 @@ const colourCode = tsx`{/* Colour alone: nothing says what red means. */}
 <span class="inline-block size-2 rounded-full bg-destructive" />
 
 {/* The text says it, and the colour repeats it. */}
-<span class="… bg-destructive text-white">Failed</span>
+<Badge variant="destructive">Failed</Badge>
 
 {/* A dot keeps its text beside it, where everyone can read it. */}
 <span class="inline-flex items-center gap-1.5 text-sm">
@@ -56,10 +56,15 @@ export default function Badge() {
         </Example>
         <CodeBlock code={badgesCode} />
         <p>
-          The examples on this page are in the shadcn look, in Tailwind CSS.
-          Each look of the <a href="/docs/styling">styling skill</a> has a badge
-          among its recipes, so a coding agent that styles your components in a
-          look gives your badges the same look.
+          The shadcn and Bootstrap looks each have a Badge to copy into your app
+          or install with the shadcn CLI: a <code>&lt;span&gt;</code> with the
+          look's variants as a <code>variant</code> prop. See{" "}
+          <a href="/shadcn/badge">the shadcn look's Badge</a> and{" "}
+          <a href="/bootstrap/badge">the Bootstrap look's Badge</a>. The
+          examples on this page use the shadcn look's. A coding agent that
+          styles your components with the{" "}
+          <a href="/docs/styling">styling skill</a> uses the Badge of the look
+          it styles them in.
         </p>
         <p>
           Three kinds of badge need more than a <code>&lt;span&gt;</code>.

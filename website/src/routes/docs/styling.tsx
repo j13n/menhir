@@ -111,7 +111,7 @@ export default function Styling() {
           shows its example in both looks, beside Tailwind CSS and CSS.
         </p>
         <p>
-          A look's recipes also cover what Menhir has no component for, because
+          Each look also has a component for what Menhir has none for, because
           it is only a styled element: a <a href="/docs/badge">Badge</a> is a{" "}
           <code>&lt;span&gt;</code>.
         </p>

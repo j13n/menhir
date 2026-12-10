@@ -7,6 +7,7 @@ import { LiveExample } from "../../components/ComponentExample";
 import InstallCommand from "../../components/InstallCommand";
 import PageHead from "../../components/PageHead";
 import Section from "../../components/Section";
+import BadgeExample from "../../examples/badge/bootstrap/BadgeExample";
 import ButtonExample from "../../examples/button/bootstrap/ButtonExample";
 import DialogExample from "../../examples/dialog/bootstrap/DialogExample";
 import FieldExample from "../../examples/field/bootstrap/FieldExample";
@@ -16,6 +17,7 @@ import SelectExample from "../../examples/select/bootstrap/SelectExample";
 import SwitchExample from "../../examples/switch/bootstrap/SwitchExample";
 import TabsExample from "../../examples/tabs/bootstrap/TabsExample";
 import { css } from "../../highlight";
+import { Badge } from "../../looks/bootstrap/components/badge";
 import { Button } from "../../looks/bootstrap/components/button";
 import { Dialog } from "../../looks/bootstrap/components/dialog";
 import { Field } from "../../looks/bootstrap/components/field";
@@ -43,6 +45,7 @@ const colorScheme = css`:root {
 
 /** Each look component's live example, for the grid. */
 const examples: Record<string, () => JSX.Element> = {
+  badge: BadgeExample,
   button: ButtonExample,
   dialog: DialogExample,
   field: FieldExample,
@@ -69,7 +72,12 @@ function EmailRow() {
     <div class={card.row}>
       <div>
         Email
-        <div class={card.muted}>ada@example.com</div>
+        <div class={card.muted}>
+          ada@example.com{" "}
+          <Badge variant="success" pill>
+            Verified
+          </Badge>
+        </div>
       </div>
       <Dialog.Root>
         <Dialog.Trigger size="sm">Change</Dialog.Trigger>

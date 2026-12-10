@@ -2,7 +2,7 @@ import { fireEvent, render, within } from "@solidjs/testing-library";
 import { flush } from "solid-js";
 import { describe, expect, test } from "vitest";
 
-import look from "./looks/shadcn/LOOK.md?raw";
+import { badgeVariants } from "./looks/shadcn/components/badge";
 // Kept outside src/routes so the file-system router never sees it as a page.
 import Badge from "./routes/docs/badge";
 
@@ -12,30 +12,58 @@ describe("badge page", () => {
     expect(getByRole("heading", { level: 1 })).toHaveTextContent("Badge");
     const section = getByRole("region", { name: "A styled span" });
     expect(section).toHaveTextContent("Menhir has no Badge component");
-    expect(section.querySelector("pre code")).toHaveTextContent("<span class=");
+    // The example's code uses the look's Badge, imported as an app has it.
+    expect(section.querySelector("pre code")).toHaveTextContent(
+      'import { Badge } from "@/components/ui/badge";',
+    );
   });
 
-  test("shows each variant of the shadcn look's badge, with the classes of its recipe", () => {
+  test("shows each variant of the shadcn look's Badge, and links each look's Badge", () => {
     const { getByRole } = render(() => <Badge />);
     const section = getByRole("region", { name: "A styled span" });
-    const badges = [...section.querySelectorAll("[data-look=shadcn] span")];
+    const badges = [
+      ...section.querySelectorAll('[data-look=shadcn] [data-slot="badge"]'),
+    ];
     expect(badges.map((badge) => badge.textContent)).toEqual([
       "New",
       "Draft",
       "Failed",
       "Beta",
     ]);
-    // Each badge is the recipe's own classes and then one variant's, as
-    // LOOK.md writes them.
-    const recipe = look.match(/^- \*\*Badges\*\*.*?(?=^- \*\*)/ms)![0];
-    const base = recipe.match(/`(inline-flex [^`]+)`/)![1];
-    const variants = ["primary", "secondary", "destructive", "outline"].map(
-      (name) =>
-        recipe.match(new RegExp(`^  - ${name}: \`([^\`]+)\`$`, "m"))![1],
-    );
-    expect(badges.map((badge) => badge.getAttribute("class"))).toEqual(
-      variants.map((variant) => `${base} ${variant}`),
-    );
+    expect(badges.map((badge) => badge.tagName)).toEqual([
+      "SPAN",
+      "SPAN",
+      "SPAN",
+      "SPAN",
+    ]);
+    const variants = [
+      "primary",
+      "secondary",
+      "destructive",
+      "outline",
+    ] as const;
+    badges.forEach((badge, index) => {
+      expect(badge).toHaveClass(...badgeVariants[variants[index]!].split(" "));
+    });
+    const links = within(section);
+    expect(
+      links.getByRole("link", { name: "the shadcn look's Badge" }),
+    ).toHaveAttribute("href", "/shadcn/badge");
+    expect(
+      links.getByRole("link", { name: "the Bootstrap look's Badge" }),
+    ).toHaveAttribute("href", "/bootstrap/badge");
+  });
+
+  test("builds the badges of its other examples with the shadcn look's Badge", () => {
+    const { getByRole } = render(() => <Badge />);
+    for (const name of ["A count that changes", "A count on an icon button"]) {
+      expect(
+        getByRole("region", { name }).querySelector(
+          '[data-look=shadcn] [data-slot="badge"]',
+        ),
+        name,
+      ).not.toBeNull();
+    }
   });
 
   /** The statuses in a region, the code blocks' "Copied" left out. */
