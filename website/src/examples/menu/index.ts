@@ -1,9 +1,10 @@
 import type { ComponentExampleProps } from "../../components/ComponentExample";
-import bootstrapButtonCode from "../../looks/bootstrap/components/button.module.css?highlight";
+import bootstrapMenuCssCode from "../../looks/bootstrap/components/menu.module.css?highlight";
+import bootstrapMenuCode from "../../looks/bootstrap/components/menu.tsx?highlight";
+import shadcnMenuCode from "../../looks/shadcn/components/menu.tsx?highlight";
 
 import BootstrapExample from "./bootstrap/MenuExample";
 import bootstrapExampleCode from "./bootstrap/MenuExample.tsx?highlight";
-import bootstrapCssCode from "./bootstrap/menu.module.css?highlight";
 import CssExample from "./css/MenuExample";
 import cssExampleCode from "./css/MenuExample.tsx?highlight";
 import cssCode from "./css/menu.css?highlight";
@@ -30,13 +31,18 @@ export const menuExample: ComponentExampleProps = {
       render: BootstrapExample,
       files: [
         { name: "MenuExample.tsx", code: bootstrapExampleCode },
-        { name: "menu.module.css", code: bootstrapCssCode },
-        { name: "button.module.css", code: bootstrapButtonCode },
+        { name: "menu.tsx", code: bootstrapMenuCode },
+        { name: "menu.module.css", code: bootstrapMenuCssCode },
       ],
+      page: "/bootstrap/menu",
     },
     shadcn: {
       render: ShadcnExample,
-      files: [{ name: "MenuExample.tsx", code: shadcnExampleCode }],
+      files: [
+        { name: "MenuExample.tsx", code: shadcnExampleCode },
+        { name: "menu.tsx", code: shadcnMenuCode },
+      ],
+      page: "/shadcn/menu",
     },
   },
 };

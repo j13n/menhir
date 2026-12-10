@@ -9,13 +9,20 @@ import Section from "../../components/Section";
 import ButtonExample from "../../examples/button/shadcn/ButtonExample";
 import DialogExample from "../../examples/dialog/shadcn/DialogExample";
 import FieldExample from "../../examples/field/shadcn/FieldExample";
+import MenuExample from "../../examples/menu/shadcn/MenuExample";
 import SwitchExample from "../../examples/switch/shadcn/SwitchExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/shadcn/components/button";
 import { Dialog } from "../../looks/shadcn/components/dialog";
 import { Field } from "../../looks/shadcn/components/field";
+import { Menu } from "../../looks/shadcn/components/menu";
 import { Switch } from "../../looks/shadcn/components/switch";
-import { lookComponents, lookPath, registryPath } from "../../looks/components";
+import {
+  lookComponents,
+  lookPath,
+  namedComponentPath,
+  registryPath,
+} from "../../looks/components";
 import { breadcrumbs, lookTitle } from "../../pageHead";
 import { siteUrl } from "../../site";
 
@@ -34,6 +41,7 @@ const examples: Record<string, () => JSX.Element> = {
   button: ButtonExample,
   dialog: DialogExample,
   field: FieldExample,
+  menu: MenuExample,
   switch: SwitchExample,
 };
 
@@ -90,14 +98,34 @@ function EmailRow() {
   );
 }
 
+/** Pausing every notification for a while. */
+function MuteMenu() {
+  return (
+    <Menu.Root>
+      <Menu.Trigger size="sm">Mute</Menu.Trigger>
+      <Menu.Popup align="end">
+        <Menu.Item>For an hour</Menu.Item>
+        <Menu.Item>Until tomorrow</Menu.Item>
+        <Menu.Separator />
+        <Menu.CheckboxItem defaultChecked>Except mentions</Menu.CheckboxItem>
+      </Menu.Popup>
+    </Menu.Root>
+  );
+}
+
 /** The demo at the top: a card of settings, built only from the look's components. */
 function SettingsCard() {
   return (
     <div class="w-full max-w-md rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
-      <h2 class="m-0 text-base font-semibold">Notifications</h2>
-      <p class="mt-1 mb-4 text-sm text-muted-foreground">
-        Choose what reaches you, and how.
-      </p>
+      <div class="mb-4 flex items-start justify-between gap-4">
+        <div>
+          <h2 class="m-0 text-base font-semibold">Notifications</h2>
+          <p class="mt-1 mb-0 text-sm text-muted-foreground">
+            Choose what reaches you, and how.
+          </p>
+        </div>
+        <MuteMenu />
+      </div>
       <div class="divide-y">
         <label class={settingRow}>
           <span class="text-sm font-medium">Comments on your posts</span>
@@ -222,7 +250,7 @@ export default function ShadcnLook() {
                     <code>{theirs}</code>
                   </td>
                   <td>
-                    <a href={`/docs/components/${ours}`}>
+                    <a href={namedComponentPath("shadcn", ours)}>
                       <code>{ours}</code>
                     </a>
                   </td>

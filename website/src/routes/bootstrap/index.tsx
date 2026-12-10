@@ -10,13 +10,20 @@ import Section from "../../components/Section";
 import ButtonExample from "../../examples/button/bootstrap/ButtonExample";
 import DialogExample from "../../examples/dialog/bootstrap/DialogExample";
 import FieldExample from "../../examples/field/bootstrap/FieldExample";
+import MenuExample from "../../examples/menu/bootstrap/MenuExample";
 import SwitchExample from "../../examples/switch/bootstrap/SwitchExample";
 import { css } from "../../highlight";
 import { Button } from "../../looks/bootstrap/components/button";
 import { Dialog } from "../../looks/bootstrap/components/dialog";
 import { Field } from "../../looks/bootstrap/components/field";
+import { Menu } from "../../looks/bootstrap/components/menu";
 import { Switch } from "../../looks/bootstrap/components/switch";
-import { lookComponents, lookPath, registryPath } from "../../looks/components";
+import {
+  lookComponents,
+  lookPath,
+  namedComponentPath,
+  registryPath,
+} from "../../looks/components";
 import { breadcrumbs, lookTitle } from "../../pageHead";
 import { siteUrl } from "../../site";
 
@@ -33,6 +40,7 @@ const examples: Record<string, () => JSX.Element> = {
   button: ButtonExample,
   dialog: DialogExample,
   field: FieldExample,
+  menu: MenuExample,
   switch: SwitchExample,
 };
 
@@ -89,13 +97,31 @@ function EmailRow() {
   );
 }
 
+/** Pausing every notification for a while. */
+function MuteMenu() {
+  return (
+    <Menu.Root>
+      <Menu.Trigger size="sm">Mute</Menu.Trigger>
+      <Menu.Popup align="end">
+        <Menu.Item>For an hour</Menu.Item>
+        <Menu.Item>Until tomorrow</Menu.Item>
+        <Menu.Separator />
+        <Menu.CheckboxItem defaultChecked>Except mentions</Menu.CheckboxItem>
+      </Menu.Popup>
+    </Menu.Root>
+  );
+}
+
 /** The demo at the top: a card of settings, built only from the look's components. */
 function SettingsCard() {
   return (
     <div class={card.card}>
-      <div class={card.body}>
-        <h2 class={card.title}>Notifications</h2>
-        <p class={card.text}>Choose what reaches you, and how.</p>
+      <div class={[card.body, card.header]}>
+        <div>
+          <h2 class={card.title}>Notifications</h2>
+          <p class={card.text}>Choose what reaches you, and how.</p>
+        </div>
+        <MuteMenu />
       </div>
       <ul class={card.list}>
         <li>
@@ -231,7 +257,7 @@ export default function BootstrapLook() {
                 <tr>
                   <td>{theirs}</td>
                   <td>
-                    <a href={`/docs/components/${ours}`}>
+                    <a href={namedComponentPath("bootstrap", ours)}>
                       <code>{ours}</code>
                     </a>
                   </td>

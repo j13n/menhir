@@ -1,7 +1,8 @@
 /* A card of settings in the Bootstrap look, for the site's demos of the
    look's components: Bootstrap's .card, .card-body, .card-title and a
-   flush .list-group, in the look's tokens, and the spacing of the field
-   in the dialog the card opens. The site's own; not a look component. */
+   flush .list-group, in the look's tokens, a menu beside the card's
+   title, and the spacing of the field in the dialog the card opens. The
+   site's own; not a look component. */
 .card {
   box-sizing: border-box;
   width: 100%;
@@ -14,6 +15,14 @@
 
 .body {
   padding: var(--spacer-3);
+}
+
+/* The title and text, with the menu at the end. */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacer-3);
 }
 
 .title {

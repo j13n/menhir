@@ -1,8 +1,20 @@
-/* Bootstrap's dropdown: a list in a card below its trigger, with a submenu
+:where(.popup) {
+  min-width: 10rem;
+}
+
+/* Menhir · Bootstrap look · MIT. Styled after Bootstrap (MIT, © The
+   Bootstrap Authors). https://menhir-ui.com/bootstrap/menu
+
+   Bootstrap's dropdown: a list in a card below its trigger, with a submenu
    beside it. Menhir places each Popup; the item the keys or the pointer
    reached has data-active, which takes Bootstrap's hover and focus, and a
    disabled one data-disabled, which the keys and the pointer still reach.
-   A checkbox or radio item shows its state with its indicator. */
+   A checkbox or radio item shows its state with its indicator. The Popup's
+   minimum width is set in :where(), above, which a class passed to it
+   overrides.
+
+   This notice follows the first rule, since the shadcn CLI drops comments
+   above it. */
 
 /* Bootstrap's caret after a .dropdown-toggle, drawn with borders. */
 .trigger::after {
@@ -17,7 +29,6 @@
 /* The Popup is hidden while closed, so it takes no display of its own. */
 .popup {
   box-sizing: border-box;
-  min-width: 10rem;
   padding: var(--spacer-2) 0;
   border: var(--bs-border-width) solid var(--bs-border-color-translucent);
   border-radius: var(--bs-border-radius);

@@ -227,7 +227,7 @@ describe("llmsTxt", () => {
 
   test("links each look's page and its components' Markdown, before the skills", () => {
     expect(llmsTxt([doc])).toMatch(
-      /## Looks\n\n.+\n\n- \[shadcn look\]\(\/shadcn\): .+\n- \[Button, shadcn look\]\(\/shadcn\/button\.md\): .+\n- \[Dialog, shadcn look\]\(\/shadcn\/dialog\.md\): .+\n- \[Field, shadcn look\]\(\/shadcn\/field\.md\): .+\n- \[Switch, shadcn look\]\(\/shadcn\/switch\.md\): A control that turns a setting on or off\.\n- \[Bootstrap look\]\(\/bootstrap\): .+\n- \[Button, Bootstrap look\]\(\/bootstrap\/button\.md\): .+\n- \[Dialog, Bootstrap look\]\(\/bootstrap\/dialog\.md\): .+\n- \[Field, Bootstrap look\]\(\/bootstrap\/field\.md\): .+\n- \[Switch, Bootstrap look\]\(\/bootstrap\/switch\.md\): A control that turns a setting on or off\.\n\n## Skills\n/,
+      /## Looks\n\n.+\n\n- \[shadcn look\]\(\/shadcn\): .+\n- \[Button, shadcn look\]\(\/shadcn\/button\.md\): .+\n- \[Dialog, shadcn look\]\(\/shadcn\/dialog\.md\): .+\n- \[Field, shadcn look\]\(\/shadcn\/field\.md\): .+\n- \[Menu, shadcn look\]\(\/shadcn\/menu\.md\): .+\n- \[Switch, shadcn look\]\(\/shadcn\/switch\.md\): A control that turns a setting on or off\.\n- \[Bootstrap look\]\(\/bootstrap\): .+\n- \[Button, Bootstrap look\]\(\/bootstrap\/button\.md\): .+\n- \[Dialog, Bootstrap look\]\(\/bootstrap\/dialog\.md\): .+\n- \[Field, Bootstrap look\]\(\/bootstrap\/field\.md\): .+\n- \[Menu, Bootstrap look\]\(\/bootstrap\/menu\.md\): .+\n- \[Switch, Bootstrap look\]\(\/bootstrap\/switch\.md\): A control that turns a setting on or off\.\n\n## Skills\n/,
     );
   });
 
