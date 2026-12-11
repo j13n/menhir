@@ -1,5 +1,5 @@
 import { PromptInput } from "menhir/prompt-input";
-import { createSignal, onCleanup } from "solid-js";
+import { createSignal, onCleanup, onSettled } from "solid-js";
 
 import "../css/prompt-input.css";
 
@@ -22,17 +22,25 @@ const speech = globalThis as unknown as {
   webkitSpeechRecognition?: new () => Recognition;
 };
 
+const recognizer = () =>
+  speech.SpeechRecognition ?? speech.webkitSpeechRecognition;
+
 export default function PromptInputDictation() {
-  const Recognizer = speech.SpeechRecognition ?? speech.webkitSpeechRecognition;
   const [text, setText] = createSignal("");
   const [listening, setListening] = createSignal(false);
+  // Read once mounted: the server, which renders the page first, has none,
+  // and hydration keeps the button it rendered.
+  const [canDictate, setCanDictate] = createSignal(false);
+  onSettled(() => {
+    setCanDictate(Boolean(recognizer()));
+  });
   let recognition: Recognition | undefined;
   onCleanup(() => recognition?.stop());
 
   const listen = () => {
     // What was typed before dictation starts, which the words follow.
     const before = text() && `${text().trimEnd()} `;
-    recognition = new Recognizer!();
+    recognition = new (recognizer()!)();
     recognition.continuous = true;
     recognition.interimResults = true;
     recognition.lang = document.documentElement.lang || "en";
@@ -67,7 +75,7 @@ export default function PromptInputDictation() {
           <PromptInput.Speech
             class="prompt-speech"
             aria-label="Dictate"
-            disabled={!Recognizer}
+            disabled={!canDictate()}
             active={listening()}
             onActiveChange={(on) => (on ? listen() : recognition?.stop())}
           >

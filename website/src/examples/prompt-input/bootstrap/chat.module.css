@@ -1,0 +1,28 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-3);
+  width: 100%;
+  max-width: 28rem;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.messages > li {
+  white-space: pre-wrap;
+}
+
+/* The person's messages, at the end; the replies follow each one. */
+.messages > li:nth-child(odd) {
+  align-self: flex-end;
+  padding: var(--spacer-1) var(--spacer-2);
+  border-radius: var(--bs-border-radius-lg);
+  background-color: var(--bs-secondary-bg);
+}

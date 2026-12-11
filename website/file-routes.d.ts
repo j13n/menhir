@@ -89,6 +89,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/bootstrap/prompt-input";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/prompt-input"), Extract<"default", keyof typeof import("./src/routes/bootstrap/prompt-input")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/bootstrap/select";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/select"), Extract<"default", keyof typeof import("./src/routes/bootstrap/select")>>>;
@@ -464,6 +470,12 @@ declare module "virtual:file-routes" {
       path: "/shadcn/popover";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/popover"), Extract<"default", keyof typeof import("./src/routes/shadcn/popover")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/shadcn/prompt-input";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/prompt-input"), Extract<"default", keyof typeof import("./src/routes/shadcn/prompt-input")>>>;
       $$route?: undefined;
     },
     {
@@ -1000,6 +1012,14 @@ declare module "virtual:file-routes" {
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/popover"), Extract<"default", keyof typeof import("./src/routes/shadcn/popover")>>>;
           $$route?: undefined;
           children?: undefined;
+        },
+        {
+          path: "/prompt-input";
+          id: "/prompt-input";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/shadcn/prompt-input"), Extract<"default", keyof typeof import("./src/routes/shadcn/prompt-input")>>>;
+          $$route?: undefined;
+          children?: undefined;
         }
       ];
     },
@@ -1087,6 +1107,14 @@ declare module "virtual:file-routes" {
           id: "/popover";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/popover"), Extract<"default", keyof typeof import("./src/routes/bootstrap/popover")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/prompt-input";
+          id: "/prompt-input";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/bootstrap/prompt-input"), Extract<"default", keyof typeof import("./src/routes/bootstrap/prompt-input")>>>;
           $$route?: undefined;
           children?: undefined;
         }

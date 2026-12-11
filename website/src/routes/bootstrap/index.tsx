@@ -13,6 +13,7 @@ import DialogExample from "../../examples/dialog/bootstrap/DialogExample";
 import FieldExample from "../../examples/field/bootstrap/FieldExample";
 import MenuExample from "../../examples/menu/bootstrap/MenuExample";
 import PopoverExample from "../../examples/popover/bootstrap/PopoverExample";
+import PromptInputExample from "../../examples/prompt-input/bootstrap/PromptInputExample";
 import SelectExample from "../../examples/select/bootstrap/SelectExample";
 import SwitchExample from "../../examples/switch/bootstrap/SwitchExample";
 import TabsExample from "../../examples/tabs/bootstrap/TabsExample";
@@ -51,6 +52,7 @@ const examples: Record<string, () => JSX.Element> = {
   field: FieldExample,
   menu: MenuExample,
   popover: PopoverExample,
+  "prompt-input": PromptInputExample,
   select: SelectExample,
   switch: SwitchExample,
   tabs: TabsExample,
@@ -60,6 +62,7 @@ const examples: Record<string, () => JSX.Element> = {
 const names = [
   ["Collapse", "collapsible"],
   ["Dropdowns", "menu"],
+  ["Input group", "prompt-input"],
   ["Modal", "dialog"],
   ["Navs and tabs", "tabs"],
   ["Offcanvas", "drawer"],
