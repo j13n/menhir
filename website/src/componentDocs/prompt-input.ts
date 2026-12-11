@@ -4,7 +4,7 @@ import type { ComponentDoc } from "./types";
 export const promptInputDoc: ComponentDoc = {
   slug: "prompt-input",
   name: "Prompt Input",
-  category: "Forms",
+  category: "AI Elements",
   description:
     "A chat prompt input for an AI assistant: a text field that sends on Enter, stops a reply and recalls prompts. It is multi-line: Shift+Enter is a new line, and Enter sends nothing while an input method composes or the field is empty. The field grows with its text up to the max-height you set. While your app writes a reply, the send button is a stop button that keeps focus, and the field stays editable for the next message. Up and Down bring back earlier prompts, and a toggle button turns on your app's speech recognition. Files can be attached from the file picker, by pasting or by dropping them on the box, each shown with a preview and a remove button, and sent with the text.",
   anatomy: tsx`<PromptInput.Root>

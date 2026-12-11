@@ -1,3 +1,4 @@
+import AIExamples from "../home/AIExamples";
 import DisclosureExamples from "../home/DisclosureExamples";
 import DisplayExamples from "../home/DisplayExamples";
 import FormExamples from "../home/FormExamples";
@@ -180,6 +181,7 @@ export default function Home() {
           <OverlayExamples />
           <MenuExamples />
           <DisplayExamples />
+          <AIExamples />
         </section>
       </main>
 
