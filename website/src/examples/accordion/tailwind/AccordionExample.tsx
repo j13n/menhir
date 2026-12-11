@@ -21,7 +21,7 @@ const questions = [
 
 export default function AccordionExample() {
   return (
-    <Accordion.Root class="w-80 text-sm">
+    <Accordion.Root class="w-80 max-w-full text-sm">
       <For each={questions}>
         {(item) => (
           <Accordion.Item

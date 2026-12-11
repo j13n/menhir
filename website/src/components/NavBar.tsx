@@ -54,7 +54,10 @@ function LookSwatch(props: { look: LookName }) {
 export default function NavBar() {
   return (
     <header class="px-6 py-4">
-      <div class="mx-auto flex max-w-7xl items-center justify-between">
+      {/* On a phone the sections wrap to a second row, below the name and
+          the buttons: the wrapper of the sections and the buttons gives way
+          (display: contents) so that the sections can be ordered last. */}
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-3">
         <a
           class="flex items-center gap-2 text-lg font-semibold text-stone-900 no-underline dark:text-stone-100"
           href="/"
@@ -73,8 +76,11 @@ export default function NavBar() {
           </svg>
           Menhir
         </a>
-        <div class="flex items-center gap-4">
-          <NavigationMenu.Root aria-label="Site">
+        <div class="flex items-center gap-4 max-sm:contents">
+          <NavigationMenu.Root
+            aria-label="Site"
+            class="max-sm:relative max-sm:order-last max-sm:basis-full"
+          >
             <ul class="m-0 flex list-none items-center gap-6 p-0">
               <li>
                 <NavigationMenu.Link class={link} href="/docs/getting-started">
@@ -86,7 +92,7 @@ export default function NavBar() {
                   Components
                 </NavigationMenu.Link>
               </li>
-              <NavigationMenu.Item class="relative">
+              <NavigationMenu.Item class="sm:relative">
                 <NavigationMenu.Trigger
                   class={`${link} group flex cursor-pointer items-center gap-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 data-open:text-stone-950 dark:data-open:text-white`}
                 >
@@ -104,8 +110,10 @@ export default function NavBar() {
                 </NavigationMenu.Trigger>
                 {/* In the page's flow, under its Item, fading in with
                     @starting-style. Tailwind's preflight hides [hidden]
-                    with !important, so it closes at once. */}
-                <NavigationMenu.Panel class="absolute top-[calc(100%+0.75rem)] right-0 z-20 w-72 rounded-lg border border-stone-200 bg-white p-2 shadow-lg transition-[opacity,translate] duration-150 motion-reduce:transition-none dark:border-stone-800 dark:bg-stone-900 starting:-translate-y-1 starting:opacity-0">
+                    with !important, so it closes at once. On a phone it
+                    spans the row of sections instead, which a panel the
+                    width of w-72, at the Item's end, would overrun. */}
+                <NavigationMenu.Panel class="absolute top-[calc(100%+0.75rem)] right-0 z-20 w-72 max-sm:left-0 max-sm:w-auto rounded-lg border border-stone-200 bg-white p-2 shadow-lg transition-[opacity,translate] duration-150 motion-reduce:transition-none dark:border-stone-800 dark:bg-stone-900 starting:-translate-y-1 starting:opacity-0">
                   <ul class="m-0 grid list-none gap-0.5 p-0">
                     <For each={shownLooks}>
                       {(look) => (

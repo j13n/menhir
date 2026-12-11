@@ -11,6 +11,7 @@ export const componentCategories = [
   "Overlays",
   "Menus & navigation",
   "Display",
+  "AI Elements",
 ] as const;
 
 export type ComponentCategory = (typeof componentCategories)[number];
