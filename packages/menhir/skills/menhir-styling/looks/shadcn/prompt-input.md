@@ -366,8 +366,9 @@ import { createSignal, For, onCleanup, onSettled } from "solid-js";
 
 import { PromptInput } from "@/components/ui/prompt-input";
 
-// A reply written a word at a time, as an assistant's arrives.
-const reply = "Here is a reply, written a word at a time, which Stop ends.";
+// A pretend reply, written a word at a time, as an assistant's arrives.
+const reply =
+  "Every prompt gets this same reply here, written a word at a time as a model streams its answer. While it writes, the send button is a stop button: press it to cut the reply short.";
 
 // The browser's speech recognition, where it has one: Chrome, Edge and
 // Safari name it webkitSpeechRecognition, and Firefox has none.
@@ -433,11 +434,11 @@ export default function PromptInputExample() {
   };
 
   return (
-    <div class="flex w-full max-w-md flex-col gap-3 text-sm">
-      <ol class="flex flex-col gap-2" aria-live="polite">
+    <div class="flex w-md max-w-full flex-col gap-4 text-sm">
+      <ol class="flex flex-col gap-3" aria-live="polite">
         <For each={messages()}>
           {(message) => (
-            <li class="whitespace-pre-wrap odd:self-end odd:rounded-xl odd:bg-muted odd:px-3 odd:py-1.5">
+            <li class="whitespace-pre-wrap odd:max-w-[80%] odd:self-end odd:rounded-2xl odd:bg-muted odd:px-3 odd:py-1.5 even:leading-relaxed">
               {message}
             </li>
           )}
@@ -462,7 +463,7 @@ export default function PromptInputExample() {
               ...list.slice(0, -1),
               `${list.at(-1)} ${word}`.trim(),
             ]);
-          }, 150);
+          }, 100);
         }}
         onStop={() => {
           setStatus("stopping");

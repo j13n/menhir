@@ -4,8 +4,9 @@ import { createSignal, For, onCleanup } from "solid-js";
 
 import "./prompt-input.css";
 
-// A reply written a word at a time, as an assistant's arrives.
-const reply = "Here is a reply, written a word at a time, which Stop ends.";
+// A pretend reply, written a word at a time, as an assistant's arrives.
+const reply =
+  "Every prompt gets this same reply here, written a word at a time as a model streams its answer. While it writes, the send button is a stop button: press it to cut the reply short.";
 
 export default function PromptInputExample() {
   const [status, setStatus] = createSignal<PromptInputStatus>("ready");
@@ -39,7 +40,7 @@ export default function PromptInputExample() {
               ...list.slice(0, -1),
               `${list.at(-1)} ${word}`.trim(),
             ]);
-          }, 150);
+          }, 100);
         }}
         onStop={() => {
           setStatus("stopping");

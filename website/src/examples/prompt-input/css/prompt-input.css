@@ -3,15 +3,19 @@
    the Textarea) up to max-height, then scrolls; border-box is what the
    Textarea's fallback for browsers without field-sizing measures. Submit
    draws an arrow while ready and a square while a reply streams, by the
-   status's data-* attributes, and dims while it does nothing
+   status's data-* attributes (the arrow an SVG used as a mask, so that it
+   takes the button's colour), and dims while it does nothing
    (data-disabled), when it stays focusable. Colours are Tailwind's stone
    palette; light-dark() picks the second one in dark mode
    (color-scheme: dark). */
 .chat {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  width: min(28rem, 100%);
+  gap: 1rem;
+  /* A set width, not one from the content, which would grow with each
+     word of a reply; max-width keeps it inside a narrow screen. */
+  width: 28rem;
+  max-width: 100%;
   font:
     0.875rem/1.25rem system-ui,
     sans-serif;
@@ -20,46 +24,62 @@
 .messages {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.messages li {
+  line-height: 1.625;
+  white-space: pre-wrap;
+}
+
+/* The person's messages, at the end; the replies follow each one. */
 .messages li:nth-child(odd) {
   align-self: flex-end;
+  max-width: 80%;
   padding: 0.375rem 0.75rem;
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   background: light-dark(
     oklch(92.3% 0.003 48.717) /* stone-200 */,
-    oklch(37.4% 0.01 67.558) /* stone-700 */
+    oklch(26.8% 0.007 34.298) /* stone-800 */
   );
-  white-space: pre-wrap;
+  line-height: 1.25rem;
 }
 
 .prompt {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.5rem;
   padding: 0.5rem;
   border: 1px solid
     light-dark(
       oklch(86.9% 0.005 56.366) /* stone-300 */,
-      oklch(44.4% 0.011 73.639) /* stone-600 */
+      oklch(37.4% 0.01 67.558) /* stone-700 */
     );
-  border-radius: 0.75rem;
+  border-radius: 1rem;
+  background: light-dark(white, oklch(21.6% 0.006 56.043) /* stone-900 */);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
+/* Focus darkens the border and doubles it with an outline, which stays
+   in forced colours where a shadow would not. */
 .prompt:focus-within {
-  outline: 2px solid oklch(70.9% 0.01 56.259) /* stone-400 */;
-  outline-offset: 2px;
+  --focus: light-dark(
+    oklch(55.3% 0.013 58.071) /* stone-500 */,
+    oklch(70.9% 0.01 56.259) /* stone-400 */
+  );
+  border-color: var(--focus);
+  outline: 1px solid var(--focus);
 }
 
 .prompt-field {
   box-sizing: border-box;
+  min-height: 3rem;
   max-height: 10rem;
   overflow-y: auto;
-  padding: 0.25rem;
+  padding: 0.375rem 0.5rem 0;
   border: 0;
   outline: none;
   background: transparent;
@@ -88,25 +108,30 @@
 
 .prompt-submit {
   background: light-dark(
-    oklch(26.8% 0.007 34.298) /* stone-800 */,
-    oklch(86.9% 0.005 56.366) /* stone-300 */
+    oklch(21.6% 0.006 56.043) /* stone-900 */,
+    oklch(97% 0.001 106.424) /* stone-100 */
   );
   color: light-dark(white, oklch(21.6% 0.006 56.043) /* stone-900 */);
 }
 
-.prompt-submit[data-ready]::before {
-  content: "↑";
+.prompt-submit::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask: center / contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 13V3M3.5 7.5 8 3l4.5 4.5'/%3E%3C/svg%3E");
 }
 
 .prompt-submit:not([data-ready])::before {
-  content: "";
-  width: 0.625rem;
-  height: 0.625rem;
-  background: currentColor;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  mask: none;
 }
 
 .prompt-submit[data-disabled] {
-  opacity: 0.4;
+  opacity: 0.3;
   cursor: default;
 }
 

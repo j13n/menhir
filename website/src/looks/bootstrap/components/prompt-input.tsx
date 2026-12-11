@@ -42,8 +42,9 @@ import styles from "./prompt-input.module.css";
 // - Submit, Stop, Attach and Speech render through the look's Button:
 //   Submit "primary", with an arrow up while ready and a square, Stop, while
 //   a reply is written; Attach, with a paperclip, and Speech, with a
-//   microphone, "outline". Children given to one replace its icon. Each is
-//   named by the app, with `aria-label`.
+//   microphone, styled as .input-group-text, with the Textarea's border.
+//   Children given to one replace its icon. Each is named by the app, with
+//   `aria-label`.
 // - Attachments, above the Group, holds a badge for each file, the look's
 //   "secondary" Badge: AttachmentPreview shows the image's preview, or a
 //   file icon, AttachmentName the name, cut short with an ellipsis, and
@@ -152,7 +153,11 @@ function Speech(props: ComponentProps<typeof PromptInputPrimitive.Speech>) {
     <PromptInputPrimitive.Speech
       data-slot="prompt-input-speech"
       render={(p) => (
-        <Button {...p} variant="outline" class={[styles.button, p.class]} />
+        <Button
+          {...p}
+          variant="outline"
+          class={[styles.button, styles.addon, p.class]}
+        />
       )}
       {...rest}
     >
@@ -174,7 +179,11 @@ function Attach(props: ComponentProps<typeof PromptInputPrimitive.Attach>) {
     <PromptInputPrimitive.Attach
       data-slot="prompt-input-attach"
       render={(p) => (
-        <Button {...p} variant="outline" class={[styles.button, p.class]} />
+        <Button
+          {...p}
+          variant="outline"
+          class={[styles.button, styles.addon, p.class]}
+        />
       )}
       {...rest}
     >

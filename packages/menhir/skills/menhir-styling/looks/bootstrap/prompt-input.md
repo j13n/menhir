@@ -53,8 +53,9 @@ import styles from "./prompt-input.module.css";
 // - Submit, Stop, Attach and Speech render through the look's Button:
 //   Submit "primary", with an arrow up while ready and a square, Stop, while
 //   a reply is written; Attach, with a paperclip, and Speech, with a
-//   microphone, "outline". Children given to one replace its icon. Each is
-//   named by the app, with `aria-label`.
+//   microphone, styled as .input-group-text, with the Textarea's border.
+//   Children given to one replace its icon. Each is named by the app, with
+//   `aria-label`.
 // - Attachments, above the Group, holds a badge for each file, the look's
 //   "secondary" Badge: AttachmentPreview shows the image's preview, or a
 //   file icon, AttachmentName the name, cut short with an ellipsis, and
@@ -163,7 +164,11 @@ function Speech(props: ComponentProps<typeof PromptInputPrimitive.Speech>) {
     <PromptInputPrimitive.Speech
       data-slot="prompt-input-speech"
       render={(p) => (
-        <Button {...p} variant="outline" class={[styles.button, p.class]} />
+        <Button
+          {...p}
+          variant="outline"
+          class={[styles.button, styles.addon, p.class]}
+        />
       )}
       {...rest}
     >
@@ -185,7 +190,11 @@ function Attach(props: ComponentProps<typeof PromptInputPrimitive.Attach>) {
     <PromptInputPrimitive.Attach
       data-slot="prompt-input-attach"
       render={(p) => (
-        <Button {...p} variant="outline" class={[styles.button, p.class]} />
+        <Button
+          {...p}
+          variant="outline"
+          class={[styles.button, styles.addon, p.class]}
+        />
       )}
       {...rest}
     >
@@ -412,6 +421,27 @@ export const PromptInput = {
   justify-content: center;
 }
 
+/* Attach and Speech: Bootstrap's .input-group-text, the field's border
+   on a light fill, so that the group reads as one control, and the field's
+   focus ring. Speech, while it listens, is tinted with the primary colour. */
+.group > .addon {
+  --button-color: var(--bs-body-color);
+  --button-bg: var(--bs-tertiary-bg);
+  --button-border-color: var(--bs-border-color);
+  --button-hover-bg: var(--bs-secondary-bg);
+  --button-active-bg: var(--bs-primary-bg-subtle);
+  --button-hover-color: var(--bs-body-color);
+}
+
+.group > .addon[data-pressed] {
+  color: var(--bs-primary-text-emphasis);
+}
+
+.group > .addon:focus-visible {
+  border-color: color-mix(in srgb, var(--bs-white) 50%, var(--bs-primary));
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}
+
 .icon {
   display: block;
   flex: none;
@@ -514,8 +544,9 @@ import { createSignal, For, onCleanup, onSettled } from "solid-js";
 import { PromptInput } from "@/components/ui/prompt-input";
 import styles from "./chat.module.css";
 
-// A reply written a word at a time, as an assistant's arrives.
-const reply = "Here is a reply, written a word at a time, which Stop ends.";
+// A pretend reply, written a word at a time, as an assistant's arrives.
+const reply =
+  "Every prompt gets this same reply here, written a word at a time as a model streams its answer. While it writes, the send button is a stop button: press it to cut the reply short.";
 
 // The browser's speech recognition, where it has one: Chrome, Edge and
 // Safari name it webkitSpeechRecognition, and Firefox has none.
@@ -604,7 +635,7 @@ export default function PromptInputExample() {
               ...list.slice(0, -1),
               `${list.at(-1)} ${word}`.trim(),
             ]);
-          }, 150);
+          }, 100);
         }}
         onStop={() => {
           setStatus("stopping");
@@ -654,8 +685,10 @@ export default function PromptInputExample() {
   display: flex;
   flex-direction: column;
   gap: var(--spacer-3);
-  width: 100%;
-  max-width: 28rem;
+  /* A set width, not one from the content, which would grow with each
+     word of a reply; max-width keeps it inside a narrow screen. */
+  width: 28rem;
+  max-width: 100%;
 }
 
 .messages {
@@ -668,12 +701,14 @@ export default function PromptInputExample() {
 }
 
 .messages > li {
+  line-height: 1.625;
   white-space: pre-wrap;
 }
 
 /* The person's messages, at the end; the replies follow each one. */
 .messages > li:nth-child(odd) {
   align-self: flex-end;
+  max-width: 80%;
   padding: var(--spacer-1) var(--spacer-2);
   border-radius: var(--bs-border-radius-lg);
   background-color: var(--bs-secondary-bg);

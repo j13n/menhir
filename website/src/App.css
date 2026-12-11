@@ -64,6 +64,7 @@
   .unstyled-example {
     all: initial;
     display: block;
+    min-width: 0;
   }
   /* SVG is left alone: in Chrome, `all` also reverts geometry such as `d`
      and `r`, which would erase icons. */

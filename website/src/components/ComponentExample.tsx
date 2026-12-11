@@ -55,10 +55,12 @@ export function LiveExample(
   props: ParentProps<{ styling: Styling; look?: LookName }>,
 ) {
   return (
-    <div class="flex justify-center rounded-lg border border-stone-200 p-10 dark:border-stone-800">
+    <div class="flex justify-center rounded-lg border border-stone-200 px-4 py-10 sm:px-10 dark:border-stone-800">
+      {/* min-w-0 lets it shrink to the box on a narrow screen, so an
+          example's max-width: 100% caps it there. */}
       <div
         class={[
-          "live-example",
+          "live-example min-w-0",
           { "unstyled-example": props.styling === "css" },
         ]}
         data-look={props.look}
