@@ -5,6 +5,7 @@
    picks the second one in dark mode (color-scheme: dark). */
 .accordion {
   width: 20rem;
+  max-width: 100%;
   font:
     0.875rem system-ui,
     sans-serif;
