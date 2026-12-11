@@ -102,6 +102,27 @@
   justify-content: center;
 }
 
+/* Attach and Speech: Bootstrap's .input-group-text, the field's border
+   on a light fill, so that the group reads as one control, and the field's
+   focus ring. Speech, while it listens, is tinted with the primary colour. */
+.group > .addon {
+  --button-color: var(--bs-body-color);
+  --button-bg: var(--bs-tertiary-bg);
+  --button-border-color: var(--bs-border-color);
+  --button-hover-bg: var(--bs-secondary-bg);
+  --button-active-bg: var(--bs-primary-bg-subtle);
+  --button-hover-color: var(--bs-body-color);
+}
+
+.group > .addon[data-pressed] {
+  color: var(--bs-primary-text-emphasis);
+}
+
+.group > .addon:focus-visible {
+  border-color: color-mix(in srgb, var(--bs-white) 50%, var(--bs-primary));
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}
+
 .icon {
   display: block;
   flex: none;

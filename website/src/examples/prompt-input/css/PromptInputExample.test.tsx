@@ -39,7 +39,7 @@ describe.each([
         expect(stop).toHaveAttribute("data-streaming", "");
         vi.advanceTimersByTime(450);
         await settled();
-        expect(getByRole("list").textContent).toMatch(/Hello\s*Here is a/);
+        expect(getByRole("list").textContent).toMatch(/Hello\s*Every prompt/);
 
         fireEvent.click(stop);
         await settled();

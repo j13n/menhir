@@ -7,8 +7,9 @@ import { createSignal, For, onCleanup, onSettled } from "solid-js";
 import { PromptInput } from "../../../looks/bootstrap/components/prompt-input";
 import styles from "./chat.module.css";
 
-// A reply written a word at a time, as an assistant's arrives.
-const reply = "Here is a reply, written a word at a time, which Stop ends.";
+// A pretend reply, written a word at a time, as an assistant's arrives.
+const reply =
+  "Every prompt gets this same reply here, written a word at a time as a model streams its answer. While it writes, the send button is a stop button: press it to cut the reply short.";
 
 // The browser's speech recognition, where it has one: Chrome, Edge and
 // Safari name it webkitSpeechRecognition, and Firefox has none.
@@ -97,7 +98,7 @@ export default function PromptInputExample() {
               ...list.slice(0, -1),
               `${list.at(-1)} ${word}`.trim(),
             ]);
-          }, 150);
+          }, 100);
         }}
         onStop={() => {
           setStatus("stopping");
