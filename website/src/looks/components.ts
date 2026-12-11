@@ -63,6 +63,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       styles: true,
     },
     {
+      slug: "prompt-input",
+      name: "Prompt Input",
+      summary:
+        "A field for a message to an assistant, with its attachments. Submit, Stop, Attach and Speech render through the look's Button.",
+      styles: true,
+    },
+    {
       slug: "select",
       name: "Select",
       summary:
@@ -124,6 +131,13 @@ export const lookComponents: Record<LookName, LookComponent[]> = {
       name: "Popover",
       summary:
         "A small panel placed against the button that opens it, which leaves the page usable. Its Trigger and Close render through the look's Button.",
+      styles: true,
+    },
+    {
+      slug: "prompt-input",
+      name: "Prompt Input",
+      summary:
+        "A field for a message to an assistant, with its attachments, as an input group. Submit, Stop, Attach and Speech render through the look's Button.",
       styles: true,
     },
     {

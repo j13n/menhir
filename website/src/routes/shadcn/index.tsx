@@ -12,6 +12,7 @@ import DialogExample from "../../examples/dialog/shadcn/DialogExample";
 import FieldExample from "../../examples/field/shadcn/FieldExample";
 import MenuExample from "../../examples/menu/shadcn/MenuExample";
 import PopoverExample from "../../examples/popover/shadcn/PopoverExample";
+import PromptInputExample from "../../examples/prompt-input/shadcn/PromptInputExample";
 import SelectExample from "../../examples/select/shadcn/SelectExample";
 import SwitchExample from "../../examples/switch/shadcn/SwitchExample";
 import TabsExample from "../../examples/tabs/shadcn/TabsExample";
@@ -52,6 +53,7 @@ const examples: Record<string, () => JSX.Element> = {
   field: FieldExample,
   menu: MenuExample,
   popover: PopoverExample,
+  "prompt-input": PromptInputExample,
   select: SelectExample,
   switch: SwitchExample,
   tabs: TabsExample,
@@ -65,6 +67,7 @@ const names = [
   ["command", "command-palette"],
   ["input-otp", "otp-field"],
   ["radio-group", "radio"],
+  ["attachment", "prompt-input"],
 ];
 
 const settingRow = "flex items-center justify-between gap-6 py-3";

@@ -106,9 +106,11 @@ export default function Styling() {
           <a href="/docs/components/dialog">Dialog</a>,{" "}
           <a href="/docs/components/tabs">Tabs</a>,{" "}
           <a href="/docs/components/popover">Popover</a>,{" "}
-          <a href="/docs/components/menu">Menu</a> and{" "}
-          <a href="/docs/components/select">Select</a>. Each of those pages
-          shows its example in both looks, beside Tailwind CSS and CSS.
+          <a href="/docs/components/menu">Menu</a>,{" "}
+          <a href="/docs/components/select">Select</a> and{" "}
+          <a href="/docs/components/prompt-input">Prompt Input</a>. Each of
+          those pages shows its example in both looks, beside Tailwind CSS and
+          CSS.
         </p>
         <p>
           Each look also has a component for what Menhir has none for, because

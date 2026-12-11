@@ -1,0 +1,192 @@
+:where(.root) {
+  width: 100%;
+}
+
+/* Menhir · Bootstrap look · MIT. Styled after Bootstrap (MIT, © The
+   Bootstrap Authors). https://menhir-ui.com/bootstrap/prompt-input
+
+   Bootstrap's .input-group, with a .form-control textarea joined to the
+   buttons before and after it, and a badge for each attached file above it.
+   Each child of the group but the first loses its start corners and overlaps
+   the one before by its border, and each but the last loses its end
+   corners; Attach's hidden file input comes after its button, so a button
+   before it alone keeps its end corners. The buttons are raised over the
+   Textarea, so each seam shows the button's border, and a focused child
+   above both, so its ring is drawn over its neighbours. The Root's width, the Textarea's
+   maximum height and an Attachment's maximum width are set in :where(),
+   which a class passed to them overrides.
+
+   This notice follows the first rule, since the shadcn CLI drops comments
+   above it. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-2);
+  min-width: 0;
+}
+
+.group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.group > * {
+  position: relative;
+}
+
+.group > :not(:first-child) {
+  margin-inline-start: calc(-1 * var(--bs-border-width));
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.group > :not(:last-child):not(:has(+ [hidden]:last-child)) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.group > :focus-visible {
+  z-index: 5;
+}
+
+:where(.textarea) {
+  max-height: 12rem;
+}
+
+.textarea {
+  /* border-box is what the height fallback, for a browser without
+     field-sizing, measures. */
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 0.375rem 0.75rem;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-body-bg);
+  background-clip: padding-box;
+  color: var(--bs-body-color);
+  font: inherit;
+  resize: none;
+  appearance: none;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+}
+
+.textarea::placeholder {
+  color: var(--bs-secondary-color);
+  opacity: 1;
+}
+
+.textarea:focus-visible {
+  border-color: color-mix(in srgb, var(--bs-white) 50%, var(--bs-primary));
+  outline: 0;
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}
+
+.root[data-dragging] .textarea {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--bs-white) 50%, var(--bs-primary));
+}
+
+/* Attach, Speech and Submit: an icon, centred in the group's height. Scoped
+   under .group, so that it overrides the Button's display whatever order
+   the bundle puts the two files in. */
+.group > .button {
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+.submit[data-ready] .stopIcon,
+.submit:not([data-ready]) .sendIcon {
+  display: none;
+}
+
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attachments:empty {
+  display: none;
+}
+
+:where(.attachment) {
+  max-width: 12rem;
+}
+
+/* Scoped under .attachments, so that it overrides the Badge's display
+   whatever order the bundle puts the two files in. */
+.attachments > .attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacer-1);
+}
+
+.preview {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  overflow: hidden;
+  border-radius: var(--bs-border-radius-sm);
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove {
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bs-border-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.remove:hover {
+  opacity: 1;
+}
+
+.remove:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textarea {
+    transition: none;
+  }
+}

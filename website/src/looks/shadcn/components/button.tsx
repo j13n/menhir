@@ -17,18 +17,20 @@ import { omit } from "solid-js";
 //   Trigger, a Cancel), "secondary", "ghost", or "destructive" (the button
 //   that carries out a deletion).
 // - size: "default", "sm", "lg", or "icon" for a button with only an icon,
-//   whose name is an aria-label or a <span class="sr-only">.
+//   whose name is an aria-label or a <span class="sr-only">; "icon-sm" and
+//   "icon-xs" are smaller ones, such as a prompt field's buttons.
 // - buttonClass({ variant, size }) gives the classes, for an element that
 //   only looks like a button, such as a link.
 //
-// A class passed to it is added to its own. Its size, padding and gap are set in
-// `[:where(&)]`, which a passed class such as `h-10 px-6` overrides.
+// A class passed to it is added to its own. Its size, padding, gap and
+// radius are set in `[:where(&)]`, which a passed class such as `h-10 px-6`
+// or `rounded-full` overrides.
 //
 // This notice follows the imports, since the shadcn CLI drops comments above
 // them.
 
 const base =
-  "inline-flex shrink-0 items-center justify-center rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [:where(&)]:rounded-md";
 
 export const buttonVariants = {
   primary: "bg-primary text-primary-foreground hover:bg-primary/90",
@@ -46,6 +48,8 @@ export const buttonSizes = {
   sm: "[:where(&)]:h-8 [:where(&)]:gap-1.5 [:where(&)]:px-3",
   lg: "[:where(&)]:h-10 [:where(&)]:gap-2 [:where(&)]:px-6",
   icon: "[:where(&)]:size-9 [:where(&)]:gap-2",
+  "icon-sm": "[:where(&)]:size-8 [:where(&)]:gap-2",
+  "icon-xs": "[:where(&)]:size-6 [:where(&)]:gap-1",
 };
 
 export type ButtonVariant = keyof typeof buttonVariants;

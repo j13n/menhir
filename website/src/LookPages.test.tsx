@@ -353,6 +353,52 @@ describe.each(looks)("the $label look's Tabs page", (look) => {
   });
 });
 
+/** The variants a look's Prompt Input buttons take. */
+const promptInputButtons = {
+  shadcn: {
+    submit: shadcnButtonVariants.primary,
+    attach: shadcnButtonVariants.outline,
+    speech: shadcnButtonVariants.outline,
+  },
+  bootstrap: {
+    submit: bootstrapButtonVariants.primary,
+    attach: bootstrapButtonVariants.outline,
+    speech: bootstrapButtonVariants.outline,
+  },
+};
+
+describe.each(looks)("the $label look's Prompt Input page", (look) => {
+  test("says its buttons render through the look's Button, and Submit holds a Send and a Stop icon", () => {
+    const Route = pageOf(look.name, "prompt-input")!;
+    const { getByRole } = render(() => (
+      <PackageManagerProvider>
+        <Route />
+      </PackageManagerProvider>
+    ));
+    flush();
+    const main = getByRole("main");
+    expect(main).toHaveTextContent(
+      "Submit, Stop, Attach and Speech render through the look's Button.",
+    );
+    const example = within(main.querySelector<HTMLElement>(".live-example")!);
+    const buttons = promptInputButtons[look.name];
+    const submit = example.getByRole("button", { name: "Send" });
+    expect(submit).toHaveClass(buttons.submit);
+    expect(example.getByRole("button", { name: "Attach files" })).toHaveClass(
+      buttons.attach,
+    );
+    expect(example.getByRole("button", { name: "Dictate" })).toHaveClass(
+      buttons.speech,
+    );
+    for (const icon of ["send", "stop"]) {
+      expect(
+        submit.querySelector(`[data-slot="prompt-input-${icon}-icon"]`),
+        icon,
+      ).toHaveAttribute("aria-hidden", "true");
+    }
+  });
+});
+
 /** Each look's Badge variants, by name. */
 const badgeVariants: Record<LookName, Record<string, string>> = {
   shadcn: shadcnBadgeVariants,
@@ -645,6 +691,10 @@ describe("the shadcn look's page", () => {
       "href",
       "/shadcn/menu",
     );
+    expect(names.getByRole("link", { name: "prompt-input" })).toHaveAttribute(
+      "href",
+      "/shadcn/prompt-input",
+    );
     expect(names.getByRole("link", { name: "drawer" })).toHaveAttribute(
       "href",
       "/docs/components/drawer",
@@ -710,6 +760,10 @@ describe("the Bootstrap look's page", () => {
     expect(names.getByRole("link", { name: "menu" })).toHaveAttribute(
       "href",
       "/bootstrap/menu",
+    );
+    expect(names.getByRole("link", { name: "prompt-input" })).toHaveAttribute(
+      "href",
+      "/bootstrap/prompt-input",
     );
     expect(names.getByRole("link", { name: "drawer" })).toHaveAttribute(
       "href",

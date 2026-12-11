@@ -1,11 +1,24 @@
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
-import { flush } from "solid-js";
+import { flush, onFlush } from "solid-js";
 import { afterEach, describe, expect, onTestFinished, test } from "vitest";
 
 import type { ComponentExampleProps } from "../components/ComponentExample";
 import { looks } from "../looks";
 
 type Rendered = ReturnType<typeof render>;
+
+/** Resolves once Solid has applied the updates queued so far. */
+const settled = () => new Promise<void>((resolve) => onFlush(resolve));
+
+/** Picks `files` in a file input, as the browser's picker does. */
+function pick(input: HTMLInputElement, files: File[]) {
+  Object.defineProperty(input, "files", { value: files, configurable: true });
+  fireEvent.change(input);
+}
+
+/** "prompt-input" → "PromptInput": the name of a component's example file. */
+const pascalCase = (slug: string) =>
+  slug.replace(/(?:^|-)([a-z])/g, (_, letter: string) => letter.toUpperCase());
 
 // Each look's example of a component renders the same ids, such as the
 // Slider's, which a <label for> would find in an earlier test's DOM.
@@ -122,6 +135,44 @@ const renders: Record<string, (rendered: Rendered) => void | Promise<void>> = {
       getByRole("menuitemradio", { name: "Comfortable", hidden: true }),
     ).toHaveAttribute("data-checked");
   },
+  "prompt-input": async ({ getByRole, container }) => {
+    const field = getByRole<HTMLTextAreaElement>("textbox", {
+      name: "Message",
+    });
+    expect(getByRole("button", { name: "Send" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    // A file picked through Attach is a chip, with a Remove named by it.
+    expect(getByRole("button", { name: "Attach files" })).toBeDefined();
+    pick(container.querySelector<HTMLInputElement>('input[type="file"]')!, [
+      new File(["x"], "notes.txt", { type: "text/plain" }),
+    ]);
+    await settled();
+    const attachments = container.querySelector(
+      '[data-slot="prompt-input-attachments"]',
+    )!;
+    expect(attachments).toHaveTextContent("notes.txt");
+    fireEvent.click(getByRole("button", { name: "Remove notes.txt" }));
+    await settled();
+    expect(attachments).toBeEmptyDOMElement();
+    // Speech is the look's toggle button.
+    expect(getByRole("button", { name: "Dictate" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    // Enter sends; while the reply is written, Submit is Stop.
+    field.value = "Hello";
+    fireEvent.input(field);
+    await settled();
+    fireEvent.keyDown(field, { key: "Enter" });
+    await settled();
+    expect(field).toHaveValue("");
+    expect(container).toHaveTextContent("Hello");
+    fireEvent.click(getByRole("button", { name: "Stop" }));
+    await settled();
+    expect(getByRole("button", { name: "Send" })).toHaveAttribute("data-ready");
+  },
   popover: async ({ getByRole }) => {
     const trigger = getByRole("button", { name: "Notifications" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -210,7 +261,7 @@ describe.each(looks)("the $name look's worked examples", (look) => {
     expect(renders).toHaveProperty(slug);
     await renders[slug]!(rendered);
     expect(variant.files.map((file) => file.name)).toContain(
-      `${slug[0]!.toUpperCase()}${slug.slice(1)}Example.tsx`,
+      `${pascalCase(slug)}Example.tsx`,
     );
   });
 });
