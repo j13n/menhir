@@ -177,7 +177,7 @@ A button inside a popup that closes it.
 _Avoid_: Dismiss button, cancel (as the part's name)
 
 **Item**:
-An entry of a list popup that the keys move through: a menu's action, checkbox or radio option, or a submenu's trigger, which does something when activated, a select's or a combobox's entry, which is selected, an autocomplete's suggestion, which is accepted, or a command palette's command, which is activated. A select's, a combobox's, an autocomplete's or a command palette's Item has the `option` role. Outside popups, one control of a group that holds one value: a Toggle Group's toggle button, a Checkbox Group's checkbox, a Radio's radio button.
+An entry of a list popup that the keys move through: a menu's action, checkbox or radio option, or a submenu's trigger, which does something when activated, a select's or a combobox's entry, which is selected, an autocomplete's suggestion, which is accepted, or a command palette's command, which is activated. A select's, a combobox's, an autocomplete's or a command palette's Item has the `option` role. Outside popups, one control of a group that holds one value: a Toggle Group's toggle button, a Checkbox Group's checkbox, a Radio's radio button; or one entry of a Sortable, an `<li>` that holds its Handle and whatever else the app puts in it.
 _Avoid_: Option (as the part's name), entry, row, menu entry
 
 **List** (the part):
@@ -249,6 +249,18 @@ _Avoid_: PIN input, OTP input, verification code input (for the component); an i
 **Slot** (the part):
 One box of an OTP Field, at its `index` in the code: shows that character, and whether the box is in the Input's selection (`data-active`) or holds its caret (`data-caret`). Hidden from assistive technology.
 _Avoid_: Cell, digit, box (for the part)
+
+**Sortable**:
+A list whose items the user puts in another order, by dragging, by keys or by single presses, `menhir/sortable` (#368). It is one column or one row; items do not move between lists.
+_Avoid_: Reorderable list, draggable list, sortable list (words a description may use, since people search for them), drag and drop (one way of using it)
+
+**Handle**:
+The button that a Sortable's item is moved by.
+_Avoid_: Grip (an icon), drag handle (it also takes presses and keys), trigger
+
+**Pick up**:
+To take a Sortable's item in hand, by a drag, a press on its Handle, or Enter or Space. While it is picked up it is shown where it would land, and the order has not changed. It ends in a drop, which changes the order, or in putting it back, which does not.
+_Avoid_: Grab, lift, activate; cancel (for putting back)
 
 **Prompt Input**:
 A multi-line field where a person writes a message to an assistant and sends it, `menhir/prompt-input` (#350): a `<form>` whose Textarea is an Input as a `<textarea>`; Enter sends, Submit stops a reply while it is written, Up and Down recall earlier prompts, and Speech is a toggle button for the app's speech.

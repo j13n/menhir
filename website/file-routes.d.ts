@@ -335,6 +335,12 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/docs/components/sortable";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/sortable"), Extract<"default", keyof typeof import("./src/routes/docs/components/sortable")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/docs/components/switch";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/switch"), Extract<"default", keyof typeof import("./src/routes/docs/components/switch")>>>;
@@ -777,6 +783,14 @@ declare module "virtual:file-routes" {
           id: "/components/progress";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/progress"), Extract<"default", keyof typeof import("./src/routes/docs/components/progress")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/components/sortable";
+          id: "/components/sortable";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/docs/components/sortable"), Extract<"default", keyof typeof import("./src/routes/docs/components/sortable")>>>;
           $$route?: undefined;
           children?: undefined;
         },

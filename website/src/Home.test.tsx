@@ -599,6 +599,25 @@ describe("home page", () => {
     );
   });
 
+  test("shows a working Sortable, reordered by two presses, linked to its page", async () => {
+    const { getByRole } = setup();
+    const example = within(getByRole("region", { name: "Examples" }));
+    const list = within(example.getByRole("list", { name: "Steps" }));
+    const steps = () =>
+      list.getAllByRole("button").map((handle) => handle.textContent);
+    expect(steps()).toEqual(["Mix", "Rest", "Bake"]);
+
+    fireEvent.click(list.getByRole("button", { name: "Mix" }));
+    fireEvent.click(list.getByRole("button", { name: "Bake" }));
+    await new Promise<void>((resolve) => onFlush(resolve));
+
+    expect(steps()).toEqual(["Rest", "Bake", "Mix"]);
+    expect(example.getByRole("link", { name: "Sortable" })).toHaveAttribute(
+      "href",
+      "/docs/components/sortable",
+    );
+  });
+
   test("shows a working OTP Field, linked to its page", async () => {
     const { getByRole } = setup();
     const example = within(getByRole("region", { name: "Examples" }));

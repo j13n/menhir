@@ -212,6 +212,11 @@
       "solid": "./dist/source/slider/index.jsx",
       "import": "./dist/slider/index.js"
     },
+    "./sortable": {
+      "types": "./dist/source/sortable/index.d.ts",
+      "solid": "./dist/source/sortable/index.jsx",
+      "import": "./dist/sortable/index.js"
+    },
     "./switch": {
       "types": "./dist/source/switch/index.d.ts",
       "solid": "./dist/source/switch/index.jsx",

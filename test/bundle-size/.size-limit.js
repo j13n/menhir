@@ -45,6 +45,7 @@ const budgets = {
   "menhir/select": "12.5 kB",
   "menhir/separator": "900 B",
   "menhir/slider": "3 kB",
+  "menhir/sortable": "4.1 kB",
   "menhir/switch": "1.9 kB",
   "menhir/tabs": "2.4 kB",
   "menhir/theme/cookie": "1.4 kB",
