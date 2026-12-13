@@ -237,5 +237,12 @@ Chromium on macOS, with mouse and touch input through the DevTools protocol,
 and jsdom. Playwright's builds of WebKit and Firefox on macOS: the tests that
 do not drag, and by hand a drag, the keys and two presses on the docs page.
 In WebKit a pressed Handle has no focus after a drag, as no pressed button
-has. Not yet tried (#369): Safari itself, a phone (Safari on iOS, Chrome on
-Android), VoiceOver, TalkBack and NVDA.
+has.
+
+Safari on an iPhone 17 with iOS 27.2.1, by touch, on 2026-12-13: a first pass
+on menhir-ui.com, with nothing found. A drag by the Handle, a swipe off it
+that scrolls the page, two taps, a tap outside the list that puts the item
+back, and a drag held at the edge of the screen.
+
+Not yet tried (#369): the rest of the touch checks, Safari on macOS, Chrome on
+Android, VoiceOver, TalkBack and NVDA.
