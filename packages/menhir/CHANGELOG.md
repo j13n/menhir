@@ -1,5 +1,11 @@
 # menhir
 
+## 0.1.46
+
+### Patch Changes
+
+- f1f5796: Fix `Sortable.Item` logging a `STRICT_READ_UNTRACKED` warning in development when it is `disabled` and its `value` is reactive.
+
 ## 0.1.45
 
 ### Patch Changes
