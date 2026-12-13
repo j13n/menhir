@@ -838,7 +838,7 @@ Components an app asked for while moving its own UI to Menhir (opened on 2026-12
 
 - ~~Prompt Input (#350).~~ Done: section 8, "API conventions", "Prompt inputs". A `<form>` whose Textarea is Input's Root, built on Input, which did not change: Enter sends through `requestSubmit()`, one Submit button is Stop while the app's `status` says a reply is written, Up and Down recall the app's `history`, and Speech is a toggle button for the app's speech recognition. Attachments (#351): files from a picker, a paste or a drop, shown in a list with previews and removed one by one, in optional parts that an app without them does not bundle. VoiceOver with Chrome not yet tried: #354 (`src/prompt-input/README.md`, "Browsers, input methods and screen readers").
 - ~~Attachments in Prompt Input (#351).~~ Done, with Prompt Input above: section 8, "Prompt inputs", "Attachments".
-- ~~Sortable (#368), a list whose items the user reorders.~~ Done: section 8, "API conventions", "Sortable lists". Drags, keys and single presses share one state, and nothing moves in the document until the app's order does. Not yet tried on a phone, in Safari itself, or with a screen reader (#369).
+- ~~Sortable (#368), a list whose items the user reorders.~~ Done: section 8, "API conventions", "Sortable lists". Drags, keys and single presses share one state, and nothing moves in the document until the app's order does. A first pass by touch in Safari on iOS found nothing; not yet tried in Safari on macOS, on Android, or with a screen reader (#369).
 
 **Looks on the website**
 
