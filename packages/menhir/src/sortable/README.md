@@ -152,6 +152,7 @@ part conventions. "A" marks a case WCAG or the button pattern requires.
 `item/SortableItem.test.tsx`
 
 - Renders an `<li>`; `data-picked-up` while it is, `data-disabled` while it or the list is
+- Takes a reactive `value` while it is disabled, without a diagnostic (#373)
 - Throws a descriptive error outside `Sortable.Root`
 
 `handle/SortableHandle.test.tsx`

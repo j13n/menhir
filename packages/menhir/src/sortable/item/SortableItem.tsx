@@ -51,9 +51,12 @@ export function SortableItem(props: SortableItemProps) {
     () => props.value,
     (value) => root.register(value, element!),
   );
-  createEffect(disabled, (now) => {
-    if (now) root.putBack(props.value);
-  });
+  createEffect(
+    () => (disabled() ? props.value : undefined),
+    (value) => {
+      if (value !== undefined) root.putBack(value);
+    },
+  );
   const elementProps = mergeElementProps(
     ownProps,
     omit(props, "render", "value", "disabled"),

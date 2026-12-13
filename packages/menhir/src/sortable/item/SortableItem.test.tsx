@@ -1,5 +1,5 @@
 // The test list and the cases left out are in ../README.md.
-import { createSignal, Errored } from "solid-js";
+import { createSignal, Errored, For } from "solid-js";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -48,6 +48,26 @@ describe("<Sortable.Item />", () => {
     setDisabled(true);
     await afterFlush();
     expect(item("A")).toHaveAttribute("data-disabled");
+  });
+
+  it("takes a reactive value while it is disabled, without a diagnostic", async () => {
+    const [items] = createSignal([{ id: "A" }, { id: "B" }]);
+    await render(() => (
+      <Sortable.Root
+        announce={() => undefined}
+        instructions=""
+        value={items().map(({ id }) => id)}
+      >
+        <For each={items()} keyed={({ id }) => id}>
+          {(each) => (
+            <Sortable.Item disabled value={each().id}>
+              {each().id}
+            </Sortable.Item>
+          )}
+        </For>
+      </Sortable.Root>
+    ));
+    expect(screen.getByText("A")).toHaveAttribute("data-disabled");
   });
 
   it("throws a descriptive error outside <Sortable.Root>", async () => {
