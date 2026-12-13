@@ -5,7 +5,8 @@
  * has those). Later components add reasons; they do not rename these.
  *
  * - `item-press`: an item was pressed, by pointer, or by Enter or Space,
- *   such as a Calendar's Day, which picks it and shows its month.
+ *   such as a Calendar's Day, which picks it and shows its month, or a
+ *   Sortable's item, which drops the one picked up.
  * - `previous-press` and `next-press`: a Calendar's Previous or Next.
  * - `arrow-key`: a key moved focus across the edge of a Calendar's month:
  *   an arrow, Home, End, Page Up or Page Down; or Down Arrow opened a Date
@@ -17,6 +18,8 @@
  *   the Calendar to its month.
  * - `trigger-press`: a Date Picker's Trigger opened the popup, which showed
  *   its date's month.
+ * - `drag`: an item was dragged by the pointer and let go, such as a
+ *   Sortable's. One that keys or presses moved is an `item-press`.
  */
 export type ChangeReason =
   | "item-press"
@@ -25,7 +28,8 @@ export type ChangeReason =
   | "arrow-key"
   | "reset"
   | "input-change"
-  | "trigger-press";
+  | "trigger-press"
+  | "drag";
 
 /**
  * The second argument of a change callback: why, and the key, pointer or

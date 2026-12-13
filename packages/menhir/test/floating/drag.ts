@@ -60,6 +60,21 @@ async function touch(end: "touchEnd" | "touchCancel", points: Point[]) {
 }
 
 /**
+ * One event of several fingers, by where each one on the screen is: for
+ * what a second finger does while the first is down.
+ */
+export async function fingers(
+  type: "touchStart" | "touchMove" | "touchEnd",
+  ...points: Point[]
+) {
+  const { cdp } = await import("vitest/browser");
+  await cdp().send("Input.dispatchTouchEvent", {
+    type,
+    touchPoints: points.map((point, id) => ({ ...point, id })),
+  });
+}
+
+/**
  * A touch that starts at the first point, moves through the others, one
  * move event each, and ends.
  */

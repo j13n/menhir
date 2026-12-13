@@ -31,6 +31,7 @@ import { scrollAreaDoc } from "./scroll-area";
 import { selectDoc } from "./select";
 import { separatorDoc } from "./separator";
 import { sliderDoc } from "./slider";
+import { sortableDoc } from "./sortable";
 import { switchDoc } from "./switch";
 import { tabsDoc } from "./tabs";
 import { toastDoc } from "./toast";
@@ -75,6 +76,7 @@ export const componentDocs: ComponentDoc[] = [
   selectDoc,
   separatorDoc,
   sliderDoc,
+  sortableDoc,
   switchDoc,
   tabsDoc,
   toastDoc,

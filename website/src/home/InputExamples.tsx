@@ -5,6 +5,7 @@ import { NumberField } from "menhir/number-field";
 import { OtpField } from "menhir/otp-field";
 import { Radio } from "menhir/radio";
 import { Slider } from "menhir/slider";
+import { Sortable } from "menhir/sortable";
 import { Switch } from "menhir/switch";
 import { Toggle } from "menhir/toggle";
 import { ToggleGroup } from "menhir/toggle-group";
@@ -43,6 +44,7 @@ const toolbarItem =
 export default function InputExamples() {
   // The Input's text: digits only, so a letter typed is undone.
   const [pin, setPin] = createSignal("");
+  const [steps, setSteps] = createSignal(["Mix", "Rest", "Bake"]);
   return (
     <ExampleGroup category="Inputs">
       <ExampleCard name="Switch" href="/docs/components/switch">
@@ -206,6 +208,37 @@ export default function InputExamples() {
             Clear
           </Toolbar.Button>
         </Toolbar.Root>
+      </ExampleCard>
+      <ExampleCard name="Sortable" href="/docs/components/sortable">
+        <Sortable.Root
+          value={steps()}
+          onValueChange={setSteps}
+          announce={({ type, value, place, count }) =>
+            type === "pick-up"
+              ? `${value} picked up.`
+              : `${value}, place ${place} of ${count}.`
+          }
+          instructions="Press to pick up, then press the step whose place it takes, or use the arrow keys."
+          aria-label="Steps"
+          class="group m-0 flex list-none flex-col gap-1 p-0 text-sm"
+        >
+          <For each={steps()}>
+            {(step) => (
+              <Sortable.Item
+                value={step}
+                class="m-0 translate-y-(--sortable-y,0) group-data-sorting:not-data-dragging:transition-[translate] group-data-sorting:not-data-dragging:duration-150 data-picked-up:relative data-picked-up:z-1 motion-reduce:transition-none!"
+              >
+                {/* All of the item, so it can be dragged by any part. */}
+                <Sortable.Handle class="flex w-full cursor-grab items-center justify-between rounded-md border border-stone-300 bg-white px-3 py-1 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 active:cursor-grabbing dark:border-stone-700 dark:bg-stone-900">
+                  {step}
+                  <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true">
+                    <path d="M3 5.5h10M3 10.5h10" stroke="currentColor" />
+                  </svg>
+                </Sortable.Handle>
+              </Sortable.Item>
+            )}
+          </For>
+        </Sortable.Root>
       </ExampleCard>
     </ExampleGroup>
   );
