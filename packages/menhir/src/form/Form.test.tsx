@@ -1,6 +1,7 @@
 // The test list and the cases left out are in README.md.
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { captureArtifact } from "@solidjs/diagnostics";
 import { createSignal, flush } from "solid-js";
 
 import {
@@ -13,6 +14,7 @@ import {
   screen,
 } from "#test-utils";
 
+import { untimedAttribution } from "../../test/diagnostics.ts";
 import { centerOf, press } from "../../test/floating/input.ts";
 
 import { Checkbox } from "../checkbox/index.ts";
@@ -356,6 +358,29 @@ describe("<Form />", () => {
       fireEvent.focusOut(textbox("Email"), { relatedTarget: document.body });
       await afterFlush();
       expect(errorOf("email")).toHaveTextContent("Too short");
+    });
+
+    it("an edit with no error to hide wakes no Field", async () => {
+      await render(() => (
+        <Form errors={{ first: "Taken." }}>
+          <TextField name="first" label="First" />
+          <TextField name="second" label="Second" />
+        </Form>
+      ));
+      const second = textbox("Second");
+
+      const { artifact } = await captureArtifact(
+        async () => {
+          for (const value of ["a", "ab", "abc"]) {
+            fireEvent.input(second, { target: { value } });
+            await afterFlush();
+          }
+        },
+        { attribution: untimedAttribution },
+      );
+
+      expect(artifact.attribution!.reruns).toEqual([]);
+      expect(errorOf("first")).toHaveTextContent("Taken.");
     });
 
     it("is read by no Field outside a Form", async () => {

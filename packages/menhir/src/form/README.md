@@ -181,6 +181,7 @@ conventions.
 - An error from `errors` does not block a submission
 - An error from `errors` hides on its control's next edit, and the others stay; a new `errors` object shows them again
 - An edit hides only the errors it was made against: a new `errors` object passed before the edit's flush still shows
+- An edit of a control that shows no error from `errors` re-runs nothing in the form's Fields
 - A reset puts the controls back to their defaults, hides the errors and the touched errors; a reset the app cancels keeps them
 - A new `errors` object passed by the reset's own handler shows
 - By a real press of the reset button (Chromium only, since a script's click runs no microtask between the listeners): a reset hides the errors; a reset a later listener cancels keeps them
