@@ -1,5 +1,11 @@
 # menhir
 
+## 0.1.47
+
+### Patch Changes
+
+- 0daed34: Form: an edit in a control with no error from `errors` no longer re-runs every Field in the form.
+
 ## 0.1.46
 
 ### Patch Changes
