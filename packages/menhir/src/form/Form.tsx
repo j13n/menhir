@@ -73,10 +73,13 @@ export function Form(props: FormProps) {
         setHidden((names) => (names === true ? names : update(names)));
       }
     });
-  // An edit makes the error of that control's name stale.
+  // An edit makes the error of that control's name stale. Without one there
+  // is nothing to hide, and a new Set would wake every Field in the form.
   const hideError = (event: Event) => {
     const name = (event.target as Partial<Validatable>).name;
-    if (name) hide((names) => new Set(names).add(name));
+    if (name && context.error(name) !== undefined) {
+      hide((names) => new Set(names).add(name));
+    }
   };
 
   let form: HTMLFormElement | undefined;
